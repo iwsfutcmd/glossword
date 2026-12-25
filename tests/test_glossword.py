@@ -144,3 +144,7 @@ def test_override_alternatives_scripts_and_bans(db):
     assert g.gloss("HEAD") is None
     pytest.importorskip("transliterasi_jawa")
     assert Glosser(db, language("jv-Java"), {"tree": "wit"}).gloss("TREE").text == "\ua9ae\ua9b6\ua9a0\ua9c0"
+
+
+def test_a_clue_gives_only_the_best_few(db):
+    assert Glosser(db, language("fr"), {"fish": "a, b, c, d, e"}).gloss("FISH").text == "a, b, c"

@@ -45,7 +45,8 @@ The owner's library is reached through the relay client in the sibling `../books
 - An answer without a gloss keeps its original English clue. Below `--min-coverage` (0.8) the
   puzzle is skipped.
 - `generate` uses only words whose gloss is trusted and leads back to the same English word. The
-  owner wants no word filter, and every trusted translation in the clue.
+  owner wants no word filter, and the few best translations in a clue (`MOST` in
+  gloss.py), not all of them.
 - Grids are fully crossed: every letter in two words, no lone squares (the owner's rule). When a
   language has too few words, widen its pool or use grids of short words, never looser grids.
 - Javanese has a version per script (`jv-Latn`, `jv-Java`), converted by `../transliterasi-jawa`.

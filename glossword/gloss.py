@@ -18,6 +18,8 @@ DEFAULT_LABELS = {"plural": "pl.", "third": "3sg.", "past": "past", "ing": "-ing
 #: A sense this much less translated than the word's main one is probably not what a learner
 #: thinks of, so it is used only when nothing better turns up.
 MINOR = 0.25
+#: How many alternative translations a clue gives, best first.
+MOST = 3
 #: Text that is a note or broken markup, not a word: "plural: عيون", "ba(y\\n)...mange".
 NOTE = re.compile(r":|\.\.\.|\\n|[\[\]^+{}]")
 NAMES = {"name"}
@@ -93,7 +95,7 @@ class Glosser:
             if self.overrides[k] == "-":
                 return None
             parts = [self._show(t.strip()) for t in re.split("[,،]", self.overrides[k])]
-            return Gloss(self.lang.separator.join(dict.fromkeys(parts)), "override")
+            return Gloss(self.lang.separator.join(list(dict.fromkeys(parts))[:MOST]), "override")
         found = self._own(k)
         if found or not self.fallback:
             return found
@@ -119,7 +121,7 @@ class Glosser:
         return Gloss(self._all(ranked), source, english, False, wpos, feat, text)
 
     def _all(self, ranked: list[tuple]) -> str:
-        """Every trusted translation, best first, leaving out senses far rarer than the first."""
+        """The best trusted translations, leaving out senses far rarer than the first."""
         best = ranked[0]
         plain, labelled = [], []
         for score, text, wpos, source, english, feat in ranked:
@@ -132,7 +134,7 @@ class Glosser:
                 labelled.append(self._inflect(text, wpos, feat))
         # Words that need a grammar label only stand in when there are no others.
         first = plain or labelled
-        return self.lang.separator.join(dict.fromkeys(first))
+        return self.lang.separator.join(list(dict.fromkeys(first))[:MOST])
 
     def _ranked(self, k: str, doubtful: bool = False) -> list[tuple]:
         # Readings of the answer: as a word in its own right, and as a form of others.
