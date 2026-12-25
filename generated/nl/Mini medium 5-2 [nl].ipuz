@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-2 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   5,
+   6,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "C",
+   "A",
+   "R"
+  ],
+  [
+   "#",
+   "#",
+   "L",
+   "I",
+   "E"
+  ],
+  [
+   "S",
+   "W",
+   "O",
+   "R",
+   "D"
+  ],
+  [
+   "H",
+   "A",
+   "S",
+   "#",
+   "#"
+  ],
+  [
+   "E",
+   "Y",
+   "E",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "auto, wagen"
+   ],
+   [
+    4,
+    "leugen, liegen, liggen"
+   ],
+   [
+    5,
+    "zwaard"
+   ],
+   [
+    7,
+    "heeft"
+   ],
+   [
+    8,
+    "oog"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "dichten, sluiten, nabije, dichtbij, dichtdoen, afsluiten, beëindigen"
+   ],
+   [
+    2,
+    "lucht"
+   ],
+   [
+    3,
+    "rood"
+   ],
+   [
+    5,
+    "zij"
+   ],
+   [
+    6,
+    "weg, manier"
+   ]
+  ]
+ }
+}

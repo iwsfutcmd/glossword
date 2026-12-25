@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-6 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   7
+  ],
+  [
+   "#",
+   "#",
+   8,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   9,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "H",
+   "A",
+   "Y",
+   "#",
+   "#"
+  ],
+  [
+   "I",
+   "C",
+   "E",
+   "#",
+   "#"
+  ],
+  [
+   "S",
+   "T",
+   "A",
+   "T",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "S",
+   "I",
+   "R"
+  ],
+  [
+   "#",
+   "#",
+   "T",
+   "E",
+   "A"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "hooi"
+   ],
+   [
+    4,
+    "ijs"
+   ],
+   [
+    5,
+    "staat, toestand"
+   ],
+   [
+    8,
+    "meneer, mijnheer"
+   ],
+   [
+    9,
+    "thee"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "zijn"
+   ],
+   [
+    2,
+    "handelen, daad, optreden, wet"
+   ],
+   [
+    3,
+    "gist"
+   ],
+   [
+    6,
+    "knopen, vastknopen, binden, strikken, gelijke stand"
+   ],
+   [
+    7,
+    "tijdperk"
+   ]
+  ]
+ }
+}

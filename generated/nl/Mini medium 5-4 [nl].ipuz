@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-4 [Dutch]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   5,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "S",
+   "O",
+   "N"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "T",
+   "W",
+   "O"
+  ],
+  [
+   "#",
+   "#",
+   "W",
+   "E",
+   "N",
+   "T"
+  ],
+  [
+   "D",
+   "R",
+   "O",
+   "P",
+   "#",
+   "#"
+  ],
+  [
+   "O",
+   "U",
+   "R",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "E",
+   "N",
+   "D",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "zoon"
+   ],
+   [
+    4,
+    "twee"
+   ],
+   [
+    5,
+    "ging"
+   ],
+   [
+    6,
+    "druppel, laten vallen"
+   ],
+   [
+    8,
+    "ons, onze"
+   ],
+   [
+    9,
+    "einde, uiteinde, eindigen, ophouden, einden, beëindigen"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "stap, stappen, voetstap"
+   ],
+   [
+    2,
+    "eigen, bezitten, hebben"
+   ],
+   [
+    3,
+    "niet"
+   ],
+   [
+    5,
+    "woord"
+   ],
+   [
+    6,
+    "hinde, moerhaas, voedster, moer, damherthinde, reegeit"
+   ],
+   [
+    7,
+    "rennen, lopen"
+   ]
+  ]
+ }
+}

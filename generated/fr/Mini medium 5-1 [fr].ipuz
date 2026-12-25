@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-1 [French]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   7,
+   0,
+   8,
+   9
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   10,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   11,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "A",
+   "S",
+   "S",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "L",
+   "E",
+   "T",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "L",
+   "E",
+   "A",
+   "D",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "B",
+   "O",
+   "T",
+   "H"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "W",
+   "O",
+   "O"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "N",
+   "O",
+   "W"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "cul, âne, idiot, imbécile, tête de nœud, moule à merde"
+   ],
+   [
+    4,
+    "laisser, louer"
+   ],
+   [
+    5,
+    "plomb, guider"
+   ],
+   [
+    7,
+    "tous les deux, les deux, tout deux"
+   ],
+   [
+    10,
+    "courtiser, faire la cour (à)"
+   ],
+   [
+    11,
+    "maintenant"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "tout, tous, toutes"
+   ],
+   [
+    2,
+    "voir"
+   ],
+   [
+    3,
+    "poignarder, frapper d'un coup de couteau, percée"
+   ],
+   [
+    6,
+    "à bas, en bas, duvet, sud"
+   ],
+   [
+    8,
+    "trop, aussi"
+   ],
+   [
+    9,
+    "comment, comme, que"
+   ]
+  ]
+ }
+}

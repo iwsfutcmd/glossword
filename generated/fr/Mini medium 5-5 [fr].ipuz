@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-5 [French]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "C",
+   "A",
+   "P"
+  ],
+  [
+   "#",
+   "M",
+   "O",
+   "R",
+   "E"
+  ],
+  [
+   "R",
+   "A",
+   "V",
+   "E",
+   "N"
+  ],
+  [
+   "I",
+   "D",
+   "E",
+   "A",
+   "#"
+  ],
+  [
+   "P",
+   "E",
+   "R",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "bonnet, casquette, tuque, capsule, bouchon, capuchon, couvercle, opercule"
+   ],
+   [
+    4,
+    "plus, davantage"
+   ],
+   [
+    5,
+    "grand corbeau, corbeau"
+   ],
+   [
+    6,
+    "idée"
+   ],
+   [
+    7,
+    "par"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "couvrir, couvercle, couverture"
+   ],
+   [
+    2,
+    "zone, région, superficie"
+   ],
+   [
+    3,
+    "stylo, enclos"
+   ],
+   [
+    4,
+    "fait, fabriqué"
+   ],
+   [
+    5,
+    "ripper, se déchirer, REP"
+   ]
+  ]
+ }
+}

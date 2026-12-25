@@ -1,0 +1,293 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Midi medium 5-5 [French]",
+ "dimensions": {
+  "width": 8,
+  "height": 8
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   4,
+   5,
+   6
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   8,
+   0,
+   0,
+   0
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   10,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   11,
+   12,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   13,
+   0,
+   14,
+   "#",
+   "#"
+  ],
+  [
+   15,
+   16,
+   17,
+   0,
+   "#",
+   18,
+   19,
+   20
+  ],
+  [
+   21,
+   0,
+   0,
+   0,
+   "#",
+   22,
+   0,
+   0
+  ],
+  [
+   23,
+   0,
+   0,
+   "#",
+   "#",
+   24,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "H",
+   "E",
+   "R",
+   "#",
+   "#",
+   "R",
+   "O",
+   "T"
+  ],
+  [
+   "O",
+   "R",
+   "E",
+   "#",
+   "H",
+   "A",
+   "I",
+   "R"
+  ],
+  [
+   "P",
+   "A",
+   "D",
+   "#",
+   "O",
+   "N",
+   "L",
+   "Y"
+  ],
+  [
+   "#",
+   "#",
+   "S",
+   "U",
+   "M",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "S",
+   "E",
+   "T",
+   "#",
+   "#"
+  ],
+  [
+   "T",
+   "Y",
+   "P",
+   "E",
+   "#",
+   "O",
+   "P",
+   "T"
+  ],
+  [
+   "W",
+   "O",
+   "O",
+   "D",
+   "#",
+   "L",
+   "I",
+   "E"
+  ],
+  [
+   "O",
+   "U",
+   "T",
+   "#",
+   "#",
+   "D",
+   "E",
+   "N"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "la, sa, son, elle"
+   ],
+   [
+    4,
+    "pourrir"
+   ],
+   [
+    7,
+    "minerai"
+   ],
+   [
+    8,
+    "cheveu, cheveux, chevelure, poils, poil"
+   ],
+   [
+    9,
+    "bloc-notes, coussinet"
+   ],
+   [
+    10,
+    "unique, seul, seulement, uniquement, que"
+   ],
+   [
+    11,
+    "somme, additionner"
+   ],
+   [
+    13,
+    "ensemble, mettre, poser, régler"
+   ],
+   [
+    15,
+    "genre, sorte, taper"
+   ],
+   [
+    18,
+    "opter"
+   ],
+   [
+    21,
+    "bois"
+   ],
+   [
+    22,
+    "mensonge, mentir, mythonner, être étendu, gésir, être couché"
+   ],
+   [
+    23,
+    "dehors, hors"
+   ],
+   [
+    24,
+    "antre, tanière, repaire"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "sauter à cloche-pied, houblon"
+   ],
+   [
+    2,
+    "ère, période, époque"
+   ],
+   [
+    3,
+    "rouges"
+   ],
+   [
+    4,
+    "courait, couru"
+   ],
+   [
+    5,
+    "huile, pétrole"
+   ],
+   [
+    6,
+    "essayer, tâcher, tenter, goûter, tentative, essai, tester, traduire en justice"
+   ],
+   [
+    8,
+    "foyer, domicile, chez soi, à la maison, à domicile, patrie"
+   ],
+   [
+    12,
+    "utilisé, d'occasion, usagé"
+   ],
+   [
+    14,
+    "dit, raconté"
+   ],
+   [
+    15,
+    "deux"
+   ],
+   [
+    16,
+    "tu, vous, vous autres, toi"
+   ],
+   [
+    17,
+    "marmite, casserole"
+   ],
+   [
+    19,
+    "tarte"
+   ],
+   [
+    20,
+    "dix"
+   ]
+  ]
+ }
+}

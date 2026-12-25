@@ -14,7 +14,7 @@ ALL = [(size, g.split()) for size, gs in GRIDS.items() for g in gs]
 @pytest.mark.parametrize("size,rows", ALL)
 def test_grids_are_sound(size, rows):
     side = len(rows)
-    assert side in {"mini": (5, 6), "midi": (7, 8, 9)}[size]
+    assert side in {"mini": (5, 6), "midi": (8, 9)}[size]
     assert all(len(r) == side for r in rows)
     assert all(len(run) >= 3 for _, run in slots(rows))
     # Every square crosses, and all the squares are connected.

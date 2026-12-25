@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-5 [Dutch]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   7,
+   0,
+   8,
+   9
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   10,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   11,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "A",
+   "S",
+   "S",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "L",
+   "E",
+   "T",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "L",
+   "E",
+   "A",
+   "D",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "R",
+   "E",
+   "A",
+   "D"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "A",
+   "G",
+   "O"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "L",
+   "E",
+   "G"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "kont, reet, ezel"
+   ],
+   [
+    4,
+    "laten, toestaan, verhuren"
+   ],
+   [
+    5,
+    "lood, leiden"
+   ],
+   [
+    7,
+    "lezen, voorlezen"
+   ],
+   [
+    10,
+    "geleden"
+   ],
+   [
+    11,
+    "been, poot"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "al, alle, allemaal"
+   ],
+   [
+    2,
+    "zien, aanschouwen, bekijken, bezien"
+   ],
+   [
+    3,
+    "ster"
+   ],
+   [
+    6,
+    "overeenkomst, afspraak"
+   ],
+   [
+    8,
+    "leeftijd, ouderdom, tijdperk, era, tijd, epoch, oud worden, verouderen, generatie, volwassenheid, meerderjarigheid, oud doen worden, doen verouderen"
+   ],
+   [
+    9,
+    "hond"
+   ]
+  ]
+ }
+}

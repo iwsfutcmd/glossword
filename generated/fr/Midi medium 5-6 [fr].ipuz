@@ -1,0 +1,293 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Midi medium 5-6 [French]",
+ "dimensions": {
+  "width": 8,
+  "height": 8
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   4,
+   5,
+   6
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   8,
+   0,
+   0,
+   0
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   10,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   11,
+   0,
+   12,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   13,
+   0,
+   14,
+   15,
+   "#"
+  ],
+  [
+   16,
+   17,
+   18,
+   0,
+   "#",
+   19,
+   0,
+   20
+  ],
+  [
+   21,
+   0,
+   0,
+   0,
+   "#",
+   22,
+   0,
+   0
+  ],
+  [
+   23,
+   0,
+   0,
+   "#",
+   "#",
+   24,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "A",
+   "R",
+   "K",
+   "#",
+   "#",
+   "B",
+   "R",
+   "A"
+  ],
+  [
+   "P",
+   "A",
+   "N",
+   "#",
+   "W",
+   "A",
+   "I",
+   "T"
+  ],
+  [
+   "T",
+   "I",
+   "E",
+   "#",
+   "E",
+   "D",
+   "G",
+   "E"
+  ],
+  [
+   "#",
+   "N",
+   "E",
+   "A",
+   "R",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "B",
+   "E",
+   "A",
+   "M",
+   "#"
+  ],
+  [
+   "E",
+   "V",
+   "I",
+   "L",
+   "#",
+   "L",
+   "E",
+   "T"
+  ],
+  [
+   "L",
+   "I",
+   "N",
+   "E",
+   "#",
+   "A",
+   "S",
+   "H"
+  ],
+  [
+   "F",
+   "A",
+   "N",
+   "#",
+   "#",
+   "S",
+   "H",
+   "Y"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "arche"
+   ],
+   [
+    4,
+    "soutien-gorge, soutif"
+   ],
+   [
+    7,
+    "poêle, casserole"
+   ],
+   [
+    8,
+    "attendre, patienter"
+   ],
+   [
+    9,
+    "lier, égalité, match nul, remise"
+   ],
+   [
+    10,
+    "bord"
+   ],
+   [
+    11,
+    "près, proche, près de"
+   ],
+   [
+    13,
+    "madrier, faisceau, poutre"
+   ],
+   [
+    16,
+    "mal, mauvais, méchant"
+   ],
+   [
+    19,
+    "laisser, louer"
+   ],
+   [
+    21,
+    "ligne, trait, file, queue, droite"
+   ],
+   [
+    22,
+    "cendre"
+   ],
+   [
+    23,
+    "éventail, ventilateur, admirateur"
+   ],
+   [
+    24,
+    "timide, gêné, réservé, timoré, embarrassé, prudent"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "apte"
+   ],
+   [
+    2,
+    "pluie, pleuvoir, royer"
+   ],
+   [
+    3,
+    "genou"
+   ],
+   [
+    4,
+    "mauvais, méchant"
+   ],
+   [
+    5,
+    "truquer, trafiquer, foreuse, gréements, gréer, costume, tenue, harnacher"
+   ],
+   [
+    6,
+    "mangé, mangeait"
+   ],
+   [
+    8,
+    "étaient"
+   ],
+   [
+    12,
+    "capable"
+   ],
+   [
+    14,
+    "hélas"
+   ],
+   [
+    15,
+    "maillage, maille"
+   ],
+   [
+    16,
+    "elfe, lutin, farfadet"
+   ],
+   [
+    17,
+    "par"
+   ],
+   [
+    18,
+    "auberge"
+   ],
+   [
+    20,
+    "ton, ta, tes"
+   ]
+  ]
+ }
+}

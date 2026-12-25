@@ -19,7 +19,7 @@ DEFAULT_LABELS = {"plural": "pl.", "third": "3sg.", "past": "past", "ing": "-ing
 #: thinks of, so it is used only when nothing better turns up.
 MINOR = 0.25
 #: Text that is a note or broken markup, not a word: "plural: عيون", "ba(y\\n)...mange".
-NOTE = re.compile(r":|\.\.\.|\\n")
+NOTE = re.compile(r":|\.\.\.|\\n|[\[\]^+{}]")
 NAMES = {"name"}
 #: Parts of words and the like, never an answer on their own.
 SKIP_POS = {"prefix", "suffix", "infix", "interfix", "character", "symbol"}
@@ -60,6 +60,10 @@ class Gloss:
     feature: str = ""
     #: The foreign dictionary form behind `text`.
     word: str = ""
+
+
+def is_note(text: str) -> bool:
+    return bool(NOTE.search(text)) or text.count("(") != text.count(")")
 
 
 def matches(tags: set[str], patterns: list[str]) -> bool:
@@ -160,7 +164,7 @@ class Glosser:
                 f"SELECT en, pos, langs, ord, lang, word, tags FROM tr WHERE {where} ORDER BY rowid",
                 (k, *codes, lemma, lemma, pos)):
             t = set(tags.split())
-            if NOTE.search(word):
+            if is_note(word):
                 continue
             if wpos in SKIP_POS or t & SKIP or matches(t, self.lang.skip_tags) or key(word) == k:
                 continue
@@ -179,7 +183,7 @@ class Glosser:
         for en, wpos, ord_, lang, word in self.db.execute(
                 f"SELECT en, pos, ord, lang, word FROM rev WHERE key=? AND lang IN ({self._codes}) "
                 "AND (? IS NULL OR pos=?) ORDER BY rowid", (k, *codes, pos, pos)):
-            if wpos in SKIP_POS or key(word) == k or NOTE.search(word):
+            if wpos in SKIP_POS or key(word) == k or is_note(word):
                 continue
             if not doubtful and (ord_ or self._means_other(word, k)):
                 continue

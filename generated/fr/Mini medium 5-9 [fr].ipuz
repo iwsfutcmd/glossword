@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-9 [French]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "I",
+   "L",
+   "L"
+  ],
+  [
+   "#",
+   "F",
+   "R",
+   "E",
+   "E"
+  ],
+  [
+   "A",
+   "L",
+   "O",
+   "N",
+   "G"
+  ],
+  [
+   "S",
+   "E",
+   "N",
+   "D",
+   "#"
+  ],
+  [
+   "K",
+   "E",
+   "Y",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "malade"
+   ],
+   [
+    4,
+    "libre, libérer, dégager, affranchir, gratuitement, gratis, gratos, disponible, sans"
+   ],
+   [
+    5,
+    "le long de, accompagné"
+   ],
+   [
+    6,
+    "envoyer"
+   ],
+   [
+    7,
+    "clé, clef, touche"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "ironie, ironie du sort"
+   ],
+   [
+    2,
+    "prêter"
+   ],
+   [
+    3,
+    "jambe"
+   ],
+   [
+    4,
+    "s'enfuir, prendre la fuite, fuir, échapper"
+   ],
+   [
+    5,
+    "demander, poser une question"
+   ]
+  ]
+ }
+}

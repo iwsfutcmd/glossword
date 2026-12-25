@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-9 [Dutch]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   7,
+   0,
+   8,
+   9
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   10,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   11,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "T",
+   "A",
+   "N",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "O",
+   "N",
+   "E",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "E",
+   "Y",
+   "E",
+   "S",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "D",
+   "A",
+   "T",
+   "A"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "G",
+   "O",
+   "D"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "A",
+   "N",
+   "D"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "looien, leerlooien, tanen, bruinen, bronzen, gebruinde kleur, gebruind, gebruinde"
+   ],
+   [
+    4,
+    "één, een"
+   ],
+   [
+    5,
+    "ogen"
+   ],
+   [
+    7,
+    "gegevens"
+   ],
+   [
+    10,
+    "godheid"
+   ],
+   [
+    11,
+    "en"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "teen"
+   ],
+   [
+    2,
+    "enig, elk"
+   ],
+   [
+    3,
+    "behoefte, vereisen, nodig hebben, behoeven, benodigen, moeten, moeten hebben"
+   ],
+   [
+    6,
+    "sage"
+   ],
+   [
+    8,
+    "duizend kilo"
+   ],
+   [
+    9,
+    "toevoegen, optellen"
+   ]
+  ]
+ }
+}

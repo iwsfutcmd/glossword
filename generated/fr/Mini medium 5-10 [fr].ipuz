@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-10 [French]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   5,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "F",
+   "O",
+   "R"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "L",
+   "I",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "T",
+   "O",
+   "L",
+   "D"
+  ],
+  [
+   "B",
+   "L",
+   "O",
+   "W",
+   "#",
+   "#"
+  ],
+  [
+   "R",
+   "A",
+   "W",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "O",
+   "W",
+   "N",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "pour, parce que, car, vers, depuis, pendant"
+   ],
+   [
+    4,
+    "mensonge, mentir, mythonner, être étendu, gésir, être couché"
+   ],
+   [
+    5,
+    "dit, raconté"
+   ],
+   [
+    6,
+    "souffler, coup"
+   ],
+   [
+    8,
+    "cru"
+   ],
+   [
+    9,
+    "posséder, propre"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "couler, écoulement, flux"
+   ],
+   [
+    2,
+    "huile, pétrole"
+   ],
+   [
+    3,
+    "rouge"
+   ],
+   [
+    5,
+    "ville, bourg"
+   ],
+   [
+    6,
+    "frérot"
+   ],
+   [
+    7,
+    "loi, droit, théorème"
+   ]
+  ]
+ }
+}

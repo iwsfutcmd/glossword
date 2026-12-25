@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 5-3 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "S",
+   "A",
+   "Y"
+  ],
+  [
+   "#",
+   "W",
+   "E",
+   "R",
+   "E"
+  ],
+  [
+   "L",
+   "I",
+   "V",
+   "E",
+   "S"
+  ],
+  [
+   "I",
+   "D",
+   "E",
+   "A",
+   "#"
+  ],
+  [
+   "T",
+   "E",
+   "N",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "zeggen, luiden, opzeggen, opgeven"
+   ],
+   [
+    4,
+    "waren"
+   ],
+   [
+    5,
+    "levens"
+   ],
+   [
+    6,
+    "idee"
+   ],
+   [
+    7,
+    "tien"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "zeven"
+   ],
+   [
+    2,
+    "gebied, oppervlakte"
+   ],
+   [
+    3,
+    "ja"
+   ],
+   [
+    4,
+    "wijd, breed"
+   ],
+   [
+    5,
+    "verlicht, aangestoken"
+   ]
+  ]
+ }
+}

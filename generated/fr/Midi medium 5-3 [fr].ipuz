@@ -1,0 +1,293 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Midi medium 5-3 [French]",
+ "dimensions": {
+  "width": 8,
+  "height": 8
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   4,
+   5,
+   6
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   8,
+   0,
+   0,
+   0
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   10,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   11,
+   12,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   13,
+   0,
+   14,
+   "#",
+   "#"
+  ],
+  [
+   15,
+   16,
+   17,
+   0,
+   "#",
+   18,
+   19,
+   20
+  ],
+  [
+   21,
+   0,
+   0,
+   0,
+   "#",
+   22,
+   0,
+   0
+  ],
+  [
+   23,
+   0,
+   0,
+   "#",
+   "#",
+   24,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "G",
+   "A",
+   "S",
+   "#",
+   "#",
+   "W",
+   "A",
+   "S"
+  ],
+  [
+   "O",
+   "N",
+   "E",
+   "#",
+   "D",
+   "A",
+   "R",
+   "K"
+  ],
+  [
+   "D",
+   "Y",
+   "E",
+   "#",
+   "A",
+   "R",
+   "M",
+   "Y"
+  ],
+  [
+   "#",
+   "#",
+   "N",
+   "O",
+   "T",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "P",
+   "E",
+   "R",
+   "#",
+   "#"
+  ],
+  [
+   "W",
+   "I",
+   "F",
+   "E",
+   "#",
+   "A",
+   "D",
+   "D"
+  ],
+  [
+   "E",
+   "V",
+   "E",
+   "N",
+   "#",
+   "S",
+   "I",
+   "R"
+  ],
+  [
+   "B",
+   "Y",
+   "E",
+   "#",
+   "#",
+   "H",
+   "E",
+   "Y"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "gaz, essence"
+   ],
+   [
+    4,
+    "était"
+   ],
+   [
+    7,
+    "un, une"
+   ],
+   [
+    8,
+    "obscur, sombre, noir, obscurité, foncé"
+   ],
+   [
+    9,
+    "teinture, teindre"
+   ],
+   [
+    10,
+    "armée"
+   ],
+   [
+    11,
+    "pas, ne"
+   ],
+   [
+    13,
+    "par"
+   ],
+   [
+    15,
+    "femme, épouse"
+   ],
+   [
+    18,
+    "additionner, ajouter, sommer, faire une addition"
+   ],
+   [
+    21,
+    "même, pair"
+   ],
+   [
+    22,
+    "monsieur"
+   ],
+   [
+    23,
+    "au revoir, salut"
+   ],
+   [
+    24,
+    "hé, coucou, holà"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "dieu, divinité, Dieu"
+   ],
+   [
+    2,
+    "n'importe quel, quelconque, n'importe qui, tous, tout le monde, du tout"
+   ],
+   [
+    3,
+    "vu"
+   ],
+   [
+    4,
+    "guerre"
+   ],
+   [
+    5,
+    "bras"
+   ],
+   [
+    6,
+    "ciel"
+   ],
+   [
+    8,
+    "rendez-vous, datte"
+   ],
+   [
+    12,
+    "ouvrir, ouvert, s'ouvrir"
+   ],
+   [
+    14,
+    "éruption, éruption cutanée, irritation (de la peau), hâtif, impulsif"
+   ],
+   [
+    15,
+    "toile"
+   ],
+   [
+    16,
+    "lierre"
+   ],
+   [
+    17,
+    "honoraires, tarif"
+   ],
+   [
+    19,
+    "mourir, expirer, trépasser, crever, dé"
+   ],
+   [
+    20,
+    "sec, sécher, faire sécher"
+   ]
+  ]
+ }
+}
