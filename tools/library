@@ -1,0 +1,20 @@
+#!/bin/sh
+# Read-only access to the owner's linguistics library, through the bookshelf repo's relay client.
+# Usage: tools/library find|toc|text|page|evict ...   (--help on each)
+# The relay key is read by that client from ~/.config/bookshelf/env; nothing here handles it.
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd)
+bookshelf=${BOOKSHELF_DIR:-$here/../bookshelf}
+[ -f "$bookshelf/src/bookshelf/read.py" ] || {
+  echo "No bookshelf checkout at $bookshelf; set BOOKSHELF_DIR." >&2; exit 1; }
+bookshelf=$(cd "$bookshelf" && pwd)
+cmd=${1:-}
+case "$cmd" in
+  find|page|evict) shift; set -- "$cmd" "$@" ;;
+  # This key cannot write, so don't try to store what is read.
+  text|toc) shift; set -- "$cmd" --no-store "$@" ;;
+  *) echo "usage: tools/library find|toc|text|page|evict ... (read-only)" >&2; exit 2 ;;
+esac
+uv sync --quiet --project "$here"
+cd "$bookshelf"
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bookshelf/src" exec "$here/.venv/bin/python" -m bookshelf.read "$@"

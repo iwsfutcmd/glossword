@@ -1,0 +1,36 @@
+# Clue languages. Any Wiktionary code works without an entry here (`--lang tr`): an entry only
+# tunes it. Keys:
+#   codes         Wiktionary language codes to look in, in order
+#   strip_marks   drop optional vowel marks (Arabic harakat, Hebrew niqqud)
+#   skip_tags     translations carrying these tags are another variety (* is a wildcard)
+#   tagged        other codes to look in, only for translations with these tags
+#   separator     what goes between alternative translations (default ", ")
+#   use_entries   also offer words from the language's own entries, where few translations are listed
+#   fallback      language to borrow a gloss from when this one has none; borrowed glosses are
+#                 followed by `fallback_note`, so the learner can tell
+#   forms         for an inflected English answer, the target form to use, by Wiktionary's tags;
+#                 "=" means the dictionary form already says it (Arabic verbs are cited in the past)
+#   labels        what to add after the dictionary form when there is no such form
+# Inflections: plural, third (agrees), past, ing, comparative, superlative.
+
+[arb]
+name = "Modern Standard Arabic"
+codes = ["ar", "arb"]
+strip_marks = true
+separator = "، "
+skip_tags = ["*-Arabic", "dialectal", "colloquial"]
+forms = { plural = ["plural"], third = ["non-past"], past = ["="], ing = ["noun-from-verb"], comparative = ["elative"], superlative = ["elative"] }
+labels = { plural = "جمع", third = "مضارع", ing = "مصدر", comparative = "تفضيل", superlative = "تفضيل" }
+
+[apc]
+name = "Levantine Arabic"
+codes = ["apc", "ajp"]
+use_entries = true
+tagged = { ar = ["*Levantine-Arabic"] }
+strip_marks = true
+separator = "، "
+fallback = "arb"
+fallback_note = "فصحى"
+# No `third`: Wiktionary cites the Levantine present in the first person (باكل, "I eat").
+forms = { plural = ["plural"], past = ["="], ing = ["noun-from-verb"], comparative = ["elative"], superlative = ["elative"] }
+labels = { plural = "جمع", third = "مضارع", ing = "مصدر", comparative = "تفضيل", superlative = "تفضيل" }

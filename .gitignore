@@ -1,0 +1,16 @@
+# Third-party puzzles, and anything derived from books, stay out of Git.
+/puzzles/
+*.puz
+*.ipuz
+*.pdf
+*.png
+books-cache/
+
+.venv/
+__pycache__/
+!/examples/*.ipuz
+!/generated/**/*.ipuz
+
+# Built from the Wiktionary dump (python -m glossword index)
+/data/
+/out/

@@ -1,0 +1,12 @@
+{
+  "version": "http://ipuz.org/v2",
+  "kind": ["http://ipuz.org/crossword#1"],
+  "title": "Arabic test 3×3",
+  "dimensions": {"width": 3, "height": 3},
+  "puzzle": [[1, 2, 3], [4, 0, 0], [5, 0, 0]],
+  "solution": [["H", "A", "T"], ["I", "C", "E"], ["D", "E", "N"]],
+  "clues": {
+    "Across": [[1, "قبعة"], [4, "ثلج"], [5, "عرين"]],
+    "Down": [[1, "أخفى"], [2, "آس"], [3, "عشرة"]]
+  }
+}

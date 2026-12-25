@@ -1,0 +1,51 @@
+# glossword
+
+Crosswords for language learners. Take an existing English crossword grid, keep the answers, and
+replace each clue with a plain gloss in the language being learned (FISH → سمك).
+
+## Decisions
+- Output is ipuz v2 (`http://ipuz.org/v2`, kind `http://ipuz.org/crossword#1`), UTF-8, read by Forkyz.
+- Start with minis (about 5×5) and midis (about 9×9 to 11×11).
+
+## Rules
+- Source puzzles are copyrighted: keep them in `puzzles/` (ignored by Git), never commit them.
+- Clues are in the target language's own script, NFC.
+
+## The linguistics library
+The owner's library is reached through the relay client in the sibling `../bookshelf` checkout
+(override with `BOOKSHELF_DIR`). Use it to check glosses, forms and dialect.
+
+    tools/library find <words>              # search the catalogue
+    tools/library toc <path>
+    tools/library text <path> --pages N-M
+    tools/library page <path> <n>           # page image
+    tools/library evict                     # empty the local cache when done
+
+- Access here is read-only. The key is in `~/.config/bookshelf/env`, which the client reads itself:
+  never print it, copy it or commit it.
+- Follow "Answering questions" in `../bookshelf/CLAUDE.md`: read only the pages needed, cite the
+  printed page, check non-Latin forms on the page image, never touch `_personal`.
+- Never commit book text or page images.
+- If PyICU has to be built again: `PKG_CONFIG_PATH=/opt/homebrew/opt/icu4c/lib/pkgconfig uv sync`.
+
+## Using it
+
+    python -m glossword index ../wiktionary_extract/raw-wiktextract-data.jsonl   # once, about 2 min
+    python -m glossword convert puzzles/*.puz --lang arb --lang apc --review     # writes out/
+    python -m glossword gloss fish coats --lang arb --lang tr
+    python -m glossword generate --lang arb --size mini --level easy --count 10 --out generated/arb
+    python -m pytest
+
+(with `.venv/bin/python`, or `uv run`)
+
+- Languages are data: any Wiktionary code works, and `languages.toml` tunes it. Keep language
+  rules there, out of the code.
+- A wrong gloss is worse than none. Doubtful ones go to `out/review-<lang>.tsv` with candidates;
+  checked ones go in `glosses/<lang>.tsv` (answer, tab, gloss), which always win.
+- An answer without a gloss keeps its original English clue. Below `--min-coverage` (0.8) the
+  puzzle is skipped.
+- `generate` uses only words whose gloss is trusted and leads back to the same English word. The
+  owner wants no word filter, and every trusted translation in the clue.
+- Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
+- Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in
+  English (BILL lists the beak before the invoice).
