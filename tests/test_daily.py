@@ -48,3 +48,30 @@ for (const o of [b, c, d]) { assert.equal(S.merge(a, o), a); assert.equal(S.merg
 assert.equal(S.merge(undefined, b), b); assert.equal(S.merge(r({at: 1}), b), b);
 """
     subprocess.run(["node", "-e", script], cwd=DAILY, check=True)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_cursor():
+    # A 3x3 grid: 0-2, 3-5, 6-8. Words 0-2 are across, 3-5 down.
+    script = """
+const assert = require('assert'), C = require('./cursor.js'), phone = C.defaults(true), desk = C.defaults(false);
+const words = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8]].map(cells => ({cells}));
+const empty = (...cells) => c => cells.includes(c), all = c => true, at = (word, pos) => ({word, pos});
+assert.deepEqual(C.clue(words, at(0, 0), empty(5, 7)), at(1, 5));  // full clues are skipped, and full squares
+assert.deepEqual(C.clue(words, at(0, 0), empty(0)), at(3, 0));  // down follows across
+assert.deepEqual(C.clue(words, at(5, 2), empty(0)), at(0, 0));  // and across follows down
+assert.deepEqual(C.clue(words, at(0, 0), empty(4), true), at(4, 4));
+assert.deepEqual(C.clue(words, at(0, 1), empty()), at(1, 3));  // all full: the next clue
+assert.deepEqual(C.clue(words, at(0, 1), empty(), true), at(5, 2));
+assert.deepEqual(C.advance(words, at(0, 0), empty(2), false, phone), at(0, 2));  // skips filled
+assert.deepEqual(C.advance(words, at(0, 0), empty(2), true, phone), at(0, 1));  // writing over doesn't
+assert.deepEqual(C.advance(words, at(0, 2), empty(1, 4), false, phone), at(0, 1));  // back to the gap
+assert.deepEqual(C.advance(words, at(0, 2), empty(4), false, phone), at(1, 4));  // on to the next clue
+assert.deepEqual(C.advance(words, at(0, 2), empty(4), false, desk), at(0, 2));  // a computer stays
+assert.deepEqual(C.advance(words, at(0, 2), empty(1, 4), false, {...phone, jumpBack: false}), at(1, 4));
+assert.deepEqual(C.retreat(words, at(0, 1), phone), at(0, 0));
+assert.deepEqual(C.retreat(words, at(1, 3), phone), at(0, 2));
+assert.deepEqual(C.retreat(words, at(0, 0), phone), at(5, 8));
+assert.deepEqual(C.retreat(words, at(1, 3), desk), at(1, 3));
+"""
+    subprocess.run(["node", "-e", script], cwd=DAILY, check=True)

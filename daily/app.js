@@ -14,9 +14,19 @@ const T = {
   local: 'Your streak is saved in this browser only for now. Open the page signed in to Claude to sync it.',
   alone: 'Your streak is saved in this browser. Play in the same one each day, or add the page to your home screen.',
   synced: 'Your streak is synced to your account.', wait: 'Connecting to your saved streak…',
-  back: 'Back', help: 'Help', prev: 'Previous clue', next: 'Next clue', across: 'Across', down: 'Down', erase: 'Delete',
-  check: 'Check grid', letter: 'Show letter', word: 'Show word', all: 'Show all answers', clear: 'Clear grid',
-  wrong: 'The grid is full, but something is off. Help → Check grid marks it.', clean: 'No mistakes so far.',
+  back: 'Back', help: 'Check, reveal and clear', about: 'About this puzzle', settings: 'Puzzle settings', pencil: 'Pencil', rebus: 'Rebus',
+  prev: 'Previous clue', next: 'Next clue', across: 'Across', down: 'Down', turn: 'Switch direction', erase: 'Delete',
+  pause: 'Pause', paused: 'The puzzle is paused', unpause: 'Continue', done: 'Done', shut: 'Close',
+  menu: {auto: 'Autocheck', 'check-square': 'Check Square', 'check-word': 'Check Word', 'check-puzzle': 'Check Puzzle', more: 'More 〉',
+    'clear-incomplete': 'Clear Incomplete', 'clear-word': 'Clear Word', 'reset-puzzle': 'Reset Puzzle',
+    'reveal-square': 'Reveal Square', 'reveal-word': 'Reveal Word', 'reveal-puzzle': 'Reveal Puzzle', less: '〈 Back'},
+  options: {startOf: 'At the start of a word', backspaceAcross: 'Backspace into the previous word',
+    within: 'Within a word', skipFilled: 'Skip over filled squares', skipPencil: 'Even pencilled-in squares',
+    endOf: 'At the end of a word', jumpBack: 'Jump back to the first blank', autoAdvance: 'Jump to the next clue (if not jumping back)',
+    spacebar: 'Spacebar', clear: 'Clear the square and advance', toggle: 'Switch between Across and Down',
+    arrows: 'An arrow key that changes direction', stay: 'Stays in the same square', move: 'Moves in the direction of the arrow',
+    show: 'Display', timer: 'Show the timer'},
+  close: 'Almost there', wrong: 'The grid is full, but at least one square is wrong.', again: 'Keep trying',
   won: 'Solved!', late: 'Solved. Earlier days don’t change the streak.', gave: 'Here are the answers.', then: k => `Play the ${k}`, home: 'All puzzles',
   load: 'The puzzles didn’t load. Check your connection and reload the page.',
 };
@@ -135,8 +145,27 @@ function home() {
   $('sync').textContent = T[sync];
 }
 
-// ---- The puzzle on screen
+// ---- The puzzle on screen. Layout, sizes, keys and cursor follow the New York Times crossword.
 let cur = null;
+const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
+document.documentElement.classList.add(MOBILE ? 'mobile' : 'desktop');
+const settings = {...Cursor.defaults(MOBILE), ...ls.get('glossword.settings')};
+const svg = (tag, attrs, ...kids) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  e.append(...kids);
+  return e;
+};
+const stroke = {fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'};
+const icon = (d, w = 24, h = 24) => svg('svg', {viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'aria-hidden': 'true'}, svg('path', {d, ...stroke}));
+const ICON = {
+  back: 'M20 12H4M11 5l-7 7 7 7', pause: 'M9 6v12M15 6v12', chevron: 'M2 2l7 8-7 8',
+  info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v6M12 7.4v.2',
+  help: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
+  gear: 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 3-2 1.7v2.2l2 1.7-1.7 3-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-3 2-1.7v-2.2l-2-1.7 1.7-3 2.5.9 1.9-1.1z',
+  pencil: 'M4 20l1.2-4.6L16.6 4a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L8.6 18.8zM14.5 6.1l3.4 3.4',
+  erase: 'M9 5h11a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H9l-6.5-7zM11.5 9l6 6M17.5 9l-6 6',
+};
 function open(id) {
   const p = puzzles.get(id), n = p.grid.length;
   const at = (r, c) => r >= 0 && c >= 0 && r < n && c < n && p.grid[r][c] !== '#';
@@ -154,157 +183,264 @@ function open(id) {
   }
   words.sort((a, b) => a.dir < b.dir ? -1 : a.dir > b.dir ? 1 : a.n - b.n);
   words.forEach((w, i) => w.cells.forEach(c => inWord[w.dir][c] = i));
-  cur = {id, p, n, words, number, inWord, answer: p.grid.join(''), word: 0, pos: words[0].cells[0], bad: new Set(), ticking: Date.now()};
-  cur.rec = records[id] || {kind: p.kind, date: p.date, fill: '', help: [], seconds: 0, at: 0};
-  $('title').textContent = `${T.kind[p.kind]}, ${niceDate(p.date, {month: 'short', day: 'numeric'})}`;
+  cur = {id, p, n, words, number, inWord, answer: p.grid.join(''), word: 0, pos: words[0].cells[0], ticking: Date.now(), pencil: false, rebus: null};
+  cur.rec = structuredClone(records[id]) || {kind: p.kind, date: p.date, fill: '', help: [], seconds: 0, at: 0};
+  $('game').setAttribute('aria-label', `${T.kind[p.kind]}, ${niceDate(p.date, {month: 'long', day: 'numeric'})}`);
   $('grid').style.setProperty('--n', n);
+  // Cells are drawn on a 33-unit square: number at 11, letter at 22.
   $('grid').replaceChildren(...[...cur.answer].map((a, i) => {
     if (a === '#') return el('div', {className: 'c x'});
     const b = el('button', {className: 'c', tabIndex: -1, onclick: () => pick(i)});
-    if (number[i]) b.append(el('i', {textContent: number[i]}));
-    b.append(el('span'));
+    const s = svg('svg', {viewBox: '0 0 33 33', 'aria-hidden': 'true'}, svg('path', {class: 'mark'}),
+      svg('text', {x: 2, y: 11.5, 'font-size': 11}), svg('text', {class: 'g', x: 16.5, y: 30, 'font-size': 22, 'text-anchor': 'middle'}));
+    if (number[i]) s.childNodes[1].textContent = number[i];
+    b.append(s);
     return b;
   }));
-  $('lists').replaceChildren(...['across', 'down'].map(dir => el('div', {}, el('h3', {textContent: T[dir]}),
+  $('lists').replaceChildren(...['across', 'down'].map(dir => el('div', {className: 'list'}, el('h3', {textContent: T[dir]}), el('div', {className: 'scroll'},
     ...words.map((w, i) => ({w, i})).filter(x => x.w.dir === dir).map(({w, i}) => {
-      const b = el('button', {id: 'w' + i, onclick: () => go(i)}, el('span', {textContent: w.n}), el('bdi', {textContent: w.clue, lang: p.lang}));
+      const b = el('button', {id: 'w' + i, tabIndex: -1, onclick: () => go(i)}, el('b', {textContent: w.n}), el('bdi', {textContent: w.clue, lang: p.lang}));
       b.dir = p.dir;
       return b;
-    }))));
-  $('win').hidden = $('say').hidden = $('menu').hidden = true;
-  if (!cur.rec.doneOn) { const i = words.findIndex(w => w.cells.some(c => !letter(c))); if (i >= 0) go(i); }
-  finishView(); draw();
+    })))));
+  $('menu').hidden = true; closeModal(); keys('letters');
+  const first = [...cur.answer].findIndex((a, i) => a !== '#' && !letter(i));
+  if (first >= 0) { cur.pos = first; cur.word = inWord.across[first] ?? inWord.down[first]; }
+  finishView(); draw(); align();
 }
 const fillOf = () => (cur.rec.fill || '').padEnd(cur.answer.length, ' ');
-const letter = i => { const c = fillOf()[i]; return c === ' ' ? '' : c; };
-function adopt() { cur.rec = records[cur.id]; cur.bad.clear(); if (cur.rec.doneOn) finishView(); draw(); }
+const letter = i => { const c = fillOf()[i]; return c === ' ' ? '' : cur.rec.rebus?.[i] || c; };
+const has = (list, i) => !!cur.rec[list]?.includes(i);
+const mark = (list, i, on) => { cur.rec[list] = (cur.rec[list] || []).filter(x => x !== i); if (on) cur.rec[list].push(i); };
+// A square known to be right is locked, whether it was checked or shown.
+const locked = i => has('sure', i) || has('help', i) && letter(i) === cur.answer[i];
+const isOpen = i => !locked(i) && (!settings.skipFilled || !letter(i) || !settings.skipPencil && has('pen', i));
+const place = at => { cur.word = at.word; cur.pos = at.pos; };
+function adopt() { cur.rec = structuredClone(records[cur.id]); if (cur.rec.doneOn) finishView(); draw(); }
 function draw() {
   const w = cur.words[cur.word], done = !!cur.rec.doneOn;
+  const other = cur.inWord[w.dir === 'across' ? 'down' : 'across'][cur.pos];
   [...$('grid').children].forEach((e, i) => {
     if (cur.answer[i] === '#') return;
-    e.lastChild.textContent = letter(i);
-    e.className = 'c' + (!done && i === cur.pos ? ' on' : w.cells.includes(i) ? ' w' : '') + (cur.bad.has(i) ? ' bad' : '') + (cur.rec.help?.includes(i) ? ' help' : '');
+    const [line, , g] = e.firstChild.childNodes, busy = cur.rebus !== null && i === cur.pos, text = busy ? cur.rebus : letter(i);
+    g.textContent = text;
+    g.setAttribute('font-size', text.length > 1 ? Math.max(6, 30 / text.length) : 22);
+    g.setAttribute('class', 'g' + (has('sure', i) ? ' sure' : has('pen', i) ? ' pen' : ''));
+    const wrong = has('wrong', i), shown = has('help', i), was = has('mod', i);
+    line.setAttribute('class', 'mark' + (wrong ? ' wrong' : shown ? ' shown' : ' was'));
+    line.setAttribute('d', wrong ? 'M0 33L33 0' : shown || was ? 'M22 0H33V11Z' : '');
+    e.className = 'c' + (i === cur.pos ? ' on' : w.cells.includes(i) ? ' w' : '') + (busy ? ' rebus' : '');
     e.ariaLabel = `${Math.floor(i / cur.n) + 1}, ${i % cur.n + 1}: ${letter(i) || '–'}`;
   });
-  const clue = $('clue');
-  clue.dir = cur.p.dir;
-  clue.replaceChildren(el('bdi', {textContent: w.clue, lang: cur.p.lang}), el('span', {dir: 'ltr', textContent: `${w.n} ${T[w.dir]}`}));
-  cur.words.forEach((x, i) => { const b = $('w' + i); b.className = (i === cur.word ? 'cur ' : '') + (x.cells.every(letter) ? 'full' : ''); });
+  $('clue').dir = cur.p.dir;
+  $('clue').replaceChildren(...MOBILE ? [] : [el('b', {textContent: w.n + T[w.dir][0]})], el('bdi', {textContent: w.clue, lang: cur.p.lang}));
+  cur.words.forEach((x, i) => {
+    const b = $('w' + i);
+    b.className = i === cur.word ? 'cur' : (i === other ? 'cross ' : '') + (x.cells.every(letter) ? 'full' : '');
+    if (i === cur.word || i === other) { // keep both clues in view, without moving the page
+      const box = b.parentNode, top = b.offsetTop - box.offsetTop;
+      if (top < box.scrollTop || top + b.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top;
+    }
+  });
+  for (const b of document.querySelectorAll('[data-do=pencil]')) b.classList.toggle('picked', cur.pencil);
+  for (const b of document.querySelectorAll('[data-do=rebus]')) b.classList.toggle('picked', cur.rebus !== null);
+  $('helpB').classList.toggle('picked', !!cur.rec.auto);
+  $('clock').hidden = !settings.timer;
   tick();
 }
-function go(i, end) {
-  cur.word = (i + cur.words.length) % cur.words.length;
-  const cells = cur.words[cur.word].cells;
-  cur.pos = end ? cells.at(-1) : cells.find(c => !letter(c)) ?? cells[0];
-  draw();
-}
-function turn() { const other = cur.words[cur.word].dir === 'across' ? 'down' : 'across'; cur.word = cur.inWord[other][cur.pos] ?? cur.word; draw(); }
+// From the clue list: the first empty square of that clue.
+function go(i) { keep(); place({word: i, pos: cur.words[i].cells.find(c => !letter(c)) ?? cur.words[i].cells[0]}); draw(); }
+function hop(back) { keep(); place(Cursor.clue(cur.words, cur, isOpen, back)); draw(); }
+function turn() { cur.word = cur.inWord[cur.words[cur.word].dir === 'across' ? 'down' : 'across'][cur.pos] ?? cur.word; draw(); }
 function pick(i) {
   if (i === cur.pos) return turn();
+  keep();
   cur.pos = i;
-  cur.word = cur.inWord[cur.words[cur.word].dir][i] ?? cur.word;
+  cur.word = cur.inWord[cur.words[cur.word].dir][i] ?? cur.inWord.across[i] ?? cur.inWord.down[i];
   draw();
 }
-function put(i, ch) {
-  const f = [...fillOf()]; f[i] = ch || ' ';
-  cur.rec.fill = f.join(''); cur.bad.delete(i);
+function put(i, text) {
+  if (locked(i)) return;
+  const f = [...fillOf()];
+  f[i] = text.length > 1 ? '*' : text || ' ';
+  cur.rec.fill = f.join('');
+  const more = {...cur.rec.rebus};
+  delete more[i];
+  if (text.length > 1) more[i] = text;
+  cur.rec.rebus = more;
+  mark('pen', i, cur.pencil && text);
+  if (has('wrong', i)) { mark('wrong', i, false); mark('mod', i, true); }
+  if (cur.rec.auto && text) check([i]);
+}
+function check(cells) {
+  for (const i of cells) {
+    if (!letter(i)) continue;
+    const right = letter(i) === cur.answer[i];
+    mark('sure', i, right); mark('wrong', i, !right);
+    if (right) mark('pen', i, false);
+  }
 }
 function touch(soon) {
-  lap(); cur.rec.at = Date.now(); records[cur.id] = cur.rec; $('say').hidden = true;
+  lap(); cur.rec.at = Date.now(); records[cur.id] = structuredClone(cur.rec);
   save(cur.id, soon);
 }
 function type(ch) {
-  if (cur.rec.doneOn) return;
-  put(cur.pos, ch);
-  const cells = cur.words[cur.word].cells, k = cells.indexOf(cur.pos);
-  const open = cells.slice(k + 1).find(c => !letter(c));
-  touch();
-  if (won()) return;
-  if (open !== undefined) cur.pos = open;
-  else if (k < cells.length - 1) cur.pos = cells[k + 1];
-  else { // on to the next clue with an empty square
-    for (let j = 1; j < cur.words.length; j++) {
-      const i = (cur.word + j) % cur.words.length;
-      if (cur.words[i].cells.some(c => !letter(c))) return go(i);
-    }
-  }
-  draw();
+  if (cur.rec.doneOn || paused()) return;
+  if (cur.rebus !== null) { cur.rebus = (cur.rebus + ch).slice(0, 12); return draw(); }
+  const was = !!letter(cur.pos);
+  // Where to go is decided by the grid as it was before this letter.
+  const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), was, settings);
+  put(cur.pos, ch); place(to); touch();
+  if (!won()) draw();
 }
 function erase() {
-  if (cur.rec.doneOn) return;
-  const cells = cur.words[cur.word].cells, k = cells.indexOf(cur.pos);
-  if (!letter(cur.pos) && k > 0) cur.pos = cells[k - 1];
-  else if (!letter(cur.pos)) return go(cur.word - 1, true);
+  if (cur.rec.doneOn || paused()) return;
+  if (cur.rebus !== null) { cur.rebus = cur.rebus.slice(0, -1); return draw(); }
+  if (!letter(cur.pos) || locked(cur.pos)) place(Cursor.retreat(cur.words, cur, settings));
   put(cur.pos, ''); touch(); draw();
 }
-function step(dr, dc) {
-  const dir = dr ? 'down' : 'across';
-  if (cur.words[cur.word].dir !== dir && cur.inWord[dir][cur.pos] !== undefined) return turn();
-  let r = Math.floor(cur.pos / cur.n) + dr, c = cur.pos % cur.n + dc;
-  while (r >= 0 && c >= 0 && r < cur.n && c < cur.n) {
-    const i = r * cur.n + c;
-    if (cur.answer[i] !== '#') { cur.pos = i; cur.word = cur.inWord[dir][i] ?? cur.word; return draw(); }
-    r += dr; c += dc;
-  }
-}
-function won() {
-  const fill = fillOf(), open = [...cur.answer].some((a, i) => a !== '#' && fill[i] === ' ');
-  if (open) return false;
-  if ([...cur.answer].some((a, i) => a !== '#' && fill[i] !== a)) { say(T.wrong); return false; }
-  cur.rec.doneOn = Streak.today(); touch(true);
-  $('say').hidden = true;
-  finishView(true); draw();
-  return true;
-}
-function say(text) { $('say').textContent = text; $('say').hidden = false; }
-function finishView(fresh) {
-  const r = cur.rec, box = $('win');
-  $('kb').hidden = $('helpB').hidden = !!r.doneOn;
-  box.hidden = !r.doneOn;
-  if (!r.doneOn) return;
-  const kind = cur.p.kind, s = streak(kind), other = KINDS.find(k => k !== kind);
-  const kids = [el('h3', {textContent: r.revealed ? T.gave : Streak.counts(r) ? T.won : T.late})];
-  if (Streak.counts(r) && s.current) kids.push(el('p', {}, el('b', {textContent: num(s.current)}), `${T.kind[kind]}: ${T.days(s.current)}. ${T.solved(clock(r.seconds))}`));
-  else if (!r.revealed) kids.push(el('p', {textContent: T.solved(clock(r.seconds))}));
-  const row = el('div', {className: 'row'});
-  if (puzzles.has(idOf(other, today)) && !records[idOf(other, today)]?.doneOn) row.append(el('button', {textContent: T.then(T.kind[other].toLowerCase()), onclick: () => location.hash = other}));
-  row.append(el('button', {className: 'alt', textContent: T.home, onclick: () => location.hash = ''}));
-  box.replaceChildren(...kids, row);
-  if (fresh) [...$('grid').children].forEach((e, i) => setTimeout(() => e.classList.add('pop'), 30 + 14 * i));
-}
-function help(what) {
-  $('menu').hidden = true; $('helpB').ariaExpanded = 'false';
-  const wrong = i => letter(i) && letter(i) !== cur.answer[i];
-  const all = [...cur.answer].map((a, i) => a === '#' ? -1 : i).filter(i => i >= 0);
-  if (what === 'check') {
-    cur.bad = new Set(all.filter(wrong)); draw();
-    return cur.bad.size ? null : say(T.clean);
-  }
-  if (what === 'clear') { cur.rec.fill = ''; cur.bad.clear(); touch(); return go(0); }
-  const cells = what === 'letter' ? [cur.pos] : what === 'word' ? cur.words[cur.word].cells : all;
-  const given = cells.filter(i => letter(i) !== cur.answer[i]);
-  given.forEach(i => put(i, cur.answer[i]));
-  cur.rec.help = [...new Set([...(cur.rec.help || []), ...given])];
-  if (what === 'all') cur.rec.revealed = true;
+// Several letters in one square. Leaving the square, or the key again, keeps what was typed.
+function rebus() {
+  if (cur.rec.doneOn) return;
+  if (cur.rebus === null) { cur.rebus = letter(cur.pos); return draw(); }
+  const text = cur.rebus, was = !!letter(cur.pos);
+  cur.rebus = null;
+  const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), was, settings);
+  put(cur.pos, text);
+  if (text) place(to);
   touch();
   if (!won()) draw();
 }
-// The timer runs only while the puzzle is on screen and unsolved.
+function keep() { if (cur.rebus !== null) { put(cur.pos, cur.rebus); cur.rebus = null; touch(); } }
+function pencil() { cur.pencil = !cur.pencil; draw(); }
+function step(dr, dc) {
+  keep();
+  const dir = dr ? 'down' : 'across', turned = cur.words[cur.word].dir !== dir && cur.inWord[dir][cur.pos] !== undefined;
+  if (turned && settings.arrow === 'stay') return turn();
+  let r = Math.floor(cur.pos / cur.n) + dr, c = cur.pos % cur.n + dc;
+  while (r >= 0 && c >= 0 && r < cur.n && c < cur.n) {
+    const i = r * cur.n + c;
+    if (cur.answer[i] !== '#') { cur.pos = i; cur.word = cur.inWord[dir][i] ?? cur.inWord.across[i] ?? cur.inWord.down[i]; return draw(); }
+    r += dr; c += dc;
+  }
+  if (turned) turn();
+}
+function won() {
+  const squares = [...cur.answer].map((a, i) => i).filter(i => cur.answer[i] !== '#');
+  if (squares.some(i => !letter(i))) return false;
+  if (squares.some(i => letter(i) !== cur.answer[i])) {
+    draw();
+    modal(T.close, [T.wrong], [[T.again, closeModal]]);
+    return true;
+  }
+  cur.rec.doneOn = Streak.today(); touch(true);
+  finishView(true); draw();
+  return true;
+}
+// On a computer the clue bar sits over the grid, exactly as wide.
+function align() {
+  if (MOBILE || !cur) return;
+  const g = $('grid').getBoundingClientRect(), root = $('game').getBoundingClientRect();
+  $('game').style.setProperty('--gridx', g.left - root.left + 'px'); $('game').style.setProperty('--gridw', g.width + 'px');
+}
+addEventListener('resize', align);
+function finishView(fresh) {
+  const r = cur.rec, kind = cur.p.kind, s = streak(kind), other = KINDS.find(k => k !== kind);
+  $('kb').hidden = !MOBILE || !!r.doneOn;
+  $('game').classList.toggle('done', !!r.doneOn);
+  $('win').hidden = !r.doneOn;
+  if (!r.doneOn) return;
+  const nextUp = puzzles.has(idOf(other, today)) && !records[idOf(other, today)]?.doneOn;
+  const buttons = [...nextUp ? [[T.then(T.kind[other].toLowerCase()), () => location.hash = other]] : [], [T.home, () => location.hash = '']];
+  const title = r.revealed ? T.gave : Streak.counts(r) ? T.won : T.late;
+  const lines = r.revealed ? [] : [T.solved(clock(r.seconds))];
+  if (Streak.counts(r) && s.current) lines.push(el('b', {className: 'count', textContent: num(s.current)}), `${T.kind[kind]}: ${T.days(s.current)}`);
+  $('win').replaceChildren(el('p', {textContent: title}), el('div', {className: 'row'}, ...buttons.map(([t, f]) => el('button', {textContent: t, onclick: f}))));
+  if (fresh) modal(title, lines, buttons, true);
+}
+function help(what) {
+  $('menu').hidden = true; $('helpB').ariaExpanded = 'false';
+  if (cur.rec.doneOn) return;
+  keep();
+  const all = [...cur.answer].map((a, i) => i).filter(i => cur.answer[i] !== '#'), word = cur.words[cur.word].cells;
+  const [verb, scope] = what.split('-'), cells = scope === 'square' ? [cur.pos] : scope === 'word' ? word : all;
+  if (verb === 'auto') { cur.rec.auto = !cur.rec.auto; if (cur.rec.auto) check(all); }
+  if (verb === 'check') check(cells);
+  if (verb === 'reveal') {
+    for (const i of cells) if (!locked(i)) { put(i, cur.answer[i]); mark('wrong', i, false); mark('pen', i, false); mark('mod', i, false); mark('help', i, true); }
+    if (scope === 'puzzle') cur.rec.revealed = true;
+  }
+  if (verb === 'clear') {
+    const whole = w => w.cells.every(letter);
+    // "Incomplete" leaves letters that belong to a finished crossing word.
+    const drop = scope === 'incomplete' ? all.filter(i => !cur.words.some(w => w.cells.includes(i) && whole(w))) : cells;
+    drop.forEach(i => { put(i, ''); if (!letter(i)) { mark('wrong', i, false); mark('mod', i, false); } });
+  }
+  if (verb === 'reset') {
+    Object.assign(cur.rec, {fill: '', rebus: {}, pen: [], sure: [], wrong: [], mod: [], help: [], auto: false, seconds: 0});
+    cur.ticking = Date.now(); place({word: 0, pos: cur.words[0].cells[0]});
+  }
+  touch();
+  if (verb !== 'reveal' || !won()) draw();
+}
+const MENU = [['auto', 'check-square', 'check-word', 'check-puzzle', 'more'],
+  ['clear-incomplete', 'clear-word', 'reset-puzzle', 'reveal-square', 'reveal-word', 'reveal-puzzle', 'less']];
+function menu(page) {
+  $('menu').replaceChildren(...MENU[page].map(k => {
+    const b = el('button', {textContent: T.menu[k], onclick: () => k === 'more' ? menu(1) : k === 'less' ? menu(0) : help(k)});
+    b.setAttribute('role', 'menuitem');
+    if (k === 'auto') b.classList.toggle('ticked', !!cur.rec.auto);
+    if (cur.rec.auto && k.startsWith('check')) b.disabled = true;
+    return b;
+  }));
+  $('menu').hidden = false; $('helpB').ariaExpanded = 'true';
+}
+
+// ---- Dialogs
+let after = null;
+function modal(title, lines, buttons, x, then) {
+  after = then || null;
+  const box = el('div', {className: 'box'}, ...x ? [el('button', {className: 'x', textContent: '×', ariaLabel: T.shut, onclick: closeModal})] : [],
+    el('h3', {id: 'modalT', textContent: title}), ...lines.map(l => typeof l === 'string' ? el('p', {textContent: l}) : l),
+    el('div', {className: 'row'}, ...buttons.map(([t, f]) => el('button', {textContent: t, onclick: () => { closeModal(); f(); }}))));
+  $('modal').replaceChildren(box);
+  $('modal').hidden = false;
+  box.querySelector('.row button')?.focus({preventScroll: true});
+}
+function closeModal() { if ($('modal').hidden) return; $('modal').hidden = true; const f = after; after = null; f?.(); }
+const paused = () => $('game').classList.contains('paused');
+function pause() {
+  if (!cur || cur.rec.doneOn || paused()) return;
+  keep(); lap(); cur.ticking = 0;
+  $('game').classList.add('paused');
+  modal(T.paused, [], [[T.unpause, () => {}]], false, () => { $('game').classList.remove('paused'); if (cur) cur.ticking = Date.now(); });
+}
+const OPTIONS = [['startOf', ['backspaceAcross']], ['within', ['skipFilled', 'skipPencil']], ['endOf', ['jumpBack', 'autoAdvance']],
+  ['spacebar', 'space', ['clear', 'toggle']], ['arrows', 'arrow', ['stay', 'move']], ['show', ['timer']]];
+function options() {
+  const O = T.options, change = (k, v) => { settings[k] = v; ls.set('glossword.settings', settings); draw(); };
+  const sets = OPTIONS.filter(o => !MOBILE || !['space', 'arrow'].includes(o[1])).map(([head, keys, values]) => el('fieldset', {}, el('legend', {textContent: O[head]}),
+    ...(values || keys).map(v => el('label', {}, el('input', values ? {type: 'radio', name: keys, checked: settings[keys] === v, onchange: () => change(keys, v)}
+      : {type: 'checkbox', checked: settings[v], onchange: e => change(v, e.target.checked)}), el('span', {textContent: O[v]})))));
+  modal(T.settings, sets, [[T.done, () => {}]], true);
+}
+
+// The timer runs only while the puzzle is on screen, unsolved and not paused.
 function lap() {
   if (!cur) return;
   if (cur.ticking && !cur.rec.doneOn) cur.rec.seconds = (cur.rec.seconds || 0) + (Date.now() - cur.ticking) / 1000;
-  cur.ticking = document.hidden ? 0 : Date.now();
+  cur.ticking = document.hidden || paused() ? 0 : Date.now();
 }
 function tick() {
   if (!cur || $('game').hidden) return;
   const extra = cur.ticking && !cur.rec.doneOn ? (Date.now() - cur.ticking) / 1000 : 0;
-  $('clock').textContent = clock((cur.rec.seconds || 0) + extra);
+  $('time').textContent = clock((cur.rec.seconds || 0) + extra);
 }
 setInterval(tick, 1000);
 
 // ---- Views: "" is home, "mini" and "midi" are today's, "mini-2026-12-25" is an earlier day's.
 function route() {
-  if (cur) { leave(); cur = null; }
+  if (cur) { leave(); closeModal(); cur = null; }
   today = Streak.today();
   const h = location.hash.slice(1), id = KINDS.includes(h) ? idOf(h, today) : h;
   const ok = puzzles.has(id) && puzzles.get(id).date <= today;
@@ -313,13 +449,14 @@ function route() {
   scrollTo(0, 0);
 }
 function leave() {
-  if (!cur || cur.rec.doneOn || !cur.rec.at) return;
-  lap(); records[cur.id] = cur.rec; save(cur.id, true);
+  if (!cur) return;
+  keep();
+  if (cur.rec.doneOn || !cur.rec.at) return;
+  lap(); records[cur.id] = structuredClone(cur.rec); save(cur.id, true);
 }
 addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { leave(); return; }
-  if (cur) { cur.ticking = Date.now(); if (cur.rec.doneOn) return; }
+  if (document.hidden) { leave(); pause(); return; }
   if (Streak.today() !== today) { if (cur) today = Streak.today(); else route(); }
 });
 addEventListener('pagehide', leave);
@@ -328,35 +465,80 @@ setInterval(() => { if (!cur && puzzles.size && Streak.today() !== today) route(
 addEventListener('keydown', e => {
   if (!cur || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
-  if (k === 'Escape') { if (!$('menu').hidden) $('menu').hidden = true; else location.hash = ''; return; }
+  if (!$('modal').hidden) { // a dialog keeps the keyboard until it is closed
+    if (k === 'Escape') closeModal();
+    if (k === 'Tab') {
+      const all = [...$('modal').querySelectorAll('button,input')], i = all.indexOf(document.activeElement);
+      all[(i + (e.shiftKey ? all.length - 1 : 1)) % all.length].focus();
+      e.preventDefault();
+    }
+    return;
+  }
+  if (k === 'Escape' && !$('menu').hidden) { $('menu').hidden = true; $('helpB').ariaExpanded = 'false'; $('helpB').focus(); return; }
   // A focused button outside the grid keeps its own Enter, Space and Tab.
-  const own = document.activeElement?.closest?.('.bar,.menu,.win');
-  if (own && ['Enter', ' ', 'Tab'].includes(k)) return;
-  if (/^[a-z]$/i.test(k)) type(k.toUpperCase());
+  if (document.activeElement?.closest?.('.bar,.menu,.win') && ['Enter', ' ', 'Tab'].includes(k)) return;
+  if (k.length === 1 && /[\p{L}\p{N}]/u.test(k)) type(k.toUpperCase());
   else if (k === 'Backspace' || k === 'Delete') erase();
+  else if (e.shiftKey && k.startsWith('Arrow')) hop(k === 'ArrowLeft' || k === 'ArrowUp');
   else if (k === 'ArrowLeft') step(0, -1);
   else if (k === 'ArrowRight') step(0, 1);
   else if (k === 'ArrowUp') step(-1, 0);
   else if (k === 'ArrowDown') step(1, 0);
-  else if (k === ' ') turn();
-  else if ((k === 'Tab' || k === 'Enter') && !cur.rec.doneOn) go(cur.word + (e.shiftKey ? -1 : 1));
+  else if (k === ' ') {
+    if (settings.space === 'toggle') turn();
+    else if (!cur.rec.doneOn) {
+      const cells = cur.words[cur.word].cells;
+      put(cur.pos, ''); cur.pos = cells[cells.indexOf(cur.pos) + 1] ?? cur.pos; touch(); draw();
+    }
+  }
+  else if (k === 'Escape' || k === 'Enter' && cur.rebus !== null) rebus();
+  else if (k === 'Tab' || k === 'Enter') hop(e.shiftKey);
   else return;
   e.preventDefault();
 });
-$('back').textContent = T.back; $('helpB').textContent = T.help;
-$('back').onclick = () => location.hash = '';
-$('prev').textContent = '‹'; $('next').textContent = '›';
-$('prev').ariaLabel = T.prev; $('next').ariaLabel = T.next;
-$('prev').onclick = () => go(cur.word - 1); $('next').onclick = () => go(cur.word + 1);
-$('clue').onclick = turn;
-$('helpB').onclick = () => { $('menu').hidden = !$('menu').hidden; $('helpB').ariaExpanded = String(!$('menu').hidden); };
-$('menu').append(...['check', 'letter', 'word', 'all', 'clear'].map(k => el('button', {textContent: T[k], onclick: () => help(k)})));
-$('kb').append(...['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM<'].map(row => el('div', {}, ...[...row].map(k => {
-  const b = el('button', {tabIndex: -1, textContent: k === '<' ? '⌫' : k, className: k === '<' ? 'wide' : ''});
-  if (k === '<') b.ariaLabel = T.erase;
-  b.onpointerdown = e => { e.preventDefault(); k === '<' ? erase() : type(k); };
-  return b;
-}))));
+addEventListener('pointerdown', e => { if (!$('menu').hidden && !e.target.closest('#menu,#helpB')) { $('menu').hidden = true; $('helpB').ariaExpanded = 'false'; } });
+
+const tool = (id, name, label, f) => { $(id).append(icon(ICON[name])); $(id).ariaLabel = label; $(id).onclick = f; };
+tool('back', 'back', T.back, () => location.hash = '');
+tool('helpB', 'help', T.help, () => $('menu').hidden ? menu(0) : ($('menu').hidden = true, $('helpB').ariaExpanded = 'false'));
+tool('infoB', 'info', T.about, () => modal(`${T.kind[cur.p.kind]}, ${niceDate(cur.p.date, {weekday: 'long', month: 'long', day: 'numeric'})}`, [T.sub(T.langs[cur.p.lang] || cur.p.lang), T.rule], [[T.done, () => {}]], true));
+tool('gearB', 'gear', T.settings, options);
+tool('pencilB', 'pencil', T.pencil, pencil);
+$('rebusB').textContent = T.rebus; $('rebusB').onclick = rebus;
+$('clock').append(icon(ICON.pause)); $('clock').ariaLabel = T.pause; $('clock').onclick = pause;
+for (const [id, label, back] of [['prev', T.prev, true], ['next', T.next, false]]) {
+  $(id).append(icon(ICON.chevron, 11, 20)); $(id).ariaLabel = label; $(id).onclick = () => hop(back);
+}
+$('clue').onclick = () => { if (MOBILE) turn(); };
+
+// The keyboard: letters, then a page of digits and one of symbols, over a row of modes.
+const PAGES = {
+  letters: ['QWERTYUIOP', 'ASDFGHJKL', ['<prev', '<digits', ...'ZXCVBNM', '<erase', '<next']],
+  digits: ['1234567890', '-/:;()$&@"', ['<prev', '<symbols', ...'.,?!\'', '<erase', '<next']],
+  symbols: ['[]{}#%^*+=', '_\\|~<>€£¥•', ['<prev', '<letters', ...'.,?!\'', '<erase', '<next']],
+};
+const ACTS = {
+  prev: () => hop(true), next: () => hop(false), erase, rebus, pencil, turn,
+  letters: () => keys('letters'), digits: () => keys('digits'), symbols: () => keys('symbols'),
+};
+const FACE = {letters: 'ABC', digits: '123', symbols: '#+=', rebus: T.rebus};
+function keys(page) {
+  $('kb').replaceChildren(...[...PAGES[page], ['<rebus', '<pencil', '<turn']].map(row => el('div', {}, ...[...row].map(k => {
+    const act = k.length > 1 && k.slice(1), b = el('button', {tabIndex: -1, className: act ? 'act' : ''});
+    if (!act) b.textContent = k;
+    else {
+      b.dataset.do = act;
+      b.ariaLabel = {erase: T.erase, prev: T.prev, next: T.next, pencil: T.pencil, turn: T.turn}[act] || FACE[act];
+      b.append(FACE[act] || (act === 'turn' ? '⇄' : act === 'prev' || act === 'next' ? icon(ICON.chevron, 11, 20) : icon(ICON[act])));
+      if (['prev', 'next', 'turn'].includes(act)) b.classList.add('tablet');
+    }
+    b.onpointerdown = e => { e.preventDefault(); b.classList.add('down'); act ? ACTS[act]() : type(k); };
+    // Assistive technology clicks without a pointer.
+    b.onclick = e => { if (e.detail === 0) act ? ACTS[act]() : type(k); };
+    return b;
+  }))));
+}
+for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => document.querySelectorAll('.kb .down').forEach(b => b.classList.remove('down')));
 
 fetch('puzzles.json').then(r => { if (!r.ok) throw r; return r.json(); }).then(list => {
   for (const p of list) puzzles.set(idOf(p.kind, p.date), p);

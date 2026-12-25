@@ -78,4 +78,7 @@ A mini and a midi a day in Levantine, with a streak for each, made for Alice to 
   `main`, and publish the file to the artifact. Never change a day already published: saved solves are kept by kind and date.
 - Solves live in the browser's storage and, on claude.ai, in the artifact's database under `data/users/<id>/`, one document per puzzle.
   Keep the ids and fields when changing `app.js`. `streak.js` has the rules.
+- The puzzle view follows the New York Times crossword (the owner's choice, 2026-12-25): its sizes,
+  colours, keys, menus and default settings. `cursor.js` has the cursor rules, tested in
+  `tests/test_daily.py`. The icons and code are our own: use none of theirs, nor their name or fonts.
 - The page's own words are all in `T` in `app.js`; clue direction comes from the schedule.
