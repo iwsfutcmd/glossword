@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossword daily</title>
+<meta name="claude:search" content="A daily crossword for language learners: one mini and one midi each day, with English answers and clues in Levantine Arabic. Solve in the grid with the on-screen or a real keyboard, keep a streak for each size, and go back to earlier days on the calendar. Teal and saffron cement-tile look. Similar to a daily mini crossword.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06282c);--ink:light-dark(#07343a,#e9f6f4);--soft:light-dark(#4b6d70,#a3c6c5);
+--field:light-dark(#0c6b70,#0a4a50);--on:#fff;--line:light-dark(#0b454a,#02171a);--cell:light-dark(#fff,#103d42);--block:light-dark(#07343a,#021517);
+--word:light-dark(#c9ecea,#1d6268);--sun:#ffc52e;--sunink:#2b1f00;--key:light-dark(#e2f1f0,#164a50);--bad:light-dark(#c3183c,#ff8ba0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1000px;margin-inline:auto;padding-inline:16px}
+/* Home */
+.top{background:var(--field);color:var(--on);position:relative;overflow:hidden}
+.top svg.tiles{position:absolute;inset:0;width:100%;height:100%}
+.top .wrap{position:relative;padding-block:20px 26px}
+h1{font-size:34px;line-height:1.05;font-weight:700}
+.head{display:flex;justify-content:space-between;gap:12px}
+.sub{margin-top:4px}
+.today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.card{background:var(--bg);color:var(--ink);border-radius:6px;padding:16px;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-content:start}
+.card h2{font-size:24px;line-height:1.1}
+.card .mini{width:84px;grid-row:1/3;grid-column:2}
+.card .state{color:var(--soft);font-size:15px}
+.streak{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.streak b{font-size:56px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.streak small{font-size:14px;color:var(--soft);flex-basis:100%}
+.go{grid-column:1/-1;background:var(--sun);color:var(--sunink);border-radius:4px;font-weight:700;padding:10px;text-align:center}
+.done .go{background:var(--key);color:var(--ink)}
+.past{padding-block:26px 40px}
+.past h2{font-size:22px}
+.key{color:var(--soft);font-size:14px;margin-top:4px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:14px}
+.day{background:var(--key);border-radius:4px;padding:8px}
+.day p{font-size:14px;margin-bottom:4px}
+.day div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.day button{background:var(--bg);border-radius:3px;font-size:13px;padding:0}
+.day button.ok{background:var(--sun);color:var(--sunink);font-weight:700}
+.day button.late{box-shadow:inset 0 0 0 2px var(--sun)}
+.more,.plain{background:var(--key);border-radius:4px;padding:8px 16px}
+.more{margin-top:14px}
+.note{color:var(--soft);font-size:14px;margin-top:18px;max-width:66ch}
+/* Game */
+#game{height:100%;display:flex;flex-direction:column}
+.bar{background:var(--field);color:var(--on);display:flex;align-items:center;gap:4px;padding:2px 8px;flex:none}
+.bar h2{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button{padding:0 10px}
+.bar time{font-variant-numeric:tabular-nums;padding-inline:6px}
+.play{flex:1;min-height:0;display:flex;flex-direction:column}
+.board{flex:1;min-height:0;display:grid;place-items:center;padding:10px;container-type:size}
+.grid{--n:5;width:min(100cqw,100cqh,560px);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;background:var(--line);border:2px solid var(--line);direction:ltr}
+.c{position:relative;background:var(--cell);display:grid;place-items:center;font-weight:500;font-size:calc(min(100cqw,100cqh,560px)/var(--n)*.56);line-height:1;min-height:0;padding:0;user-select:none;-webkit-user-select:none}
+.c i{position:absolute;top:4%;inset-inline-start:6%;font:500 max(10px,.36em)/1 Rubik,sans-serif;font-size:max(10px,calc(min(100cqw,100cqh,560px)/var(--n)*.22));color:var(--soft)}
+.c.x{background:var(--block)}
+.c.w{background:var(--word)}
+.c.on{background:var(--sun);color:var(--sunink)}.c.on i{color:var(--sunink)}
+.c.bad{color:var(--bad);text-decoration:line-through}
+.c.help::after{content:"";position:absolute;bottom:8%;inset-inline-end:8%;width:14%;aspect-ratio:1;border-radius:50%;background:var(--soft)}
+.clue{flex:none;background:var(--word);display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;min-height:60px}
+.clue>button{font-size:24px;height:100%}
+#clue{font-size:22px;line-height:1.3;padding:6px;font-weight:500;display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+#clue span{font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+.lists{display:none}
+.kb{flex:none;padding:6px 4px 8px;display:grid;gap:6px;direction:ltr;max-width:640px;width:100%;margin-inline:auto}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1;max-width:56px;background:var(--key);border-radius:4px;font-size:19px;font-weight:500;padding:0;min-height:46px}
+.kb button.wide{max-width:none;flex:1.6;font-size:15px}
+.menu{position:absolute;inset-inline-end:8px;top:48px;background:var(--bg);color:var(--ink);border-radius:6px;box-shadow:0 6px 28px #0006;z-index:5;display:grid;min-width:210px;padding:6px}
+.menu button{text-align:start;padding:0 12px}
+.menu button:hover{background:var(--key)}
+.say{flex:none;text-align:center;padding:6px 12px;background:var(--sun);color:var(--sunink);font-weight:500}
+.win{flex:none;background:var(--field);color:var(--on);padding:16px;text-align:center}
+.win h3{font-size:26px;line-height:1.1}
+.win p{margin-top:4px}
+.win b{font-size:44px;line-height:1.1;display:block}
+.win .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.win button{background:var(--sun);color:var(--sunink);font-weight:700;border-radius:4px;padding:8px 18px}
+.win button.alt{background:#ffffff26;color:var(--on)}
+@media(min-width:820px){
+ .play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;max-width:1100px;width:100%;margin-inline:auto}
+ .say,.win{grid-column:1/-1;grid-row:4}.clue{grid-column:1;grid-row:1}.board{grid-column:1;grid-row:2}.kb{grid-column:1;grid-row:3}
+ .lists{display:grid;grid-column:2;grid-row:1/4;grid-template-columns:1fr 1fr;gap:16px;overflow:auto;padding:12px 16px;align-content:start}
+ .lists h3{font-size:17px;padding-block:4px}
+ .lists button{display:flex;gap:10px;width:100%;text-align:start;padding:8px;border-radius:4px;font-size:18px;line-height:1.35}
+ .lists button span{font-size:14px;color:var(--soft);min-width:1.4em;padding-top:3px}
+ .lists button.cur{background:var(--word)}
+ .lists button.full{color:var(--soft)}
+}
+@media(max-width:520px){.card{padding:12px}.card .mini{width:58px}.streak b{font-size:46px}h1{font-size:32px}}
+@media(prefers-reduced-motion:no-preference){.c.pop:not(.x){animation:pop .45s both}@keyframes pop{40%{transform:scale(1.14);background:var(--sun)}}}
+</style>
+</head>
+<body>
+<main id="home" hidden>
+  <div class="top">
+    <svg class="tiles" aria-hidden="true"><defs><pattern id="t" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M36 4 46 26 68 36 46 46 36 68 26 46 4 36 26 26Z" fill="#fff" opacity=".13"/><path d="M36 22 50 36 36 50 22 36Z" fill="#ffc52e" opacity=".5"/>
+      <path d="M0 0H18L0 18ZM72 0V18L54 0ZM0 72V54L18 72ZM72 72H54L72 54Z" fill="#021f22" opacity=".32"/></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#t)"/><rect width="100%" height="100%" fill="#0a5055" opacity=".42"/></svg>
+    <div class="wrap"><div class="head"><h1 id="name"></h1><claude-share></claude-share></div><p class="sub" id="sub"></p><div class="today" id="today"></div></div>
+  </div>
+  <section class="past wrap"><h2 id="pastT"></h2><p class="key" id="pastK"></p><div class="days" id="days"></div>
+    <button class="more" id="more"></button><p class="note" id="rule"></p><p class="note" id="sync" role="status"></p></section>
+</main>
+<main id="game" hidden>
+  <div class="bar"><button id="back"></button><h2 id="title"></h2><time id="clock"></time><button id="helpB" aria-haspopup="true" aria-expanded="false"></button></div>
+  <div class="menu" id="menu" hidden></div>
+  <div class="play"><div class="clue"><button id="prev"></button><button id="clue"></button><button id="next"></button></div>
+    <div class="board"><div class="grid" id="grid" role="grid"></div></div>
+    <div class="lists" id="lists"></div>
+    <div class="kb" id="kb"></div>
+    <div class="say" id="say" role="status" hidden></div>
+    <div class="win" id="win" role="status" hidden></div></div>
+</main>
+<script src="streak.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

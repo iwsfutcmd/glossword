@@ -1,0 +1,97 @@
+"""Adds generated puzzles to the daily schedule, daily/puzzles.json (a JSON array, a puzzle a line).
+
+    python -m glossword generate --lang apc --size mini --count 30 --seed 40 --out out/daily
+    python -m glossword generate --lang apc --size midi --count 30 --seed 40 --out out/daily
+    python tools/daily.py out/daily --lang apc [--start 2027-02-23]
+
+New days follow the last scheduled one, each with a mini and a midi. Days already scheduled never
+change. Clues are looked up again, so lexicon.tsv edits made since generating count, and a puzzle
+with a word that is now banned or has only a borrowed gloss is left out. Puzzles that share answers
+are kept apart.
+"""
+
+import argparse
+import datetime
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from glossword.generate import slots  # noqa: E402
+from glossword.gloss import glosser  # noqa: E402
+
+SCHEDULE = ROOT / "daily" / "puzzles.json"
+KINDS = ("mini", "midi")
+#: Scripts written right to left, by the first strong letter of a clue (the page uses this for layout).
+RTL = ("R", "AL")
+#: How many days back a repeated answer counts against a puzzle.
+SPAN = 14
+
+
+def direction(text: str) -> str:
+    import unicodedata
+    return next(("rtl" if unicodedata.bidirectional(c) in RTL else "ltr" for c in text
+                 if unicodedata.bidirectional(c) in (*RTL, "L")), "ltr")
+
+
+def read(path: Path, g) -> dict | None:
+    """One puzzle as the page wants it, or None if a word no longer has a gloss of its own."""
+    rows = ["".join(c if c else "#" for c in row)
+            for row in json.loads(path.read_text(encoding="utf-8"))["solution"]]
+    runs = slots(["".join("#" if c == "#" else "." for c in row) for row in rows])
+    starts = {cell: i + 1 for i, cell in enumerate(sorted({run[0] for _, run in runs}))}
+    clues = {"Across": [], "Down": []}
+    for d, run in sorted(runs, key=lambda x: starts[x[1][0]]):
+        gloss = g.gloss("".join(rows[r][c] for r, c in run))
+        if gloss is None or gloss.borrowed:
+            return None
+        clues[d].append([starts[run[0]], gloss.text])
+    return {"lang": g.lang.tag, "dir": direction(clues["Across"][0][1]), "grid": rows,
+            "across": clues["Across"], "down": clues["Down"]}
+
+
+def answers(p: dict) -> set[str]:
+    rows = ["".join("#" if c == "#" else "." for c in row) for row in p["grid"]]
+    return {"".join(p["grid"][r][c] for r, c in run) for _, run in slots(rows)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--lang", required=True)
+    parser.add_argument("--start", type=datetime.date.fromisoformat, help="first day, if none is scheduled")
+    args = parser.parse_args()
+    days = json.loads(SCHEDULE.read_text(encoding="utf-8")) if SCHEDULE.exists() else []
+    day = (datetime.date.fromisoformat(days[-1]["date"]) + datetime.timedelta(1) if days
+           else args.start or datetime.date.today())
+    g, have = glosser(args.lang), {"/".join(d["grid"]) for d in days}
+    pool = {k: [] for k in KINDS}
+    for path in sorted(args.folder.rglob("*.ipuz")):
+        p, kind = read(path, g), path.name.split()[0].lower()
+        if p is None:
+            print("left out:", path.name)
+        elif "/".join(p["grid"]) not in have:
+            pool[kind].append(p)
+            have.add("/".join(p["grid"]))
+    seen = [answers(d) for d in days]
+    added = 0
+    while all(pool.values()):
+        for kind in KINDS:
+            recent = seen[-2 * SPAN:]
+            best = min(pool[kind], key=lambda p: sum(
+                len(answers(p) & s) * (i + 1) for i, s in enumerate(recent)) / len(answers(p)))
+            pool[kind].remove(best)
+            seen.append(answers(best))
+            days.append({"date": day.isoformat(), "kind": kind, **best})
+        day += datetime.timedelta(1)
+        added += 1
+    SCHEDULE.parent.mkdir(exist_ok=True)
+    SCHEDULE.write_text("[\n" + ",\n".join(json.dumps(d, ensure_ascii=False) for d in days) + "\n]\n",
+                        encoding="utf-8")
+    print(f"{added} days added; scheduled to {days[-1]['date'] if days else 'nothing'}")
+
+
+if __name__ == "__main__":
+    main()

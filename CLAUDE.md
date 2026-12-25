@@ -62,3 +62,15 @@ The owner's library is reached through the relay client in the sibling `../books
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
 - Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in
   English (BILL lists the beak before the invoice).
+
+## The daily puzzles
+
+A mini and a midi a day in Levantine, with a streak for each: the claude.ai artifact "Glossword
+daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to the owner. Its files are `daily/`.
+
+- `daily/puzzles.json` is the schedule. To extend it, generate into `out/daily`, read the clues,
+  then run `python tools/daily.py out/daily --lang apc` (it explains itself), and publish the file
+  to the artifact. Never change a day already published: saved solves are kept by kind and date.
+- Solves live in the artifact's database under `data/users/<id>/`, one document per puzzle, with a
+  copy in the browser. Keep the ids and fields when changing `app.js`. `streak.js` has the rules.
+- The page's own words are all in `T` in `app.js`; clue direction comes from the schedule.
