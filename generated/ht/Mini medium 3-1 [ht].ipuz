@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 3-1 [Haitian Creole]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   5,
+   "#"
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   7
+  ],
+  [
+   "#",
+   8,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   9,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "A",
+   "D",
+   "D",
+   "#",
+   "#"
+  ],
+  [
+   "G",
+   "O",
+   "A",
+   "L",
+   "#"
+  ],
+  [
+   "O",
+   "N",
+   "I",
+   "O",
+   "N"
+  ],
+  [
+   "#",
+   "E",
+   "L",
+   "S",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "Y",
+   "E",
+   "T"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "ajourte"
+   ],
+   [
+    4,
+    "bi, gòl"
+   ],
+   [
+    6,
+    "zonyon, z'oignon"
+   ],
+   [
+    8,
+    "lòt"
+   ],
+   [
+    9,
+    "ankò, poko"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "sa gen"
+   ],
+   [
+    2,
+    "fini"
+   ],
+   [
+    3,
+    "toulejou"
+   ],
+   [
+    5,
+    "pèdi, perdi"
+   ],
+   [
+    7,
+    "filè"
+   ]
+  ]
+ }
+}

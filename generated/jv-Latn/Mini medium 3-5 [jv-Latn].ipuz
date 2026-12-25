@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 3-5 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   7,
+   0,
+   8,
+   9
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   10,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   11,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "F",
+   "A",
+   "R",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "A",
+   "G",
+   "O",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "T",
+   "E",
+   "L",
+   "L",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "L",
+   "I",
+   "S",
+   "T"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "P",
+   "E",
+   "R"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "S",
+   "A",
+   "Y"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "adoh, tebih"
+   ],
+   [
+    4,
+    "kepungkur"
+   ],
+   [
+    5,
+    "ngandhani"
+   ],
+   [
+    7,
+    "pratélan"
+   ],
+   [
+    10,
+    "saben"
+   ],
+   [
+    11,
+    "kandha"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "lemu, gajih"
+   ],
+   [
+    2,
+    "umur, yuswa"
+   ],
+   [
+    3,
+    "nggulung"
+   ],
+   [
+    6,
+    "lambé"
+   ],
+   [
+    8,
+    "sagara, saganten, tasik, jaladri, samudra, samodra"
+   ],
+   [
+    9,
+    "njajal, nyoba"
+   ]
+  ]
+ }
+}

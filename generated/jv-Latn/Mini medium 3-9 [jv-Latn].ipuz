@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 3-9 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   "#",
+   5,
+   6,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   0,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "M",
+   "O",
+   "B"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "A",
+   "N",
+   "Y"
+  ],
+  [
+   "#",
+   "D",
+   "A",
+   "N",
+   "C",
+   "E"
+  ],
+  [
+   "H",
+   "O",
+   "U",
+   "S",
+   "E",
+   "#"
+  ],
+  [
+   "I",
+   "N",
+   "N",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "P",
+   "E",
+   "T",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "grombolan"
+   ],
+   [
+    4,
+    "apa waé"
+   ],
+   [
+    5,
+    "njogèt, joget, jogèt, tandhak"
+   ],
+   [
+    7,
+    "omah, griya, dalem"
+   ],
+   [
+    8,
+    "losmèn"
+   ],
+   [
+    9,
+    "ingon-ingon"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "lanang, jaler, wong, tiyang, manungsa, wong lanang"
+   ],
+   [
+    2,
+    "sepisan"
+   ],
+   [
+    3,
+    "dhadhah"
+   ],
+   [
+    5,
+    "gawé"
+   ],
+   [
+    6,
+    "wak"
+   ],
+   [
+    7,
+    "bangkèkan"
+   ]
+  ]
+ }
+}

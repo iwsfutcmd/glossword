@@ -136,3 +136,11 @@ def test_javanese_comes_out_in_one_script():
     assert javanese_latin("\ua9ae\ua9b6\ua9a0\ua9c0") == javanese_latin("wit") == "wit"
     assert javanese_aksara("wit") == "\ua9ae\ua9b6\ua9a0\ua9c0"
     assert javanese_latin("ire\u014b") == "ireng"
+
+
+def test_override_alternatives_scripts_and_bans(db):
+    g = Glosser(db, language("arb"), {"fish": "سَمَك, حوت", "head": "-"})
+    assert g.gloss("FISH").text == "سمك، حوت"
+    assert g.gloss("HEAD") is None
+    pytest.importorskip("transliterasi_jawa")
+    assert Glosser(db, language("jv-Java"), {"tree": "wit"}).gloss("TREE").text == "\ua9ae\ua9b6\ua9a0\ua9c0"

@@ -48,9 +48,11 @@ The owner's library is reached through the relay client in the sibling `../books
   owner wants no word filter, and every trusted translation in the clue.
 - Grids are fully crossed: every letter in two words, no lone squares (the owner's rule). When a
   language has too few words, widen its pool or use grids of short words, never looser grids.
-- Haitian Creole and Javanese need `--level hard`.
 - Javanese has a version per script (`jv-Latn`, `jv-Java`), converted by `../transliterasi-jawa`.
 - After generating, run `python3 tools/readme.py`: the README is how the owner opens puzzles on a phone.
+- The owner is happy for Claude to write glosses from its own knowledge (2026-12-24). Put them in
+  `glosses/<language>.tsv`: one file serves all of a language's scripts, `-` bans a word. Short
+  words matter most, since dense grids run on them.
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
 - Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in
   English (BILL lists the beak before the invoice).

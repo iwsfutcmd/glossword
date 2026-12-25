@@ -86,7 +86,10 @@ class Glosser:
     def gloss(self, answer: str) -> Gloss | None:
         k = key(answer)
         if k in self.overrides:
-            return Gloss(self.overrides[k], "override")
+            if self.overrides[k] == "-":
+                return None
+            parts = [self._show(t.strip()) for t in re.split("[,،]", self.overrides[k])]
+            return Gloss(self.lang.separator.join(dict.fromkeys(parts)), "override")
         found = self._own(k)
         if found or not self.fallback:
             return found
@@ -256,8 +259,10 @@ class Glosser:
 
 
 def load_overrides(tag: str, folder: Path = ROOT / "glosses") -> dict[str, str]:
-    """glosses/<tag>.tsv: answer, gloss. Hand-checked, and always used first."""
+    """glosses/<tag>.tsv, or for all of a language's scripts glosses/<language>.tsv: used first."""
     path = folder / f"{tag}.tsv"
+    if not path.exists():
+        path = folder / f"{tag.split('-')[0]}.tsv"
     if not path.exists():
         return {}
     with path.open(encoding="utf-8", newline="") as f:

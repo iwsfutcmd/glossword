@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 3-3 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   "#",
+   5,
+   6,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   0,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "B",
+   "O",
+   "Y"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "O",
+   "N",
+   "E"
+  ],
+  [
+   "#",
+   "B",
+   "A",
+   "L",
+   "L",
+   "S"
+  ],
+  [
+   "P",
+   "A",
+   "R",
+   "T",
+   "Y",
+   "#"
+  ],
+  [
+   "U",
+   "S",
+   "E",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "T",
+   "E",
+   "A",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "bocah lanang"
+   ],
+   [
+    4,
+    "siji, sitok, setunggal, éka"
+   ],
+   [
+    5,
+    "konthol"
+   ],
+   [
+    7,
+    "fés"
+   ],
+   [
+    8,
+    "nganggo, nggunakaké"
+   ],
+   [
+    9,
+    "tèh"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "gréndhèl"
+   ],
+   [
+    2,
+    "mung, namung"
+   ],
+   [
+    3,
+    "iya, inggih, ya"
+   ],
+   [
+    5,
+    "dhasar, sarapan"
+   ],
+   [
+    6,
+    "wilayah"
+   ],
+   [
+    7,
+    "ndèlèh, nyèlèh"
+   ]
+  ]
+ }
+}

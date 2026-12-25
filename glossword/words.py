@@ -20,7 +20,7 @@ class Word:
 
     @property
     def lemma(self) -> str:
-        return key(self.gloss.english)
+        return key(self.gloss.english or self.answer)
 
 
 def pool(glosser: Glosser, level: str, longest: int) -> list[Word]:
@@ -33,7 +33,7 @@ def pool(glosser: Glosser, level: str, longest: int) -> list[Word]:
             continue
         g = glosser.gloss(text)
         if g is None or g.source == "override":
-            if g:
+            if g and text not in map(key, g.text.split(glosser.lang.separator)):
                 found.append(Word(text.upper(), g, zipf))
             continue
         if g.pos not in POS or g.english != g.english.lower() or " " in g.english \

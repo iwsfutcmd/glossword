@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 3-2 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "W",
+   "H",
+   "O"
+  ],
+  [
+   "#",
+   "S",
+   "H",
+   "O",
+   "W"
+  ],
+  [
+   "S",
+   "T",
+   "I",
+   "L",
+   "L"
+  ],
+  [
+   "H",
+   "A",
+   "T",
+   "E",
+   "#"
+  ],
+  [
+   "E",
+   "Y",
+   "E",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "sapa, sinten"
+   ],
+   [
+    4,
+    "meruhi"
+   ],
+   [
+    5,
+    "isih"
+   ],
+   [
+    6,
+    "sengit, gething"
+   ],
+   [
+    7,
+    "mripat, mata, soca"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "putih, pethak"
+   ],
+   [
+    2,
+    "bolongan"
+   ],
+   [
+    3,
+    "darès"
+   ],
+   [
+    4,
+    "manggon, nginep"
+   ],
+   [
+    5,
+    "dhèwèké"
+   ]
+  ]
+ }
+}

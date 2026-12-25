@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 3-6 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   7,
+   0,
+   8,
+   9
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   10,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   11,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "H",
+   "A",
+   "S",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "A",
+   "C",
+   "T",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "D",
+   "E",
+   "A",
+   "D",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "R",
+   "A",
+   "T",
+   "S"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "Y",
+   "O",
+   "U"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "S",
+   "O",
+   "N"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "duwé, nduwé, kagungan"
+   ],
+   [
+    4,
+    "tumindak"
+   ],
+   [
+    5,
+    "mati"
+   ],
+   [
+    7,
+    "werok"
+   ],
+   [
+    10,
+    "kowé, sampéyan, panjenengan"
+   ],
+   [
+    11,
+    "anak, anak lanang"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "duwé, nduwé, kagungan"
+   ],
+   [
+    2,
+    "as"
+   ],
+   [
+    3,
+    "lintang"
+   ],
+   [
+    6,
+    "dina, dinten, rina, rahina"
+   ],
+   [
+    8,
+    "uga, kakèhan"
+   ],
+   [
+    9,
+    "srengéngé, surya"
+   ]
+  ]
+ }
+}
