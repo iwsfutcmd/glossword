@@ -1,6 +1,5 @@
 """Finds a plain gloss for an English answer in the language being learned."""
 
-import csv
 import re
 import sqlite3
 import tomllib
@@ -9,6 +8,7 @@ from dataclasses import dataclass, field, replace
 from fnmatch import fnmatch
 from pathlib import Path
 
+from . import lexicon
 from .index import SKIP, bare, key, native
 from .scripts import CONVERTERS
 
@@ -18,6 +18,8 @@ DEFAULT_LABELS = {"plural": "pl.", "third": "3sg.", "past": "past", "ing": "-ing
 #: A sense this much less translated than the word's main one is probably not what a learner
 #: thinks of, so it is used only when nothing better turns up.
 MINOR = 0.25
+#: How many alternative translations a clue gives, best first.
+MOST = 3
 #: Text that is a note or broken markup, not a word: "plural: عيون", "ba(y\\n)...mange".
 NOTE = re.compile(r":|\.\.\.|\\n|[\[\]^+{}]")
 NAMES = {"name"}
@@ -51,7 +53,7 @@ def language(tag: str, path: Path = ROOT / "languages.toml") -> Language:
 @dataclass(frozen=True)
 class Gloss:
     text: str
-    #: Where it came from: "override", "translation" or "reverse" (see index.py).
+    #: Where it came from: "override" (lexicon.tsv), "translation" or "reverse" (see index.py).
     source: str
     english: str = ""
     borrowed: bool = False
@@ -60,6 +62,9 @@ class Gloss:
     feature: str = ""
     #: The foreign dictionary form behind `text`.
     word: str = ""
+    #: `text` before its script was converted, which is what the lexicon keeps: converting twice
+    #: changes some words.
+    raw: str = ""
 
 
 def is_note(text: str) -> bool:
@@ -92,8 +97,12 @@ class Glosser:
         if k in self.overrides:
             if self.overrides[k] == "-":
                 return None
-            parts = [self._show(t.strip()) for t in re.split("[,،]", self.overrides[k])]
-            return Gloss(self.lang.separator.join(dict.fromkeys(parts)), "override")
+            cell = self.overrides[k]
+            parts = [self._show(t.strip()) for t in re.split("[,،]", cell.lstrip(lexicon.UNREVIEWED))]
+            text = self.lang.separator.join(list(dict.fromkeys(parts))[:MOST])
+            # The index still knows an unreviewed word's grammar, and gets to check it.
+            own = self._own(k) if cell.startswith(lexicon.UNREVIEWED) else None
+            return replace(own, text=text) if own else Gloss(text, "override")
         found = self._own(k)
         if found or not self.fallback:
             return found
@@ -116,23 +125,27 @@ class Glosser:
             return None
         ranked.sort(key=lambda r: -r[0])  # stable: Wiktionary's own order breaks ties
         score, text, wpos, source, english, feat = ranked[0]
-        return Gloss(self._all(ranked), source, english, False, wpos, feat, text)
+        shown, raw = self._all(ranked)
+        return Gloss(shown, source, english, False, wpos, feat, text, raw)
 
-    def _all(self, ranked: list[tuple]) -> str:
-        """Every trusted translation, best first, leaving out senses far rarer than the first."""
+    def _all(self, ranked: list[tuple]) -> tuple[str, str]:
+        """The best trusted translations, leaving out senses far rarer than the first: as shown,
+        and before script conversion."""
         best = ranked[0]
-        plain, labelled = [], []
+        plain, labelled = {}, {}  # shown: unconverted
         for score, text, wpos, source, english, feat in ranked:
             if score < MINOR * best[0] or (source != best[3] and not self.lang.use_entries):
                 continue
-            form = self._form(text, wpos, feat) if feat else self._show(text)
+            form = self._form(text, wpos, feat) if feat else self._clean(text)
             if form:
-                plain.append(form)
+                plain.setdefault(self._show(form), form)
             else:
-                labelled.append(self._inflect(text, wpos, feat))
+                shown = self._inflect(text, wpos, feat)
+                labelled.setdefault(shown, shown)
         # Words that need a grammar label only stand in when there are no others.
         first = plain or labelled
-        return self.lang.separator.join(dict.fromkeys(first))
+        return (self.lang.separator.join(list(first)[:MOST]),
+                self.lang.separator.join(list(first.values())[:MOST]))
 
     def _ranked(self, k: str, doubtful: bool = False) -> list[tuple]:
         # Readings of the answer: as a word in its own right, and as a form of others.
@@ -236,43 +249,33 @@ class Glosser:
             return self._show(text)
         form = self._form(text, pos, feat)
         if form:
-            return form
+            return self._show(form)
         label = self.lang.labels.get(feat, DEFAULT_LABELS[feat])
         return f"{self._show(text)} ({label})"
 
     def _form(self, text: str, pos: str, feat: str) -> str | None:
         for tags in self.lang.forms.get(feat, []):
             if tags == "=":
-                return self._show(text)
+                return self._clean(text)
             for word in dict.fromkeys((native(text), bare(native(text)))):
                 row = self.db.execute(
                     f"SELECT form FROM form WHERE lang IN ({self._codes}) AND word=? AND pos=? "
                     "AND tags=? ORDER BY rowid", (*self.lang.codes, word, pos, tags)).fetchone()
                 if row:
-                    return self._show(row[0])
+                    return self._clean(row[0])
         return None
 
-    def _show(self, text: str) -> str:
+    def _clean(self, text: str) -> str:
         # "絕對 /绝对" lists alternatives; one is enough for a clue.
         text = re.split(r"\s*/\s*|\s*[,،]\s*", native(text))[0]
         text = re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", text)  # stray direction marks
-        text = re.sub(r"^(.+) \(\1\)$", r"\1", text)  # "cinta (cinta)"
+        return re.sub(r"^(.+) \(\1\)$", r"\1", text)  # "cinta (cinta)"
+
+    def _show(self, text: str) -> str:
+        text = self._clean(text)
         if self.lang.script:
             text = CONVERTERS[self.lang.script](text)
         return bare(text) if self.lang.strip_marks else unicodedata.normalize("NFC", text)
-
-
-def load_overrides(tag: str, folder: Path = ROOT / "glosses") -> dict[str, str]:
-    """glosses/<tag>.tsv, or for all of a language's scripts glosses/<language>.tsv: used first."""
-    path = folder / f"{tag}.tsv"
-    if not path.exists():
-        path = folder / f"{tag.split('-')[0]}.tsv"
-    if not path.exists():
-        return {}
-    with path.open(encoding="utf-8", newline="") as f:
-        return {key(r[0]): unicodedata.normalize("NFC", r[1].strip())
-                for r in csv.reader(f, delimiter="\t")
-                if len(r) >= 2 and r[1].strip() and not r[0].startswith("#")}
 
 
 def glosser(tag: str, database: Path = ROOT / "data" / "glosses.sqlite") -> Glosser:
@@ -285,6 +288,14 @@ def glosser(tag: str, database: Path = ROOT / "data" / "glosses.sqlite") -> Glos
             raise ValueError(f"languages.toml: fallback loop at {t}")
         lang = language(t)
         back = make(lang.fallback, seen | {t}) if lang.fallback else None
-        return Glosser(db, lang, load_overrides(t), back)
+        return Glosser(db, lang, lexicon.load(t), back)
 
     return make(tag, frozenset())
+
+
+def record(g: Glosser, answers: list[str]) -> int:
+    """Adds the language's own glosses for these answers to the lexicon."""
+    name = g.lang.tag.split("-")[0] if g.lang.script else g.lang.tag
+    found = {a: g.gloss(a) for a in answers}
+    return lexicon.add(name, {a: x.raw for a, x in found.items()
+                              if x and not x.borrowed and x.source != "override"})

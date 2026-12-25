@@ -23,5 +23,6 @@ for folder in sorted((ROOT / "generated").iterdir()):
         lines += [f"- [{f.stem.split(' [')[0]}]({RAW}{quote(str(f.relative_to(ROOT)))})"
                   for f in sorted(folder.glob("*.ipuz"), key=order)] + [""]
 lines += ["Glosses come from [Wiktionary](https://en.wiktionary.org) (CC BY-SA), through "
-          "[wiktextract](https://github.com/tatuylonen/wiktextract), and from Claude (`glosses/`). To run it, see [CLAUDE.md](CLAUDE.md).", ""]
+          "[wiktextract](https://github.com/tatuylonen/wiktextract), and from Claude. The words are in "
+          "[lexicon.tsv](lexicon.tsv), where `~` marks a translation nobody has reviewed. To run it, see [CLAUDE.md](CLAUDE.md).", ""]
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")

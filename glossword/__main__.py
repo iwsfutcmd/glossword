@@ -1,5 +1,5 @@
 """python -m glossword index <dump> | convert <puz>... --lang arb --lang apc | gloss <word>... --lang arb
-| generate --lang arb --size mini --count 5"""
+| generate --lang arb --size mini --count 5 | lexicon --lang arb"""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from .generate import GRIDS, generate, to_puzzle
-from .gloss import ROOT, glosser
+from .gloss import ROOT, glosser, record
 from .index import build
 from .puzzle import read_puz, reclue, to_ipuz
 from .words import LEVELS, pool
@@ -35,7 +35,9 @@ def main() -> int:
     make.add_argument("--seed", type=int, default=1, help="another seed, other puzzles")
     make.add_argument("--out", type=Path, default=ROOT / "out")
     make.add_argument("--show", action="store_true", help="print the grids and clues")
-    for p in (convert, words, make):
+    lex = sub.add_parser("lexicon", help="fill a language's empty cells in lexicon.tsv")
+    lex.add_argument("--level", choices=LEVELS, default="medium", help="how common the words are")
+    for p in (convert, words, make, lex):
         p.add_argument("--lang", action="append", required=True, help="repeat for several")
     args = parser.parse_args()
 
@@ -49,15 +51,22 @@ def main() -> int:
                 print(word, g.lang.tag, g.gloss(word), sep="\t")
         return 0
 
+    if args.command == "lexicon":
+        for g in glossers:
+            print(g.lang.tag, record(g, [w.answer for w in pool(g, args.level, 9)]), "added")
+        return 0
+
     if args.command == "generate":
         args.out.mkdir(parents=True, exist_ok=True)
         for g in glossers:
             longest = max(len(row) for grid in GRIDS[args.size] for row in grid.split())
             candidates = pool(g, args.level, longest)
+            used = []
             for i, (rows, filled) in enumerate(
                     generate(candidates, args.size, args.count, args.seed), 1):
                 name = f"{args.size.title()} {args.level} {args.seed}-{i}"
                 r = to_puzzle(rows, filled, name)
+                used += [w.answer for w in filled]
                 target = args.out / f"{name} [{g.lang.tag}].ipuz"
                 target.write_text(json.dumps(to_ipuz(r, g.lang.name), ensure_ascii=False, indent=1),
                                   encoding="utf-8")
@@ -68,6 +77,7 @@ def main() -> int:
                     print("\n".join("    " + " ".join(c or "#" for c in row) for row in r.puzzle.grid))
                     for e, x in zip(r.puzzle.entries, r.glosses):
                         print(f"  {e.number:>2}{e.direction[0]} {e.answer:<8} {x.text}")
+            record(g, used)
         return 0
     failed = False
     review: dict[str, dict[str, list[str]]] = {}
@@ -103,7 +113,7 @@ def main() -> int:
         args.out.mkdir(parents=True, exist_ok=True)
         lines = [f"{a}\t\t{' | '.join(s)}\n" for a, s in sorted(answers.items())]
         target = args.out / f"review-{tag}.tsv"
-        target.write_text("# answer\tgloss (fill in, then copy to glosses/)\tcandidates\n"
+        target.write_text("# answer\tgloss (fill in, then copy to lexicon.tsv)\tcandidates\n"
                           + "".join(lines), encoding="utf-8")
         print(f"REVIEW   {target}: {len(answers)} answers without a trusted gloss")
     return 1 if failed else 0
