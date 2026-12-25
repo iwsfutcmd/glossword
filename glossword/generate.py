@@ -6,9 +6,8 @@ import time
 from .puzzle import Entry, Puzzle, Reclued
 from .words import Word
 
-#: "." is a square, "#" a block. Every run of squares, both ways, must be at least 3 long.
-#: The lattices also have lone squares, in one word only: they fill from about 1,000 words, where
-#: the others need several thousand.
+#: "." is a square, "#" a block. Every run of squares, both ways, must be at least 3 long. Every square is
+#: in two words.
 GRIDS = {
     "mini": [
         "##... #.... ..... ....# ...##",
@@ -18,32 +17,33 @@ GRIDS = {
         "....# ..... ..... ..... #....",
         "##... ##... ..... ...## ...##",
         "...## ...## ..... ##... ##...",
+        "###... ###... ##.... ....## ...### ...###",
+        "###... ##.... ##.... ....## ....## ...###",
+        "###... ###... #..... .....# ...### ...###",
+        "...### ...### ....## ##.... ###... ###...",
     ],
-    # The 7x7 grids that fill reliably: every symmetric one was tried.
+    # 7x7 for languages with several thousand words. The 8x8 and 9x9 grids are built of short
+    # words, which leave far more solutions, and fill from about 2,000.
     "midi": [
+        "...##... ...##... ....#... ###....# #....### ...#.... ...##... ...##...",
+        "...##... ...#.... ...#.... ##...### ###...## ....#... ....#... ...##...",
+        "...##... ....#... ....#... ###....# #....### ...#.... ...#.... ...##...",
+        "...##... ...#.... ...#.... #....### ###....# ....#... ....#... ...##...",
+        "###...### ###...### ###....## ....#.... ...###... ....#.... ##....### ###...### ###...###",
+        "###...### ###...### ##....### ....#.... ...###... ....#.... ###....## ###...### ###...###",
+        "...###... ...###... ....##... ###.....# ###...### #.....### ...##.... ...###... ...###...",
+        "...###... ...##.... ...##.... ##....### ###...### ###....## ....##... ....##... ...###...",
         "###...# ##..... ##..... ...#... .....## .....## #...###",
         "#...### .....## .....## ...#... ##..... ##..... ###...#",
         "#...### ....### ......# ...#... #...... ###.... ###...#",
         "#...### ....### .....## ...#... ##..... ###.... ###...#",
         "###...# ###.... ##..... ...#... .....## ....### #...###",
-        "###.... ###.... ###.... #.....# ....### ....### ....###",
-        "####... ##..... ##..... ##...## .....## .....## ...####",
-    ],
-    "lattice": [
-        ".....## .#.#.#. ...#... .#####. ...#... .#.#.#. ##.....",
-        "##..... .#.#.#. ...#... .#####. ...#... .#.#.#. .....##",
-        "...#... .#.#.#. .#...#. .#####. .#...#. .#.#.#. ...#...",
-        "...#... ##.#.#. .....#. .#####. .#..... .#.#.## ...#...",
-        "#.....# ##.#.## ...#... .#####. ...#... ##.#.## #.....#",
-        "...#... ##.#.## ....... .#####. ....... ##.#.## ...#...",
-        "...#... .#.###. .#..... ##.#.## .....#. .###.#. ...#...",
-        "....... ##.#.## ...#... .#####. ...#... ##.#.## .......",
     ],
 }
 
 
 def slots(rows: list[str]) -> list[tuple[str, list[tuple[int, int]]]]:
-    """Every word's place: its direction and cells. A lone square is not a word."""
+    """Every run of squares: its direction and cells."""
     h, w = len(rows), len(rows[0])
     lines = [("Across", [(r, c) for c in range(w)]) for r in range(h)]
     lines += [("Down", [(r, c) for r in range(h)]) for c in range(w)]
@@ -54,7 +54,7 @@ def slots(rows: list[str]) -> list[tuple[str, list[tuple[int, int]]]]:
             if cell and rows[cell[0]][cell[1]] == ".":
                 run.append(cell)
             else:
-                if len(run) > 1:
+                if run:
                     found.append((direction, run))
                 run = []
     return found
@@ -75,7 +75,7 @@ class Filler:
                 for p, c in enumerate(w.answer):
                     m[p, c] = m.get((p, c), 0) | 1 << i
 
-    def fill(self, rows: list[str], avoid: set[str], score, limit: int = 150) -> list[Word] | None:
+    def fill(self, rows: list[str], avoid: set[str], score, limit: int = 400) -> list[Word] | None:
         """One word per slot, or None if `limit` steps weren't enough."""
         cells = [s[1] for s in slots(rows)]
         crossing: dict[tuple[int, int], list[tuple[int, int]]] = {}
@@ -124,7 +124,7 @@ class Filler:
                 bits ^= low
             picks = [w for w in picks if w.lemma not in used and w.answer.lower() not in used]
             picks.sort(key=lambda w: score(w) + self.rng.gauss(0, 1), reverse=True)
-            for w in picks[:40]:
+            for w in picks:
                 steps += 1
                 if steps > limit:
                     return False
@@ -163,26 +163,30 @@ def to_puzzle(rows: list[str], words: list[Word], title: str) -> Reclued:
     return Reclued(Puzzle(title, "", "", grid, numbers, entries), glosses)
 
 
-def generate(words: list[Word], size: str, count: int, seed: int, seconds: float = 2.0):
-    """Yields `count` puzzles. Each is the best of the fills found in `seconds`; no word comes
-    back within a batch until the pool can't fill a grid without it."""
+def generate(words: list[Word], size: str, count: int, seed: int, seconds: float = 6.0):
+    """Yields `count` puzzles. Each is the best of the fills found in `seconds`; words come back
+    within a batch only when a grid can't be filled without them, and as few as possible."""
     rng = random.Random(seed)
     filler = Filler(words, rng)
     avoid: set[str] = set()
     for _ in range(count):
         best = None
-        for attempt in ("fresh", "repeats allowed"):
+        for fresh in (True, False):
+            def score(w: Word) -> float:
+                return word_score(w) - 3 * (w.lemma in avoid)
+
             grids = GRIDS[size][:]
             rng.shuffle(grids)
             end, tried = time.monotonic() + seconds, 0
-            while time.monotonic() < end and tried < 60:
+            while tried < 200 and (time.monotonic() < end
+                                   or (best is None and tried < 3 * len(grids))):
                 # Stay with one grid once it has a fill: the easiest grids score best, and
                 # comparing across grids would make every puzzle the same shape.
                 rows = best[1] if best else grids[tried % len(grids)].split()
                 tried += 1
-                filled = filler.fill(rows, avoid if attempt == "fresh" else set(), word_score)
+                filled = filler.fill(rows, avoid if fresh else set(), score)
                 if filled:
-                    value = sum(map(word_score, filled)) / len(filled)
+                    value = sum(map(score, filled)) / len(filled)
                     if best is None or value > best[0]:
                         best = value, rows, filled
             if best:

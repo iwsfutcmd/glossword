@@ -50,15 +50,19 @@ forms = { plural = ["plural"] }
 name = "Haitian Creole"
 codes = ["ht"]
 use_entries = true
+# Nouns and verbs don't inflect: "manje" is eat, eats and ate.
+forms = { plural = ["="], third = ["="], past = ["="] }
 
 [jv-Latn]
 name = "Javanese (Latin script)"
 codes = ["jv"]
 use_entries = true
 script = "javanese-latin"
+forms = { plural = ["="], third = ["="], past = ["="], ing = ["="] }  # as in Haitian Creole
 
 [jv-Java]
 name = "Javanese (aksara Jawa)"
 codes = ["jv"]
 use_entries = true
 script = "javanese-aksara"
+forms = { plural = ["="], third = ["="], past = ["="], ing = ["="] }  # as in Haitian Creole

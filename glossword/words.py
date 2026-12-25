@@ -8,8 +8,8 @@ from .gloss import Gloss, Glosser
 from .index import key
 
 #: The lowest Zipf frequency allowed (6 is "people", 4 "muscle", 3 "beak").
-LEVELS = {"easy": 4.2, "medium": 3.6, "hard": 3.0}
-POS = {"noun", "verb", "adj", "adv", "num"}
+LEVELS = {"easy": 4.2, "medium": 3.6, "hard": 3.0, "expert": 2.4}
+POS = {"noun", "verb", "adj", "adv", "num", "prep", "pron", "conj", "det", "intj", "particle"}
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,165 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini hard 1-7 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 6,
+  "height": 6
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   5,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "A",
+   "S",
+   "K"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "B",
+   "E",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "P",
+   "L",
+   "A",
+   "Y"
+  ],
+  [
+   "T",
+   "R",
+   "U",
+   "E",
+   "#",
+   "#"
+  ],
+  [
+   "W",
+   "A",
+   "R",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "O",
+   "N",
+   "E",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "takon, suwun, suhun, minta, pinta, nyuwun pirsa, takèn"
+   ],
+   [
+    4,
+    "tawon"
+   ],
+   [
+    5,
+    "dolan, dolanan, nggitar, nggamel (gamelan), nggambang (gambang), nyuling, nggendhang (gendhang), ngebiola"
+   ],
+   [
+    6,
+    "nyata, jati, tos"
+   ],
+   [
+    8,
+    "perang"
+   ],
+   [
+    9,
+    "siji, sitok, setunggal, éka"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "cakep"
+   ],
+   [
+    2,
+    "sagara, saganten, tasik, jaladri, samudra, samodra"
+   ],
+   [
+    3,
+    "sosi"
+   ],
+   [
+    5,
+    "murni"
+   ],
+   [
+    6,
+    "loro, ro, roro"
+   ],
+   [
+    7,
+    "mlayu"
+   ]
+  ]
+ }
+}

@@ -46,7 +46,9 @@ The owner's library is reached through the relay client in the sibling `../books
   puzzle is skipped.
 - `generate` uses only words whose gloss is trusted and leads back to the same English word. The
   owner wants no word filter, and every trusted translation in the clue.
-- Languages with only about 1,000 usable words (Haitian Creole, Javanese) need `--size lattice`.
+- Grids are fully crossed: every letter in two words, no lone squares (the owner's rule). When a
+  language has too few words, widen its pool or use grids of short words, never looser grids.
+- Haitian Creole and Javanese need `--level hard`.
 - Javanese has a version per script (`jv-Latn`, `jv-Java`), converted by `../transliterasi-jawa`.
 - After generating, run `python3 tools/readme.py`: the README is how the owner opens puzzles on a phone.
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).

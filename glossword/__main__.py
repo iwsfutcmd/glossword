@@ -29,7 +29,7 @@ def main() -> int:
     words = sub.add_parser("gloss", help="look words up")
     words.add_argument("words", nargs="+")
     make = sub.add_parser("generate", help="make new puzzles from words with trusted glosses")
-    make.add_argument("--size", choices=GRIDS, default="mini", help="mini 5x5, midi 7x7, lattice 7x7 for languages with few words")
+    make.add_argument("--size", choices=GRIDS, default="mini", help="mini 5x5 or 6x6, midi 7x7 to 9x9")
     make.add_argument("--level", choices=LEVELS, default="medium", help="how common the words are")
     make.add_argument("--count", type=int, default=1)
     make.add_argument("--seed", type=int, default=1, help="another seed, other puzzles")

@@ -13,14 +13,15 @@ ALL = [(size, g.split()) for size, gs in GRIDS.items() for g in gs]
 
 @pytest.mark.parametrize("size,rows", ALL)
 def test_grids_are_sound(size, rows):
-    side = {"mini": 5, "midi": 7, "lattice": 7}[size]
-    assert len(rows) == side and all(len(r) == side for r in rows)
+    side = len(rows)
+    assert side in {"mini": (5, 6), "midi": (7, 8, 9)}[size]
+    assert all(len(r) == side for r in rows)
     assert all(len(run) >= 3 for _, run in slots(rows))
-    # Every square crosses (in a lattice, is in a word), and all are connected.
+    # Every square crosses, and all the squares are connected.
     cells = [c for _, run in slots(rows) for c in run]
     squares = set(cells)
     assert squares == {(r, c) for r, row in enumerate(rows) for c, x in enumerate(row) if x == "."}
-    assert size == "lattice" or all(cells.count(c) == 2 for c in squares)
+    assert all(cells.count(c) == 2 for c in squares)
     seen, todo = set(), [min(squares)]
     while todo:
         r, c = todo.pop()
