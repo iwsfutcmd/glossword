@@ -53,92 +53,127 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .more,.plain{background:var(--key);border-radius:4px;padding:8px 16px}
 .more{margin-top:14px}
 .note{color:var(--soft);font-size:14px;margin-top:18px;max-width:66ch}
-/* Game: measures and colours follow the New York Times crossword, which has no dark version */
-#game,#modal{color-scheme:light;color:#000;font-family:"Libre Franklin",Rubik,Arial,sans-serif}
-#game{height:100%;display:flex;flex-direction:column;background:#fff;position:relative}
+/* Game: measures and colours follow the New York Times crossword, its Android app on a phone and
+   its website on a computer. Distances taken from the app are at its 411-unit-wide screen. */
+#game,#modal{color-scheme:light;--page:#fff;--ink:#000;--cellbg:#fff;--blk:#000;--rule:#787886;--hair:#ddd;--wordbg:#a7d8ff;--now:#ffda00;--nowink:#000;
+ --blue:#4f85e5;--kbbg:#dcdcdc;--keybg:#fff;--keyedge:#d5d5d5;--right:#2860d8;--pencilled:#6f6f6f;--pick:#d9f0ff;
+ --sans:Roboto,Rubik,system-ui,sans-serif;color:var(--ink);font-family:"Libre Franklin",Rubik,Arial,sans-serif}
+.dark #game,.dark #modal{color-scheme:dark;--page:#121212;--ink:#f8f8f8;--cellbg:#2b2b2e;--blk:#000;--rule:#6c6c78;--hair:#3a3a3c;--wordbg:#1f4f78;
+ --blue:#85aef2;--kbbg:#1f1f21;--keybg:#4a4a4e;--keyedge:#333;--right:#8fb8ff;--pencilled:#a9a9b0;--pick:#1c3a55}
+#game{height:100%;display:flex;flex-direction:column;background:var(--page);position:relative;overflow:hidden}
 #game :focus-visible,#modal :focus-visible{outline:2px solid #005fcc;outline-offset:-2px}
 #game button{min-height:0}
-.bar{position:relative;z-index:3;display:flex;align-items:center;flex:none;height:45px;border-bottom:1px solid #dcdcdc;padding-inline:4px}
-.bar>button{height:45px;min-width:45px;padding:0;display:grid;place-items:center;font-size:16px}
-.bar>button.picked{background:#dcefff}
-#clock{display:flex;align-items:center;justify-content:center;flex:1;font-variant-numeric:tabular-nums}
-#clock svg{width:18px;height:18px}
+.bar{position:relative;z-index:4;display:flex;align-items:center;flex:none;height:52px;background:var(--page);box-shadow:0 1px 5px #0003;color:var(--blue);padding-inline-end:3px}
+.bar>button{height:100%;width:37.4px;flex:none;padding:0;display:grid;place-items:center}
+.bar>button svg{border-radius:2px;padding:5px;width:28.6px;height:28.6px;overflow:visible}
+.bar>.picked svg{background:var(--blue);color:var(--page)}
+#back{width:52px}#helpB{width:44.6px}
+#back svg{padding:0;width:24px;height:24px}
+#clock{flex:1;width:auto;justify-content:start;padding-inline-start:15px;color:var(--ink);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+#clock svg{display:none}
 .bar:has(#clock[hidden]) #back{margin-inline-end:auto}
-.done #clock svg,.done #helpB,.done .desk{display:none}
-.mobile .bar .desk{display:none}
-.desktop .bar{width:100%;max-width:1132px;margin-inline:auto}
-.desktop .bar .desk{padding-inline:10px}
-.desktop #back{order:-2}.desktop #gearB{order:-1}.desktop #rebusB{order:1}.desktop #helpB{order:2}.desktop #infoB{order:3}.desktop #pencilB{order:4}
-.menu{position:absolute;inset-inline-end:45px;top:100%;background:#fafafa;border:1px solid #e6e6e6;min-width:180px}
-.menu button{display:block;width:100%;padding:12px 9px;font-size:15px;line-height:1.4;text-align:start}
-.menu button+button{border-top:1px solid #e6e6e6}
-.menu button:hover{background:#e6e6e6}
-.menu button:disabled{color:#0006}
-.menu .ticked::after{content:"✓";float:inline-end}
-.play{flex:1;min-height:0;display:flex;padding:10px;gap:2%}
+.done #helpB,.done #pencilB,.mobile #rebusB,.desktop #viewB{display:none}
+.menu{position:absolute;inset-inline-end:3px;top:4px;width:182px;background:var(--page);color:var(--ink);box-shadow:0 5px 16px #0005;font-family:var(--sans)}
+.menu button{display:block;width:100%;height:44.5px;padding:0 15px;font-size:15px;text-align:start}
+.menu button:hover{background:#8882}
+.menu button:disabled{opacity:.4}
+.menu .ticked::after{content:"✓";float:inline-end;color:var(--blue)}
+.play{flex:1;min-height:0;display:flex;padding:14px 2px 8px;gap:2%}
 .side{flex:1;display:flex;flex-direction:column}
-.board{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
-.desktop .board{place-items:start center}
-.grid{--n:5;width:min(100cqw,100cqh);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:1px;background:#696969;border:clamp(2px,.6cqw,3px) solid #000;direction:ltr}
-.c{position:relative;background:#fff;padding:0;min-height:0;user-select:none;-webkit-user-select:none}
+.board{flex:1;min-height:0;display:grid;place-items:start center;container-type:size}
+.grid{--n:5;width:min(100cqw,100cqh);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);direction:ltr}
+.c{position:relative;background:var(--cellbg);padding:0;min-height:0;user-select:none;-webkit-user-select:none}
 .c svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.c text{fill:#000}.c .sure{fill:#2860d8}.c .pen{fill:#6f6f6f}
-.c.x{background:#000}.c.w{background:#a7d8ff}.c.on{background:#ffda00}
-.c.rebus{z-index:1;outline:2px solid #000}
-.mark.wrong{stroke:#e05661;stroke-width:1.6}.mark.shown{fill:#e05661}.mark.was{fill:#000}
-.paused .c text,.paused .mark,.paused #clue *,.paused .list bdi{visibility:hidden}
-.clue{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;background:#a7d8ff;font-size:19px;line-height:21px;direction:ltr}
+.c text{fill:var(--ink)}.c .sure{fill:var(--right)}.c .pen{fill:var(--pencilled)}
+.c.x{background:var(--blk)}.c.w{background:var(--wordbg)}.c.on{background:var(--now)}
+.c.on text{fill:var(--nowink)}.c.on .sure{fill:#2860d8}.c.on .pen{fill:#6f6f6f}
+.mark.wrong{stroke:#e05661;stroke-width:1.6}.mark.shown{fill:#e05661}.mark.was{fill:var(--ink)}
+.paused .c text,.paused .mark,.paused #clue *,.paused .list bdi,.paused .item *{visibility:hidden}
+.clue{flex:none;display:flex;align-items:center;min-height:52px;margin-bottom:4.6px;background:var(--wordbg);font-size:19px;line-height:21px;direction:ltr}
 .clue>button{padding:0}
-#prev,#next{width:44px;height:44px;flex:none;display:grid;place-items:center}
-#prev svg,[data-do=prev] svg{transform:rotate(180deg)}
+#prev,#next{width:41px;height:52px;flex:none;display:grid;place-items:center}
+#prev svg{transform:rotate(180deg)}
 #clue{flex:1;text-align:start;align-self:stretch;line-height:1.3;padding-block:4px}
-.kb{flex:none;background:#e4eaef;padding:16px 12px;display:grid;gap:12px;direction:ltr;font-size:24px;user-select:none;-webkit-user-select:none}
-.kb div{display:flex;gap:6px;height:40px}
-.kb button{flex:1 1 20px;min-width:20px;height:40px;position:relative;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;border-bottom:1px solid #c9d1d9;line-height:1}
-.kb .act{background:#c9d1d9;border-bottom-color:#b3bdc4;font-size:14px}
-.kb .act.picked{background:#333;color:#fff;border-bottom-color:#333}
-.kb .down:not(.act){z-index:2;height:80px;top:-40px;padding-bottom:40px;font-size:115%}
-.kb .act.down:not(.picked){background:#b3bdc4}
-.kb .tablet{display:none}
-@media(max-width:375px){.kb{gap:8px}.kb div{gap:4px}}
-@media(min-width:500px){.kb{font-size:28px;padding-bottom:28px}.kb div{height:54px;gap:8px}.kb button{height:54px;min-width:38px}.kb .act{font-size:18px}.kb .tablet{display:flex}
- .kb .down:not(.act){height:108px;top:-54px;padding-bottom:54px}}
-.lists{display:none}
-.lists h3{font-size:16px;line-height:2;text-transform:uppercase;border-bottom:1px solid #e6e6e6}
-.list{display:flex;flex-direction:column;min-height:0}
+/* Keys: ten to a row; the outer two of the last row share what its seven letters leave */
+.kb{flex:none;background:var(--kbbg);padding:8.8px 4.2px 14px 7.6px;display:grid;gap:9px;direction:ltr;font-size:18.5px;user-select:none;-webkit-user-select:none}
+.kb div{--k:calc((100% - 37.8px)/10);display:flex;gap:4.2px;height:58px}
+.kb div:nth-child(2){padding-inline-start:16px;--k:calc((100% - 21.8px)/10)}
+.kb button{flex:0 0 var(--k);height:58px;position:relative;padding:0;display:flex;align-items:center;justify-content:center;background:var(--keybg);border-radius:2px;border-bottom:1.5px solid var(--keyedge);line-height:1}
+.kb div:nth-child(2) button{flex-basis:calc((100% + 16px - 37.8px)/10)}
+.kb .act{flex:1 1 0;font-size:15px}
+.kb .act:first-child{margin-inline-end:1.9px}
+.kb [data-do=rebus]{flex:0 0 calc(var(--k)*3 + 8.4px)}
+.kb .down{background:var(--kbbg)}
+.mobile .lists{display:none}
+/* Clue view: every clue with its own squares */
+.view{flex:1;min-height:0;overflow-y:auto;position:relative;font-size:14.5px;line-height:15px}
+.view h3{font-size:12.5px;line-height:27px;padding-inline:19px;border-bottom:1px solid var(--hair)}
+.view h3:has(+.cur){background:var(--wordbg)}
+.item{border-bottom:1px solid var(--hair);padding:25px 19px 18.7px;cursor:pointer}
+.item p{display:flex;margin-bottom:23px}
+.item p span{min-width:20px;flex:none}
+.item.cur{background:var(--wordbg)}.item.cur p{font-weight:700}
+.squares{display:flex;width:fit-content;direction:ltr}
+.squares button{width:37px;height:37px;border:.75px solid var(--ink);background:var(--cellbg);padding:0;font-size:22px}
+.squares .on{background:var(--now);color:var(--nowink)}
+.squares .sure{color:#2860d8}.squares .pen{color:#6f6f6f}.squares .wrong{color:#e05661;text-decoration:line-through}
+.dark .squares .sure:not(.on),.dark .squares .pen:not(.on){color:var(--right)}
+#game #fab{position:absolute;z-index:2;inset-inline-end:15px;bottom:calc(var(--kbh,0px) + 15px);width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px #0005}
+.listing .play,.listing .clue{display:none}
+.rebus-panel{position:absolute;z-index:3;inset-inline:0;top:52px;height:130px;background:var(--page);box-shadow:0 1px 6px #0004;display:grid;justify-items:center;align-content:start;gap:11px;padding-top:14px;font-size:18.5px}
+.rebus-panel input{width:208px;height:50px;border:4px solid #ffda00;background:var(--page);color:var(--ink);font:inherit;text-align:center;text-transform:uppercase;caret-color:var(--blue);border-radius:0;outline:0!important}
+.typing .kb,.typing .clue{display:none}
+/* Preferences */
+.prefs{position:absolute;inset:0;z-index:6;background:var(--page);display:flex;flex-direction:column;font-family:var(--sans);font-size:15px}
+.prefs .bar h2{color:var(--ink);font-size:18.5px;font-weight:500;padding-inline-start:15px}
+.prefs .all{overflow-y:auto;flex:1}
+.prefs fieldset{border:0;border-bottom:1px solid var(--hair);margin:0;padding:0}
+.prefs legend{float:inline-start;width:100%;color:var(--blue);font-size:20px;line-height:59.5px;padding:0 14.5px}
+.prefs label,.prefs .restore{display:flex;clear:both;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:49.9px;padding-inline:67px 21px;line-height:1.3;cursor:pointer;text-align:start}
+#game .restore{min-height:49.9px}
+#prefsX{width:52px!important}#prefsX svg{padding:0;width:24px;height:24px}
+.prefs input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--blue)}
+/* A computer: clue over the grid, both lists beside it, no keys on screen */
+.desktop #game{display:block}
+.desktop .bar{color:var(--ink);height:45px;width:100%;max-width:1132px;margin-inline:auto;box-shadow:0 1px 0 #dcdcdc;padding-inline:4px}
+.desktop .bar>button{width:auto;min-width:45px;font-size:16px}
+.desktop #clock{display:flex;align-items:center;justify-content:center;font-weight:400;font-size:16px}
+.desktop #clock svg{display:block;width:18px;height:18px;padding:0}
+.desktop .done #clock svg,.desktop .done #rebusB{display:none}
+.desktop #back{order:-2}.desktop #gearB{order:-1}.desktop #rebusB{order:1}.desktop #helpB{order:2}.desktop #infoB{order:3}.desktop #pencilB{order:4}
+.desktop .menu{top:100%;inset-inline-end:45px}
+.desktop .play{display:flex;justify-content:space-around;max-width:1132px;height:min(660px,100% - 45px);margin-inline:auto;padding:80px 10px 10px;gap:0}
+.desktop .grid{border:3px solid #000;background:#696969}
+.desktop .side,.desktop .lists{flex:none;width:48%;height:100%}
+.desktop .lists{display:flex;justify-content:space-around;margin-top:-70px;height:calc(100% + 70px);max-height:625px}
+.lists h3{font-size:16px;line-height:2;text-transform:uppercase;border-bottom:1px solid var(--hair)}
+.list{display:flex;flex-direction:column;min-height:0;width:47%}
 .list .scroll{overflow-y:auto;flex:1;min-height:0;position:relative}
 .list button{display:flex;width:100%;text-align:start;padding:5px 1px;border-inline-start:12px solid transparent;line-height:1.4;font-size:16px}
 .list button b{width:24px;flex:none;text-align:end;margin-inline-end:10px}
-.list button.full{color:#12121280}
-.list button.cross{border-inline-start-color:#0092e6;color:#000}
-.list button.cur{background:#d9f0ff;border-inline-start-color:#0092e6}
-/* A computer: clue over the grid, both lists beside it, no keys on screen */
-.desktop #game{display:block}
-.desktop .play{display:flex;justify-content:space-around;max-width:1132px;height:min(660px,100% - 45px);margin-inline:auto;padding-top:80px;gap:0}
-.desktop .side,.desktop .lists{flex:none;width:48%;height:100%}
-.desktop .lists{display:flex;justify-content:space-around;margin-top:-70px;height:calc(100% + 70px);max-height:625px}
-.desktop .list{width:47%}
-.desktop .clue{position:absolute;top:55px;left:var(--gridx,10px);width:var(--gridw,48%);min-height:60px;background:#dcefff;direction:inherit}
+.list button.full{opacity:.5}
+.list button.cross{border-inline-start-color:#0092e6;opacity:1}
+.list button.cur{background:var(--pick);border-inline-start-color:#0092e6}
+.desktop .clue{position:absolute;top:55px;left:var(--gridx,10px);width:var(--gridw,48%);min-height:60px;background:light-dark(#dcefff,#1c3a55);direction:inherit;margin:0}
 .desktop #prev,.desktop #next{display:none}
 .desktop #clue{display:flex;align-items:center;font-size:1.05em;cursor:default}
 .desktop #clue b{width:60px;flex:none;text-align:center}
-/* A tablet: lists stacked beside the grid */
-@media(min-width:500px) and (min-height:560px){.mobile .lists{display:flex;flex-direction:column;gap:10px;width:38%}.mobile .list{height:calc(50% - 5px)}}
-.win{flex:none;padding:16px;text-align:center;background:#e4eaef}
+.desktop .rebus-panel{top:45px}
+.desktop .prefs .all{width:100%;max-width:600px;margin-inline:auto}
+/* A tablet or a phone on its side: wide, so the keys grow no wider than a thumb wants */
+@media(min-width:600px){.mobile .kb{padding-inline:max(8px,calc(50% - 360px))}}
+@media(max-height:560px){.mobile .kb{gap:5px;padding-block:5px}.mobile .kb div,.mobile .kb button{height:44px}}
+.win{flex:none;padding:16px;text-align:center;background:var(--kbbg)}
 .desktop .win{position:absolute;inset-inline:0;bottom:0}
 .win p,#modal h3{font-weight:700}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-#game .row button,#modal .row button{background:#121212;color:#fff;font-weight:700;font-size:16px;border-radius:22px;padding:0 24px;min-height:44px}
-#modal{position:fixed;inset:0;z-index:10;background:#ffffffd9;display:grid;place-items:center;padding:16px;overflow:auto}
-.box{position:relative;background:#fff;width:min(100%,400px);max-height:100%;overflow:auto;padding:32px 24px 24px;text-align:center;border-radius:8px;box-shadow:0 4px 24px #0003}
+#game .row button,#modal .row button{background:var(--ink);color:var(--page);font-weight:700;font-size:16px;border-radius:22px;padding:0 24px;min-height:44px}
+#modal{position:fixed;inset:0;z-index:10;background:color-mix(in srgb,var(--page) 85%,transparent);display:grid;place-items:center;padding:16px;overflow:auto}
+.box{position:relative;background:var(--page);width:min(100%,400px);max-height:100%;overflow:auto;padding:32px 24px 24px;text-align:center;border-radius:8px;box-shadow:0 4px 24px #0004}
 .box h3{font-size:24px;line-height:1.25;margin-bottom:8px}
 .box p+p{margin-top:8px}
 .box .count{display:block;font-size:64px;line-height:1.15}
 .box .x{position:absolute;top:0;inset-inline-end:0;width:44px;font-size:26px}
-.box fieldset{border:0;padding:0;margin:14px 0 0;text-align:start}
-.box legend{font-weight:700;padding:0}
-.box label{display:flex;gap:10px;align-items:center;min-height:40px;line-height:1.3}
-.box input{width:18px;height:18px;flex:none;accent-color:#2860d8}
 @media(max-width:520px){.card{padding:12px}.card .mini{width:58px}.streak b{font-size:46px}h1{font-size:32px}}
 </style>
 </head>
@@ -156,14 +191,18 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 </main>
 <main id="game" hidden>
   <div class="bar"><button id="back"></button><button id="clock"><time id="time"></time></button>
-    <button id="infoB"></button><button id="helpB" aria-haspopup="menu" aria-expanded="false"></button>
-    <button id="gearB"></button><button id="rebusB" class="desk" data-do="rebus"></button><button id="pencilB" class="desk" data-do="pencil"></button>
+    <button id="viewB"></button><button id="infoB"></button><button id="rebusB"></button><button id="pencilB"></button><button id="gearB"></button>
+    <button id="helpB" aria-haspopup="menu" aria-expanded="false"></button>
     <div class="menu" id="menu" role="menu" hidden></div></div>
+  <div class="rebus-panel" id="rebusP" hidden><label for="rebusI" id="rebusL"></label>
+    <input id="rebusI" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></div>
   <div class="play"><div class="side"><div class="board"><div class="grid" id="grid" role="grid"></div></div></div>
     <div class="lists" id="lists"></div></div>
+  <div class="view" id="view" hidden></div><button id="fab" hidden></button>
   <div class="clue"><button id="prev"></button><button id="clue"></button><button id="next"></button></div>
   <div class="win" id="win" hidden></div>
   <div class="kb" id="kb"></div>
+  <div class="prefs" id="prefs" hidden></div>
 </main>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" hidden></div>
 <script src="cursor.js"></script>

@@ -14,18 +14,18 @@ const T = {
   local: 'Your streak is saved in this browser only for now. Open the page signed in to Claude to sync it.',
   alone: 'Your streak is saved in this browser. Play in the same one each day, or add the page to your home screen.',
   synced: 'Your streak is synced to your account.', wait: 'Connecting to your saved streak…',
-  back: 'Back', help: 'Check, reveal and clear', about: 'About this puzzle', settings: 'Puzzle settings', pencil: 'Pencil', rebus: 'Rebus',
+  back: 'Back', help: 'Check, reveal and clear', about: 'About this puzzle', settings: 'Puzzle preferences', pencil: 'Pencil', rebus: 'Rebus',
   prev: 'Previous clue', next: 'Next clue', across: 'Across', down: 'Down', turn: 'Switch direction', erase: 'Delete',
-  pause: 'Pause', paused: 'The puzzle is paused', unpause: 'Continue', done: 'Done', shut: 'Close',
-  menu: {auto: 'Autocheck', 'check-square': 'Check Square', 'check-word': 'Check Word', 'check-puzzle': 'Check Puzzle', more: 'More 〉',
-    'clear-incomplete': 'Clear Incomplete', 'clear-word': 'Clear Word', 'reset-puzzle': 'Reset Puzzle',
-    'reveal-square': 'Reveal Square', 'reveal-word': 'Reveal Word', 'reveal-puzzle': 'Reveal Puzzle', less: '〈 Back'},
-  options: {startOf: 'At the start of a word', backspaceAcross: 'Backspace into the previous word',
-    within: 'Within a word', skipFilled: 'Skip over filled squares', skipPencil: 'Even pencilled-in squares',
-    endOf: 'At the end of a word', jumpBack: 'Jump back to the first blank', autoAdvance: 'Jump to the next clue (if not jumping back)',
-    spacebar: 'Spacebar', clear: 'Clear the square and advance', toggle: 'Switch between Across and Down',
-    arrows: 'An arrow key that changes direction', stay: 'Stays in the same square', move: 'Moves in the direction of the arrow',
-    show: 'Display', timer: 'Show the timer'},
+  view: 'Clue view', grid: 'Back to the grid', more: 'Numbers, symbols and Rebus', letters: 'Letters', pause: 'Pause', paused: 'The puzzle is paused', unpause: 'Continue', done: 'Done', shut: 'Close',
+  menu: {auto: 'Autocheck', 'check-square': 'Check Square', 'check-word': 'Check Word', 'check-puzzle': 'Check Puzzle',
+    'reveal-square': 'Reveal Square', 'reveal-word': 'Reveal Word', 'reveal-puzzle': 'Reveal Puzzle',
+    'clear-puzzle': 'Clear Puzzle', 'reset-puzzle': 'Reset Puzzle'},
+  options: {within: 'When moving within a word:', skipFilled: 'Skip filled squares',
+    endOf: 'At the end of a word:', jumpBack: 'Jump back to the first blank', autoAdvance: 'Jump to the next clue',
+    spacebar: 'Spacebar:', clear: 'Clear the square and advance', toggle: 'Switch between Across and Down',
+    arrows: 'An arrow key that changes direction:', stay: 'Stays in the same square', move: 'Moves in the direction of the arrow',
+    theme: 'Color themes', light: 'Light (Default)', dark: 'Dark',
+    other: 'Other', sound: 'Play music when solved', haptic: 'Enable haptic feedback', timer: 'Show timer', restore: 'Restore defaults'},
   close: 'Almost there', wrong: 'The grid is full, but at least one square is wrong.', again: 'Keep trying',
   won: 'Solved!', late: 'Solved. Earlier days don’t change the streak.', gave: 'Here are the answers.', then: k => `Play the ${k}`, home: 'All puzzles',
   load: 'The puzzles didn’t load. Check your connection and reload the page.',
@@ -149,7 +149,10 @@ function home() {
 let cur = null;
 const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
 document.documentElement.classList.add(MOBILE ? 'mobile' : 'desktop');
-const settings = {...Cursor.defaults(MOBILE), ...ls.get('glossword.settings')};
+const DEFAULTS = {...Cursor.defaults(MOBILE), theme: 'light', sound: true, haptic: true};
+const settings = {...DEFAULTS, ...ls.get('glossword.settings')};
+const theme = () => document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+theme();
 const svg = (tag, attrs, ...kids) => {
   const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -158,8 +161,21 @@ const svg = (tag, attrs, ...kids) => {
 };
 const stroke = {fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'};
 const icon = (d, w = 24, h = 24) => svg('svg', {viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'aria-hidden': 'true'}, svg('path', {d, ...stroke}));
+const solid = (d, w = 24, h = 24) => svg('svg', {viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'aria-hidden': 'true'}, svg('path', {d, fill: 'currentColor', 'fill-rule': 'evenodd'}));
+const teeth = Array.from({length: 8}, (_, i) => { // a gear, one tooth at a time
+  const at = (a, d) => { const t = (i + a) * Math.PI / 4; return `${(12 + d * Math.sin(t)).toFixed(2)} ${(12 - d * Math.cos(t)).toFixed(2)}`; };
+  return `${i ? 'L' : 'M'}${at(-.27, 8.4)}L${at(-.2, 12)}L${at(.2, 12)}L${at(.27, 8.4)}`;
+}).join('');
+const SOLID = {
+  view: 'M1 3h3.4v3.2H1zM7 3h16v3.2H7zM1 10.4h3.4v3.2H1zM7 10.4h16v3.2H7zM1 17.8h3.4V21H1zM7 17.8h16V21H7z',
+  info: 'M9.4 1h5v4.6h-5zM7 8.4h7.4v11H17V23H7v-3.6h2.6V12H7z',
+  pencil: 'M1 23l1.6-6.4L14.4 4.8l4.8 4.8L7.4 21.4zM15.9 3.3l1.8-1.8a1.8 1.8 0 0 1 2.5 0l2.3 2.3a1.8 1.8 0 0 1 0 2.5l-1.8 1.8z',
+  gear: teeth + 'ZM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2Z',
+  help: 'M12 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 18a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+  grid: 'M1 1h22v7H8v15H1zM10.2 3v3h3.4V3zM16.4 3v3h3.4V3zM3 10.2v3h3v-3zM3 16.4v3h3v-3z',
+};
 const ICON = {
-  back: 'M20 12H4M11 5l-7 7 7 7', pause: 'M9 6v12M15 6v12', chevron: 'M2 2l7 8-7 8',
+  back: 'M20 12H4M11 5l-7 7 7 7', pause: 'M9 6v12M15 6v12',
   info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v6M12 7.4v.2',
   help: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
   gear: 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 3-2 1.7v2.2l2 1.7-1.7 3-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-3 2-1.7v-2.2l-2-1.7 1.7-3 2.5.9 1.9-1.1z',
@@ -183,16 +199,16 @@ function open(id) {
   }
   words.sort((a, b) => a.dir < b.dir ? -1 : a.dir > b.dir ? 1 : a.n - b.n);
   words.forEach((w, i) => w.cells.forEach(c => inWord[w.dir][c] = i));
-  cur = {id, p, n, words, number, inWord, answer: p.grid.join(''), word: 0, pos: words[0].cells[0], ticking: Date.now(), pencil: false, rebus: null};
+  cur = {id, p, n, words, number, inWord, answer: p.grid.join(''), word: 0, pos: words[0].cells[0], ticking: Date.now(), pencil: false};
   cur.rec = structuredClone(records[id]) || {kind: p.kind, date: p.date, fill: '', help: [], seconds: 0, at: 0};
   $('game').setAttribute('aria-label', `${T.kind[p.kind]}, ${niceDate(p.date, {month: 'long', day: 'numeric'})}`);
   $('grid').style.setProperty('--n', n);
-  // Cells are drawn on a 33-unit square: number at 11, letter at 22.
+  // Cells are drawn on a 33-unit square; align() sizes the number.
   $('grid').replaceChildren(...[...cur.answer].map((a, i) => {
     if (a === '#') return el('div', {className: 'c x'});
     const b = el('button', {className: 'c', tabIndex: -1, onclick: () => pick(i)});
     const s = svg('svg', {viewBox: '0 0 33 33', 'aria-hidden': 'true'}, svg('path', {class: 'mark'}),
-      svg('text', {x: 2, y: 11.5, 'font-size': 11}), svg('text', {class: 'g', x: 16.5, y: 30, 'font-size': 22, 'text-anchor': 'middle'}));
+      svg('text', {x: 2, y: 11.5, 'font-size': 11}), svg('text', {class: 'g', x: 16.5, y: MOBILE ? 28.5 : 30, 'font-size': 22, 'text-anchor': 'middle'}));
     if (number[i]) s.childNodes[1].textContent = number[i];
     b.append(s);
     return b;
@@ -203,7 +219,15 @@ function open(id) {
       b.dir = p.dir;
       return b;
     })))));
-  $('menu').hidden = true; closeModal(); keys('letters');
+  $('view').replaceChildren(...['across', 'down'].flatMap(dir => [el('h3', {textContent: T[dir]}),
+    ...words.map((w, i) => ({w, i})).filter(x => x.w.dir === dir).map(({w, i}) => {
+      const item = el('div', {id: 'v' + i, className: 'item', onclick: () => go(i)},
+        el('p', {}, el('span', {textContent: w.n + '.'}), el('bdi', {textContent: w.clue, lang: p.lang})),
+        el('div', {className: 'squares'}, ...w.cells.map(c => el('button', {tabIndex: -1, onclick: e => { e.stopPropagation(); place({word: i, pos: c}); draw(); }}))));
+      item.dir = p.dir;
+      return item;
+    })]));
+  $('menu').hidden = $('prefs').hidden = $('rebusP').hidden = true; $('game').classList.remove('typing'); closeModal(); keys('letters'); listing(false);
   const first = [...cur.answer].findIndex((a, i) => a !== '#' && !letter(i));
   if (first >= 0) { cur.pos = first; cur.word = inWord.across[first] ?? inWord.down[first]; }
   finishView(); draw(); align();
@@ -222,14 +246,14 @@ function draw() {
   const other = cur.inWord[w.dir === 'across' ? 'down' : 'across'][cur.pos];
   [...$('grid').children].forEach((e, i) => {
     if (cur.answer[i] === '#') return;
-    const [line, , g] = e.firstChild.childNodes, busy = cur.rebus !== null && i === cur.pos, text = busy ? cur.rebus : letter(i);
+    const [line, , g] = e.firstChild.childNodes, text = letter(i);
     g.textContent = text;
     g.setAttribute('font-size', text.length > 1 ? Math.max(6, 30 / text.length) : 22);
     g.setAttribute('class', 'g' + (has('sure', i) ? ' sure' : has('pen', i) ? ' pen' : ''));
     const wrong = has('wrong', i), shown = has('help', i), was = has('mod', i);
     line.setAttribute('class', 'mark' + (wrong ? ' wrong' : shown ? ' shown' : ' was'));
     line.setAttribute('d', wrong ? 'M0 33L33 0' : shown || was ? 'M22 0H33V11Z' : '');
-    e.className = 'c' + (i === cur.pos ? ' on' : w.cells.includes(i) ? ' w' : '') + (busy ? ' rebus' : '');
+    e.className = 'c' + (i === cur.pos ? ' on' : w.cells.includes(i) ? ' w' : '');
     e.ariaLabel = `${Math.floor(i / cur.n) + 1}, ${i % cur.n + 1}: ${letter(i) || '–'}`;
   });
   $('clue').dir = cur.p.dir;
@@ -242,19 +266,38 @@ function draw() {
       if (top < box.scrollTop || top + b.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top;
     }
   });
-  for (const b of document.querySelectorAll('[data-do=pencil]')) b.classList.toggle('picked', cur.pencil);
-  for (const b of document.querySelectorAll('[data-do=rebus]')) b.classList.toggle('picked', cur.rebus !== null);
-  $('helpB').classList.toggle('picked', !!cur.rec.auto);
+  if (!$('view').hidden) cur.words.forEach((x, i) => {
+    const item = $('v' + i), now = i === cur.word;
+    item.classList.toggle('cur', now);
+    [...item.lastChild.children].forEach((b, k) => {
+      const c = x.cells[k];
+      b.textContent = letter(c);
+      b.className = (now && c === cur.pos ? 'on ' : '') + (has('wrong', c) ? 'wrong' : has('sure', c) ? 'sure' : has('pen', c) ? 'pen' : '');
+      b.ariaLabel = `${k + 1}: ${letter(c) || '–'}`;
+    });
+    if (!now) return;
+    const box = $('view'), top = item.offsetTop;
+    if (top < box.scrollTop) box.scrollTop = top - (item.previousSibling.tagName === 'H3' ? 28 : 0);
+    else if (top + item.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + item.offsetHeight - box.clientHeight;
+  });
+  $('pencilB').classList.toggle('picked', cur.pencil); $('pencilB').ariaPressed = String(cur.pencil);
   $('clock').hidden = !settings.timer;
   tick();
 }
+// The clue view, in place of the grid: the same puzzle, one clue under another.
+function listing(on) {
+  $('game').classList.toggle('listing', on);
+  $('view').hidden = $('fab').hidden = !on;
+  $('viewB').classList.toggle('picked', on); $('viewB').ariaPressed = String(on);
+  if (on) $('game').style.setProperty('--kbh', $('kb').offsetHeight + $('win').offsetHeight + 'px');
+  if (cur) { if (on) draw(); else align(); }
+}
 // From the clue list: the first empty square of that clue.
-function go(i) { keep(); place({word: i, pos: cur.words[i].cells.find(c => !letter(c)) ?? cur.words[i].cells[0]}); draw(); }
-function hop(back) { keep(); place(Cursor.clue(cur.words, cur, isOpen, back)); draw(); }
+function go(i) { place({word: i, pos: cur.words[i].cells.find(c => !letter(c)) ?? cur.words[i].cells[0]}); draw(); }
+function hop(back) { place(Cursor.clue(cur.words, cur, isOpen, back)); draw(); }
 function turn() { cur.word = cur.inWord[cur.words[cur.word].dir === 'across' ? 'down' : 'across'][cur.pos] ?? cur.word; draw(); }
 function pick(i) {
   if (i === cur.pos) return turn();
-  keep();
   cur.pos = i;
   cur.word = cur.inWord[cur.words[cur.word].dir][i] ?? cur.inWord.across[i] ?? cur.inWord.down[i];
   draw();
@@ -286,7 +329,6 @@ function touch(soon) {
 }
 function type(ch) {
   if (cur.rec.doneOn || paused()) return;
-  if (cur.rebus !== null) { cur.rebus = (cur.rebus + ch).slice(0, 12); return draw(); }
   const was = !!letter(cur.pos);
   // Where to go is decided by the grid as it was before this letter.
   const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), was, settings);
@@ -295,26 +337,32 @@ function type(ch) {
 }
 function erase() {
   if (cur.rec.doneOn || paused()) return;
-  if (cur.rebus !== null) { cur.rebus = cur.rebus.slice(0, -1); return draw(); }
   if (!letter(cur.pos) || locked(cur.pos)) place(Cursor.retreat(cur.words, cur, settings));
   put(cur.pos, ''); touch(); draw();
 }
-// Several letters in one square. Leaving the square, or the key again, keeps what was typed.
+// Several letters in one square, typed on the device's own keyboard. Done, or leaving the box, keeps them.
 function rebus() {
-  if (cur.rec.doneOn) return;
-  if (cur.rebus === null) { cur.rebus = letter(cur.pos); return draw(); }
-  const text = cur.rebus, was = !!letter(cur.pos);
-  cur.rebus = null;
-  const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), was, settings);
+  if (cur.rec.doneOn || paused()) return;
+  listing(false); keys('letters');
+  $('rebusI').value = letter(cur.pos);
+  $('rebusP').hidden = false; $('game').classList.add('typing');
+  $('rebusI').focus({preventScroll: true}); $('rebusI').select();
+}
+function rebusDone(keepIt) {
+  if ($('rebusP').hidden) return;
+  $('rebusP').hidden = true; $('game').classList.remove('typing');
+  $('rebusI').blur();
+  const text = $('rebusI').value.trim().toUpperCase();
+  if (!keepIt || !cur || text === letter(cur.pos)) return;
+  const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), !!letter(cur.pos), settings);
   put(cur.pos, text);
   if (text) place(to);
   touch();
   if (!won()) draw();
 }
-function keep() { if (cur.rebus !== null) { put(cur.pos, cur.rebus); cur.rebus = null; touch(); } }
+const keep = () => rebusDone(true);
 function pencil() { cur.pencil = !cur.pencil; draw(); }
 function step(dr, dc) {
-  keep();
   const dir = dr ? 'down' : 'across', turned = cur.words[cur.word].dir !== dir && cur.inWord[dir][cur.pos] !== undefined;
   if (turned && settings.arrow === 'stay') return turn();
   let r = Math.floor(cur.pos / cur.n) + dr, c = cur.pos % cur.n + dc;
@@ -334,12 +382,17 @@ function won() {
     return true;
   }
   cur.rec.doneOn = Streak.today(); touch(true);
+  if (!cur.rec.revealed) tune();
   finishView(true); draw();
   return true;
 }
 // On a computer the clue bar sits over the grid, exactly as wide.
 function align() {
-  if (MOBILE || !cur) return;
+  if (!cur) return;
+  // The app's numbers are under a quarter of a square high, but never too small to read.
+  const cell = $('grid').clientWidth / cur.n, size = MOBILE ? Math.min(11, Math.max(7.5, 10 / cell * 33)) : 11;
+  for (const t of $('grid').querySelectorAll('text:not(.g)')) { t.setAttribute('font-size', size); t.setAttribute('x', MOBILE ? 1 : 2); t.setAttribute('y', MOBILE ? size * .94 : 11.5); }
+  if (MOBILE) return;
   const g = $('grid').getBoundingClientRect(), root = $('game').getBoundingClientRect();
   $('game').style.setProperty('--gridx', g.left - root.left + 'px'); $('game').style.setProperty('--gridw', g.width + 'px');
 }
@@ -371,10 +424,7 @@ function help(what) {
     if (scope === 'puzzle') cur.rec.revealed = true;
   }
   if (verb === 'clear') {
-    const whole = w => w.cells.every(letter);
-    // "Incomplete" leaves letters that belong to a finished crossing word.
-    const drop = scope === 'incomplete' ? all.filter(i => !cur.words.some(w => w.cells.includes(i) && whole(w))) : cells;
-    drop.forEach(i => { put(i, ''); if (!letter(i)) { mark('wrong', i, false); mark('mod', i, false); } });
+    cells.forEach(i => { put(i, ''); if (!letter(i)) { mark('wrong', i, false); mark('mod', i, false); } });
   }
   if (verb === 'reset') {
     Object.assign(cur.rec, {fill: '', rebus: {}, pen: [], sure: [], wrong: [], mod: [], help: [], auto: false, seconds: 0});
@@ -383,11 +433,10 @@ function help(what) {
   touch();
   if (verb !== 'reveal' || !won()) draw();
 }
-const MENU = [['auto', 'check-square', 'check-word', 'check-puzzle', 'more'],
-  ['clear-incomplete', 'clear-word', 'reset-puzzle', 'reveal-square', 'reveal-word', 'reveal-puzzle', 'less']];
-function menu(page) {
-  $('menu').replaceChildren(...MENU[page].map(k => {
-    const b = el('button', {textContent: T.menu[k], onclick: () => k === 'more' ? menu(1) : k === 'less' ? menu(0) : help(k)});
+const MENU = ['auto', 'check-square', 'check-word', 'check-puzzle', 'reveal-square', 'reveal-word', 'reveal-puzzle', 'clear-puzzle', 'reset-puzzle'];
+function menu() {
+  $('menu').replaceChildren(...MENU.map(k => {
+    const b = el('button', {textContent: T.menu[k], onclick: () => help(k)});
     b.setAttribute('role', 'menuitem');
     if (k === 'auto') b.classList.toggle('ticked', !!cur.rec.auto);
     if (cur.rec.auto && k.startsWith('check')) b.disabled = true;
@@ -395,6 +444,21 @@ function menu(page) {
   }));
   $('menu').hidden = false; $('helpB').ariaExpanded = 'true';
 }
+// A short rising figure when a puzzle is solved.
+function tune() {
+  if (!settings.sound) return;
+  try {
+    const a = new AudioContext(), t0 = a.currentTime + .05;
+    [392, 494, 587, 784, 587, 784].forEach((f, i) => {
+      const o = a.createOscillator(), g = a.createGain(), t = t0 + i * .13;
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + (i === 5 ? .9 : .3));
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + 1);
+    });
+    setTimeout(() => a.close(), 2500);
+  } catch { /* no sound here */ }
+}
+const buzz = () => { if (settings.haptic) try { navigator.vibrate?.(8); } catch { /* not allowed here */ } };
 
 // ---- Dialogs
 let after = null;
@@ -413,16 +477,23 @@ function pause() {
   if (!cur || cur.rec.doneOn || paused()) return;
   keep(); lap(); cur.ticking = 0;
   $('game').classList.add('paused');
+  tick();
   modal(T.paused, [], [[T.unpause, () => {}]], false, () => { $('game').classList.remove('paused'); if (cur) cur.ticking = Date.now(); });
 }
-const OPTIONS = [['startOf', ['backspaceAcross']], ['within', ['skipFilled', 'skipPencil']], ['endOf', ['jumpBack', 'autoAdvance']],
-  ['spacebar', 'space', ['clear', 'toggle']], ['arrows', 'arrow', ['stay', 'move']], ['show', ['timer']]];
+// [heading, settings to tick] or [heading, a setting, its values]
+const OPTIONS = [['within', ['skipFilled']], ['endOf', ['jumpBack', 'autoAdvance']],
+  ...MOBILE ? [] : [['spacebar', 'space', ['clear', 'toggle']], ['arrows', 'arrow', ['stay', 'move']]],
+  ['theme', 'theme', ['light', 'dark']], ['other', ['sound', ...MOBILE && navigator.vibrate ? ['haptic'] : [], 'timer']]];
 function options() {
-  const O = T.options, change = (k, v) => { settings[k] = v; ls.set('glossword.settings', settings); draw(); };
-  const sets = OPTIONS.filter(o => !MOBILE || !['space', 'arrow'].includes(o[1])).map(([head, keys, values]) => el('fieldset', {}, el('legend', {textContent: O[head]}),
-    ...(values || keys).map(v => el('label', {}, el('input', values ? {type: 'radio', name: keys, checked: settings[keys] === v, onchange: () => change(keys, v)}
-      : {type: 'checkbox', checked: settings[v], onchange: e => change(v, e.target.checked)}), el('span', {textContent: O[v]})))));
-  modal(T.settings, sets, [[T.done, () => {}]], true);
+  const O = T.options, change = (k, v) => { settings[k] = v; ls.set('glossword.settings', settings); theme(); draw(); };
+  const back = el('button', {id: 'prefsX', ariaLabel: T.back, onclick: () => { $('prefs').hidden = true; $('gearB').focus(); }}, icon(ICON.back));
+  $('prefs').replaceChildren(el('div', {className: 'bar'}, back, el('h2', {textContent: T.settings})), el('div', {className: 'all'},
+    ...OPTIONS.map(([head, keys, values]) => el('fieldset', {}, el('legend', {textContent: O[head]}),
+      ...(values || keys).map(v => el('label', {}, el('span', {textContent: O[v]}), el('input', values ? {type: 'radio', name: keys, checked: settings[keys] === v, onchange: () => change(keys, v)}
+        : {type: 'checkbox', checked: settings[v], onchange: e => change(v, e.target.checked)}))))),
+    el('button', {className: 'restore', textContent: O.restore, onclick: () => { Object.assign(settings, DEFAULTS); ls.set('glossword.settings', settings); theme(); draw(); options(); }})));
+  $('prefs').hidden = false;
+  back.focus({preventScroll: true});
 }
 
 // The timer runs only while the puzzle is on screen, unsolved and not paused.
@@ -474,6 +545,11 @@ addEventListener('keydown', e => {
     }
     return;
   }
+  if (!$('rebusP').hidden) {
+    if (k === 'Enter' || k === 'Escape') { rebusDone(k === 'Enter'); e.preventDefault(); }
+    return;
+  }
+  if (!$('prefs').hidden) { if (k === 'Escape') $('prefsX').click(); return; }
   if (k === 'Escape' && !$('menu').hidden) { $('menu').hidden = true; $('helpB').ariaExpanded = 'false'; $('helpB').focus(); return; }
   // A focused button outside the grid keeps its own Enter, Space and Tab.
   if (document.activeElement?.closest?.('.bar,.menu,.win') && ['Enter', ' ', 'Tab'].includes(k)) return;
@@ -491,50 +567,52 @@ addEventListener('keydown', e => {
       put(cur.pos, ''); cur.pos = cells[cells.indexOf(cur.pos) + 1] ?? cur.pos; touch(); draw();
     }
   }
-  else if (k === 'Escape' || k === 'Enter' && cur.rebus !== null) rebus();
+  else if (k === 'Escape') rebus();
   else if (k === 'Tab' || k === 'Enter') hop(e.shiftKey);
   else return;
   e.preventDefault();
 });
 addEventListener('pointerdown', e => { if (!$('menu').hidden && !e.target.closest('#menu,#helpB')) { $('menu').hidden = true; $('helpB').ariaExpanded = 'false'; } });
 
-const tool = (id, name, label, f) => { $(id).append(icon(ICON[name])); $(id).ariaLabel = label; $(id).onclick = f; };
+const tool = (id, name, label, f) => { $(id).append(SOLID[name] && (MOBILE || !ICON[name]) ? solid(SOLID[name]) : icon(ICON[name])); $(id).ariaLabel = label; $(id).onclick = f; };
 tool('back', 'back', T.back, () => location.hash = '');
-tool('helpB', 'help', T.help, () => $('menu').hidden ? menu(0) : ($('menu').hidden = true, $('helpB').ariaExpanded = 'false'));
+tool('viewB', 'view', T.view, () => listing($('view').hidden));
+tool('helpB', 'help', T.help, () => $('menu').hidden ? menu() : ($('menu').hidden = true, $('helpB').ariaExpanded = 'false'));
 tool('infoB', 'info', T.about, () => modal(`${T.kind[cur.p.kind]}, ${niceDate(cur.p.date, {weekday: 'long', month: 'long', day: 'numeric'})}`, [T.sub(T.langs[cur.p.lang] || cur.p.lang), T.rule], [[T.done, () => {}]], true));
 tool('gearB', 'gear', T.settings, options);
 tool('pencilB', 'pencil', T.pencil, pencil);
-$('rebusB').textContent = T.rebus; $('rebusB').onclick = rebus;
+$('fab').append(solid(SOLID.grid)); $('fab').ariaLabel = T.grid; $('fab').onclick = () => listing(false);
+$('rebusB').textContent = $('rebusL').textContent = T.rebus; $('rebusB').onclick = rebus;
+$('rebusI').onblur = keep;
 $('clock').append(icon(ICON.pause)); $('clock').ariaLabel = T.pause; $('clock').onclick = pause;
 for (const [id, label, back] of [['prev', T.prev, true], ['next', T.next, false]]) {
-  $(id).append(icon(ICON.chevron, 11, 20)); $(id).ariaLabel = label; $(id).onclick = () => hop(back);
+  $(id).append(svg('svg', {viewBox: '0 0 8 13', width: 8, height: 13, 'aria-hidden': 'true'}, svg('path', {d: 'M1.2 1.2l5 5.3-5 5.3', ...stroke, 'stroke-width': 2.4, 'stroke-linecap': 'butt', 'stroke-linejoin': 'miter'}))); $(id).ariaLabel = label; $(id).onclick = () => hop(back);
 }
 $('clue').onclick = () => { if (MOBILE) turn(); };
 
-// The keyboard: letters, then a page of digits and one of symbols, over a row of modes.
+// The keyboard: letters, and behind the ••• key digits, symbols and Rebus.
 const PAGES = {
-  letters: ['QWERTYUIOP', 'ASDFGHJKL', ['<prev', '<digits', ...'ZXCVBNM', '<erase', '<next']],
-  digits: ['1234567890', '-/:;()$&@"', ['<prev', '<symbols', ...'.,?!\'', '<erase', '<next']],
-  symbols: ['[]{}#%^*+=', '_\\|~<>€£¥•', ['<prev', '<letters', ...'.,?!\'', '<erase', '<next']],
+  letters: ['QWERTYUIOP', 'ASDFGHJKL', ['<more', ...'ZXCVBNM', '<erase']],
+  more: ['1234567890', '-/:;()$&@', ['<letters', '<rebus', ...'.,!?', '<erase']],
 };
-const ACTS = {
-  prev: () => hop(true), next: () => hop(false), erase, rebus, pencil, turn,
-  letters: () => keys('letters'), digits: () => keys('digits'), symbols: () => keys('symbols'),
-};
-const FACE = {letters: 'ABC', digits: '123', symbols: '#+=', rebus: T.rebus};
+const ACTS = {erase, rebus, letters: () => keys('letters'), more: () => keys('more')};
 function keys(page) {
-  $('kb').replaceChildren(...[...PAGES[page], ['<rebus', '<pencil', '<turn']].map(row => el('div', {}, ...[...row].map(k => {
+  $('kb').replaceChildren(...PAGES[page].map(row => el('div', {}, ...[...row].map(k => {
     const act = k.length > 1 && k.slice(1), b = el('button', {tabIndex: -1, className: act ? 'act' : ''});
+    const press = () => act ? ACTS[act]() : type(k);
     if (!act) b.textContent = k;
     else {
       b.dataset.do = act;
-      b.ariaLabel = {erase: T.erase, prev: T.prev, next: T.next, pencil: T.pencil, turn: T.turn}[act] || FACE[act];
-      b.append(FACE[act] || (act === 'turn' ? '⇄' : act === 'prev' || act === 'next' ? icon(ICON.chevron, 11, 20) : icon(ICON[act])));
-      if (['prev', 'next', 'turn'].includes(act)) b.classList.add('tablet');
+      b.ariaLabel = T[act];
+      if (act === 'rebus') b.textContent = T.rebus;
+      else if (act === 'letters') b.textContent = 'ABC';
+      else b.append(act === 'more' ? svg('svg', {viewBox: '0 0 22 6', width: 22, height: 6, 'aria-hidden': 'true'}, svg('path', {d: 'M3 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M11 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M19 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6', fill: 'currentColor'}))
+        : svg('svg', {viewBox: '0 0 24 19', width: 24, height: 19, 'aria-hidden': 'true'}, svg('path', {d: 'M8 0H22a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H8L0 9.5Z', fill: 'currentColor'}), svg('path', {d: 'M11 5.5l8 8M19 5.5l-8 8', stroke: 'var(--keybg)', 'stroke-width': 1.7})));
     }
-    b.onpointerdown = e => { e.preventDefault(); b.classList.add('down'); act ? ACTS[act]() : type(k); };
+    // Rebus waits for the whole tap: only then may a page open the device's keyboard.
+    b.onpointerdown = e => { e.preventDefault(); buzz(); b.classList.add('down'); if (act !== 'rebus') press(); };
     // Assistive technology clicks without a pointer.
-    b.onclick = e => { if (e.detail === 0) act ? ACTS[act]() : type(k); };
+    b.onclick = e => { if (e.detail === 0 || act === 'rebus') press(); };
     return b;
   }))));
 }
@@ -545,5 +623,7 @@ fetch('puzzles.json').then(r => { if (!r.ok) throw r; return r.json(); }).then(l
   days = [...new Set(list.map(p => p.date))].sort();
   route();
   connect();
+  // Ask the browser not to clear the streak away by itself when it runs short of space.
+  if (Object.keys(records).length) navigator.storage?.persist?.().catch(() => {});
 }).catch(e => { console.error(e); $('home').hidden = false; $('name').textContent = T.name; $('sub').textContent = T.load; });
 }
