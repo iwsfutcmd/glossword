@@ -10,6 +10,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 
 from .index import SKIP, bare, key, native
+from .scripts import CONVERTERS
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LABELS = {"plural": "pl.", "third": "3sg.", "past": "past", "ing": "-ing",
@@ -31,6 +32,7 @@ class Language:
     skip_tags: list[str] = field(default_factory=list)
     tagged: dict[str, list[str]] = field(default_factory=dict)
     separator: str = ", "
+    script: str = ""
     #: Offer words from the language's own entries next to listed translations.
     use_entries: bool = False
     fallback: str | None = None
@@ -166,11 +168,13 @@ class Glosser:
         # Foreign entries glossed with just this word. That alone is weak: بعوضة (mosquito) is
         # glossed "pest" too. So take only an entry's first gloss, and not a word known as the
         # translation of other English words but not of this one.
+        if k == "etc":  # "a stall, stand, etc."
+            return
         codes = self.lang.codes
         for en, wpos, ord_, lang, word in self.db.execute(
                 f"SELECT en, pos, ord, lang, word FROM rev WHERE key=? AND lang IN ({self._codes}) "
                 "AND (? IS NULL OR pos=?) ORDER BY rowid", (k, *codes, pos, pos)):
-            if wpos in SKIP_POS or key(word) == k:
+            if wpos in SKIP_POS or key(word) == k or ":" in word:
                 continue
             if not doubtful and (ord_ or self._means_other(word, k)):
                 continue
@@ -178,6 +182,13 @@ class Glosser:
             if wpos in NAMES or en != en.lower():
                 score *= 0.5
             yield score - codes.index(lang) * 0.01, word, wpos, "reverse", en
+
+    def same_word(self, answer: str) -> bool:
+        """Whether a translation is spelled just like the answer (Dutch "bed"). It can't be the
+        clue, and what is left without it is second best."""
+        k = key(answer)
+        return any(key(word) == k for (word,) in self.db.execute(
+            f"SELECT word FROM tr WHERE key=? AND lang IN ({self._codes})", (k, *self.lang.codes)))
 
     def round_trips(self, g: Gloss) -> bool:
         """Whether the foreign word leads back to this English one rather than a better match.
@@ -236,6 +247,9 @@ class Glosser:
         # "絕對 /绝对" lists alternatives; one is enough for a clue.
         text = re.split(r"\s*/\s*|\s*[,،]\s*", native(text))[0]
         text = re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", text)  # stray direction marks
+        text = re.sub(r"^(.+) \(\1\)$", r"\1", text)  # "cinta (cinta)"
+        if self.lang.script:
+            text = CONVERTERS[self.lang.script](text)
         return bare(text) if self.lang.strip_marks else unicodedata.normalize("NFC", text)
 
 

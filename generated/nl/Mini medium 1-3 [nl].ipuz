@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 1-3 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "I",
+   "L",
+   "L"
+  ],
+  [
+   "#",
+   "F",
+   "R",
+   "E",
+   "E"
+  ],
+  [
+   "A",
+   "L",
+   "O",
+   "N",
+   "E"
+  ],
+  [
+   "S",
+   "E",
+   "N",
+   "D",
+   "#"
+  ],
+  [
+   "K",
+   "E",
+   "Y",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "ziek, zieke"
+   ],
+   [
+    4,
+    "vrij, los, loslopend, bevrijden, loslaten, laten gaan, ongedwongen, gratis, vrije, open, zonder, -vrij"
+   ],
+   [
+    5,
+    "alleen"
+   ],
+   [
+    6,
+    "zenden, verzenden, sturen, opsturen"
+   ],
+   [
+    7,
+    "sleutel, toets"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "ironie, het ironische"
+   ],
+   [
+    2,
+    "lenen, uitlenen"
+   ],
+   [
+    3,
+    "lij, lijzijde, lijzij, luwte"
+   ],
+   [
+    4,
+    "vluchten, wegvluchten, ontsnappen, vlieden, ontkomen, ontlopen, ontvluchten"
+   ],
+   [
+    5,
+    "vragen"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 1-5 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   "#",
+   4,
+   0,
+   0
+  ],
+  [
+   5,
+   6,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   8,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "A",
+   "C",
+   "T"
+  ],
+  [
+   "#",
+   "#",
+   "W",
+   "O",
+   "O"
+  ],
+  [
+   "S",
+   "H",
+   "A",
+   "P",
+   "E"
+  ],
+  [
+   "E",
+   "A",
+   "R",
+   "#",
+   "#"
+  ],
+  [
+   "E",
+   "Y",
+   "E",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "handeling, daad, akte, handelen, optreden, spelen, opvoeren, acteren, toneelspelen, gedragen, wet, werken"
+   ],
+   [
+    4,
+    "het hof maken"
+   ],
+   [
+    5,
+    "vorm, staat, status, toestand"
+   ],
+   [
+    7,
+    "oor"
+   ],
+   [
+    8,
+    "oog, kijker, gezichtsorgaan, oculus"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "op de hoogte zijn, waakzaam, op zijn hoede"
+   ],
+   [
+    2,
+    "smeris"
+   ],
+   [
+    3,
+    "teen"
+   ],
+   [
+    5,
+    "zien, aanschouwen, bekijken, bezien"
+   ],
+   [
+    6,
+    "hooi"
+   ]
+  ]
+ }
+}

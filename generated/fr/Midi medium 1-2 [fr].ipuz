@@ -1,0 +1,211 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Midi medium 1-2 [French]",
+ "dimensions": {
+  "width": 7,
+  "height": 7
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3,
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0,
+   5
+  ],
+  [
+   "#",
+   "#",
+   6,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   8,
+   0,
+   "#",
+   9,
+   0,
+   0
+  ],
+  [
+   10,
+   0,
+   0,
+   11,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   12,
+   0,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   13,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "O",
+   "W",
+   "L",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "R",
+   "O",
+   "O",
+   "F"
+  ],
+  [
+   "#",
+   "#",
+   "S",
+   "E",
+   "R",
+   "V",
+   "E"
+  ],
+  [
+   "A",
+   "P",
+   "T",
+   "#",
+   "S",
+   "E",
+   "E"
+  ],
+  [
+   "D",
+   "R",
+   "A",
+   "F",
+   "T",
+   "#",
+   "#"
+  ],
+  [
+   "D",
+   "A",
+   "T",
+   "A",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "Y",
+   "E",
+   "T",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "hibou, chouette"
+   ],
+   [
+    4,
+    "toit"
+   ],
+   [
+    6,
+    "servir, service"
+   ],
+   [
+    7,
+    "apte"
+   ],
+   [
+    9,
+    "voir"
+   ],
+   [
+    10,
+    "brouillon, ébauche, courant d'air, conscription, gorgée, tirant, tirant d'eau, enrôler, embrigader, conscrire, recruter, traite, ébaucher, au fût, à la pression, bière à la pression, pression"
+   ],
+   [
+    12,
+    "données"
+   ],
+   [
+    13,
+    "jusqu'à présent, encore, pourtant, mais, or"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "minerai"
+   ],
+   [
+    2,
+    "pire, mauvais (e), (+"
+   ],
+   [
+    3,
+    "amour, aimer"
+   ],
+   [
+    5,
+    "honoraires, tarif"
+   ],
+   [
+    6,
+    "état, État, Etat"
+   ],
+   [
+    7,
+    "additionner, ajouter, sommer, faire une addition"
+   ],
+   [
+    8,
+    "prier"
+   ],
+   [
+    11,
+    "graisse, gros, gras, matière grasse, épais"
+   ]
+  ]
+ }
+}

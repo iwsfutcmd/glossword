@@ -7,12 +7,17 @@ dependencies = ["puzpy>=0.3", "wordfreq>=3.1"]
 
 [dependency-groups]
 dev = ["pytest>=8"]
+# Javanese scripts, from the sibling transliterasi-jawa checkout.
+javanese = ["transliterasi-jawa"]
 # What the sibling bookshelf checkout's `bookshelf.read` imports (see tools/library).
 library = ["PyICU>=2.12", "py3langid>=0.3", "pypdf>=6", "numpy>=1.26", "Pillow>=10"]
 
 [tool.uv]
 package = false
-default-groups = ["library", "dev"]
+default-groups = ["library", "dev", "javanese"]
+
+[tool.uv.sources]
+transliterasi-jawa = { path = "../transliterasi-jawa/dist/transliterasi_jawa-0.1.0-cp310-abi3-macosx_11_0_arm64.whl" }
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

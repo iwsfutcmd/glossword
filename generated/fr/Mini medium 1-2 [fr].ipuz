@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 1-2 [French]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   1,
+   2,
+   3
+  ],
+  [
+   "#",
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "C",
+   "A",
+   "R"
+  ],
+  [
+   "#",
+   "T",
+   "R",
+   "U",
+   "E"
+  ],
+  [
+   "T",
+   "R",
+   "E",
+   "N",
+   "D"
+  ],
+  [
+   "R",
+   "E",
+   "S",
+   "T",
+   "#"
+  ],
+  [
+   "Y",
+   "E",
+   "T",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "voiture, auto, automobile, char"
+   ],
+   [
+    4,
+    "vrai, véritable"
+   ],
+   [
+    5,
+    "penchant, tendance"
+   ],
+   [
+    6,
+    "se reposer, faire une pause, repos, reste, paix, quiétude"
+   ],
+   [
+    7,
+    "jusqu'à présent, encore, pourtant, mais, or"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "crête, huppe, aigrette, cimier"
+   ],
+   [
+    2,
+    "tante, tatie, matante"
+   ],
+   [
+    3,
+    "rouge"
+   ],
+   [
+    4,
+    "arbre"
+   ],
+   [
+    5,
+    "essayer, tâcher, tenter, goûter, tentative, essai, tester, traduire en justice"
+   ]
+  ]
+ }
+}

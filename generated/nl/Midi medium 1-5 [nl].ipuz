@@ -1,0 +1,211 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Midi medium 1-5 [Dutch]",
+ "dimensions": {
+  "width": 7,
+  "height": 7
+ },
+ "puzzle": [
+  [
+   "#",
+   1,
+   2,
+   3,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   0,
+   5,
+   "#",
+   "#"
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   "#",
+   8,
+   9,
+   10
+  ],
+  [
+   "#",
+   "#",
+   11,
+   12,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   13,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   14,
+   0,
+   0,
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "O",
+   "W",
+   "E",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "T",
+   "R",
+   "I",
+   "A",
+   "L",
+   "#",
+   "#"
+  ],
+  [
+   "W",
+   "A",
+   "S",
+   "T",
+   "E",
+   "#",
+   "#"
+  ],
+  [
+   "O",
+   "L",
+   "D",
+   "#",
+   "A",
+   "W",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "O",
+   "R",
+   "G",
+   "A",
+   "N"
+  ],
+  [
+   "#",
+   "#",
+   "M",
+   "O",
+   "U",
+   "N",
+   "D"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "B",
+   "E",
+   "T",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "schuldig zijn"
+   ],
+   [
+    4,
+    "rechtszaak, proces, proef, test, beproeving, bezoeking"
+   ],
+   [
+    6,
+    "verspillen, verkwisten, vermorsen, verdoen, verklungelen, afval, rommel, vuil, verkwisting, verspilling, woestenij, verwoesten, woest, braakliggend, wegkwijnen, verzwakken, wegkwijning, verval, koud maken, overtollig"
+   ],
+   [
+    7,
+    "oud, vorig, voormalig"
+   ],
+   [
+    8,
+    "ontzag, vrees, ontzag inboezemen"
+   ],
+   [
+    11,
+    "orgaan, orgel"
+   ],
+   [
+    13,
+    "terp, heuvel"
+   ],
+   [
+    14,
+    "gokken, wedden, weddenschap"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "oraal, mondeling, mondelijk"
+   ],
+   [
+    2,
+    "wijsheid"
+   ],
+   [
+    3,
+    "eten, vreten, consumeren"
+   ],
+   [
+    4,
+    "twee"
+   ],
+   [
+    5,
+    "liga, verbond, vereniging"
+   ],
+   [
+    9,
+    "willen"
+   ],
+   [
+    10,
+    "einde, uiteinde, eindigen, ophouden, einden, beëindigen"
+   ],
+   [
+    12,
+    "beroven, bestelen"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Lattice medium 1-2 [Javanese (Latin script)]",
+ "dimensions": {
+  "width": 7,
+  "height": 7
+ },
+ "puzzle": [
+  [
+   1,
+   0,
+   2,
+   "#",
+   3,
+   0,
+   4
+  ],
+  [
+   0,
+   "#",
+   0,
+   "#",
+   "#",
+   "#",
+   0
+  ],
+  [
+   0,
+   "#",
+   5,
+   0,
+   6,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   0,
+   "#",
+   0,
+   "#",
+   "#"
+  ],
+  [
+   7,
+   0,
+   0,
+   0,
+   0,
+   "#",
+   8
+  ],
+  [
+   0,
+   "#",
+   "#",
+   "#",
+   0,
+   "#",
+   0
+  ],
+  [
+   9,
+   0,
+   0,
+   "#",
+   10,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "N",
+   "E",
+   "W",
+   "#",
+   "G",
+   "O",
+   "D"
+  ],
+  [
+   "E",
+   "#",
+   "A",
+   "#",
+   "#",
+   "#",
+   "I"
+  ],
+  [
+   "T",
+   "#",
+   "T",
+   "I",
+   "T",
+   "L",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "C",
+   "#",
+   "H",
+   "#",
+   "#"
+  ],
+  [
+   "O",
+   "T",
+   "H",
+   "E",
+   "R",
+   "#",
+   "S"
+  ],
+  [
+   "N",
+   "#",
+   "#",
+   "#",
+   "E",
+   "#",
+   "E"
+  ],
+  [
+   "E",
+   "A",
+   "T",
+   "#",
+   "E",
+   "Y",
+   "E"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "anyar"
+   ],
+   [
+    3,
+    "hyang, gusti, Bethara, Allah, Tuhan"
+   ],
+   [
+    5,
+    "gelar"
+   ],
+   [
+    7,
+    "liya, séjé, laèn"
+   ],
+   [
+    9,
+    "dhahar, mangan, nguntal, mbadhog, nedha, ndhahar"
+   ],
+   [
+    10,
+    "mripat, mata, soca"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "arad, jala"
+   ],
+   [
+    2,
+    "tontok"
+   ],
+   [
+    4,
+    "mati, mara"
+   ],
+   [
+    6,
+    "telu, tiga"
+   ],
+   [
+    7,
+    "siji, sitok, setunggal, éka"
+   ],
+   [
+    8,
+    "delok, tonton"
+   ]
+  ]
+ }
+}

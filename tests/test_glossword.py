@@ -84,6 +84,14 @@ def test_dialects_are_kept_apart(arb, apc):
     assert apc.gloss("SLAM").text == "طبش"
 
 
+def test_translation_spelled_like_the_answer(db):
+    de = Glosser(db, Language("de", codes=["de"]))
+    assert not de.same_word("FISH")
+    db.execute("INSERT INTO tr VALUES ('fish','fish','noun','x',1,0,'de','fish','','')")
+    assert de.same_word("FISH")
+    db.rollback()
+
+
 def test_borrowed_gloss_says_so(apc):
     g = apc.gloss("FISH")
     assert g.borrowed and g.text == "سمك (فصحى)"
@@ -120,3 +128,11 @@ def test_puz_to_ipuz(tmp_path, arb):
     assert out["clues"]["Across"][1][1].startswith("old")  # no gloss: the original clue stays
     text = json.dumps(out, ensure_ascii=False)
     assert unicodedata.is_normalized("NFC", text)
+
+
+def test_javanese_comes_out_in_one_script():
+    pytest.importorskip("transliterasi_jawa")
+    from glossword.scripts import javanese_aksara, javanese_latin
+    assert javanese_latin("\ua9ae\ua9b6\ua9a0\ua9c0") == javanese_latin("wit") == "wit"
+    assert javanese_aksara("wit") == "\ua9ae\ua9b6\ua9a0\ua9c0"
+    assert javanese_latin("ire\u014b") == "ireng"

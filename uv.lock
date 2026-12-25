@@ -36,6 +36,9 @@ dependencies = [
 dev = [
     { name = "pytest" },
 ]
+javanese = [
+    { name = "transliterasi-jawa" },
+]
 library = [
     { name = "numpy" },
     { name = "pillow" },
@@ -52,6 +55,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]
+javanese = [{ name = "transliterasi-jawa", path = "../transliterasi-jawa/dist/transliterasi_jawa-0.1.0-cp310-abi3-macosx_11_0_arm64.whl" }]
 library = [
     { name = "numpy", specifier = ">=1.26" },
     { name = "pillow", specifier = ">=10" },
@@ -495,6 +499,25 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6c/24/90b1cf811921f80abbf2df1951e56456b4f3d3e8a2811370ce6b2b78b269/regex-2026.12.23-cp315-cp315t-win_amd64.whl", hash = "sha256:b5d7b1ca735a2ea071fee9e32aa949104aa8647107652902209d34ab9700cc40", size = 292625, upload-time = "2026-12-23T18:37:36.03Z" },
     { url = "https://files.pythonhosted.org/packages/d4/a2/06349344593c5755663808755f20722b84e833403d892db9ed2b39218856/regex-2026.12.23-cp315-cp315t-win_arm64.whl", hash = "sha256:5998b2e38fd26a1c5ca531efb4d53c1e2d9c23a3b800a4ea92365dd215ff07ff", size = 292927, upload-time = "2026-12-23T18:37:37.022Z" },
 ]
+
+[[package]]
+name = "transliterasi-jawa"
+version = "0.1.0"
+source = { path = "../transliterasi-jawa/dist/transliterasi_jawa-0.1.0-cp310-abi3-macosx_11_0_arm64.whl" }
+wheels = [
+    { filename = "transliterasi_jawa-0.1.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:ba59c1a6f46a3170f5bd79e06aec703de42c82308f7b458002cb6d35bb9b0512" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mwparserfromhell", marker = "extra == 'tools'" },
+    { name = "pyicu", marker = "extra == 'pyicu'" },
+    { name = "pyicu", marker = "extra == 'tools'" },
+    { name = "pytest", marker = "extra == 'test'" },
+    { name = "rapidfuzz", marker = "extra == 'tools'" },
+    { name = "wordfreq", marker = "extra == 'tools'" },
+]
+provides-extras = ["pyicu", "tools", "test"]
 
 [[package]]
 name = "wcwidth"

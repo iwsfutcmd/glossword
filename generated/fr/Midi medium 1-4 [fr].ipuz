@@ -1,0 +1,211 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Midi medium 1-4 [French]",
+ "dimensions": {
+  "width": 7,
+  "height": 7
+ },
+ "puzzle": [
+  [
+   "#",
+   "#",
+   "#",
+   1,
+   2,
+   3,
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   4,
+   0,
+   0,
+   5
+  ],
+  [
+   "#",
+   "#",
+   6,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   8,
+   0,
+   "#",
+   9,
+   0,
+   0
+  ],
+  [
+   10,
+   0,
+   0,
+   11,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   12,
+   0,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   13,
+   0,
+   0,
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "#",
+   "#",
+   "A",
+   "S",
+   "H",
+   "#"
+  ],
+  [
+   "#",
+   "#",
+   "#",
+   "S",
+   "T",
+   "A",
+   "B"
+  ],
+  [
+   "#",
+   "#",
+   "S",
+   "K",
+   "A",
+   "T",
+   "E"
+  ],
+  [
+   "A",
+   "M",
+   "P",
+   "#",
+   "R",
+   "E",
+   "D"
+  ],
+  [
+   "N",
+   "E",
+   "E",
+   "D",
+   "S",
+   "#",
+   "#"
+  ],
+  [
+   "T",
+   "E",
+   "A",
+   "R",
+   "#",
+   "#",
+   "#"
+  ],
+  [
+   "#",
+   "T",
+   "R",
+   "Y",
+   "#",
+   "#",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "cendre"
+   ],
+   [
+    4,
+    "poignarder, frapper d'un coup de couteau, percée"
+   ],
+   [
+    6,
+    "patin, glisser, patiner, patinage"
+   ],
+   [
+    7,
+    "ampli"
+   ],
+   [
+    9,
+    "rouge"
+   ],
+   [
+    10,
+    "besoins, nécessités"
+   ],
+   [
+    12,
+    "larme, déchirer"
+   ],
+   [
+    13,
+    "essayer, tâcher, tenter, goûter, tentative, essai, tester, traduire en justice"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "demander, poser une question"
+   ],
+   [
+    2,
+    "étoiles, astres"
+   ],
+   [
+    3,
+    "haïr, détester"
+   ],
+   [
+    5,
+    "lit, couche"
+   ],
+   [
+    6,
+    "lance"
+   ],
+   [
+    7,
+    "fourmi"
+   ],
+   [
+    8,
+    "rencontrer, se retrouver, se rejoindre, se donner rendez-vous, faire la connaissance de, se réunir, se rencontrer"
+   ],
+   [
+    11,
+    "sec, sécher, faire sécher"
+   ]
+  ]
+ }
+}

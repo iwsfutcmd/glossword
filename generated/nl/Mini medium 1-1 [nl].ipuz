@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 1-1 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   "#",
+   "#"
+  ],
+  [
+   5,
+   0,
+   0,
+   6,
+   7
+  ],
+  [
+   "#",
+   "#",
+   8,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   9,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "A",
+   "S",
+   "S",
+   "#",
+   "#"
+  ],
+  [
+   "L",
+   "I",
+   "E",
+   "#",
+   "#"
+  ],
+  [
+   "E",
+   "R",
+   "A",
+   "S",
+   "E"
+  ],
+  [
+   "#",
+   "#",
+   "T",
+   "E",
+   "N"
+  ],
+  [
+   "#",
+   "#",
+   "S",
+   "A",
+   "D"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "kont, reet, ezel"
+   ],
+   [
+    4,
+    "leugen, liegen, liggen"
+   ],
+   [
+    5,
+    "uitwissen, uitgummen"
+   ],
+   [
+    8,
+    "tien"
+   ],
+   [
+    9,
+    "triest, verdrietig, rouwig"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "donker bier"
+   ],
+   [
+    2,
+    "meneer, mijnheer"
+   ],
+   [
+    3,
+    "zitplaatsen"
+   ],
+   [
+    6,
+    "zee"
+   ],
+   [
+    7,
+    "einde, uiteinde, eindigen, ophouden, einden, beëindigen"
+   ]
+  ]
+ }
+}

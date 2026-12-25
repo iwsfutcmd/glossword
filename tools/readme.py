@@ -11,7 +11,7 @@ names = tomllib.loads((ROOT / "languages.toml").read_text(encoding="utf-8"))
 
 
 def order(path: Path):
-    return not path.name.startswith("Mini"), [int(n) for n in re.findall(r"\d+", path.name)]
+    return ("Mini", "Midi", "Lattice").index(path.name.split()[0]), [int(n) for n in re.findall(r"\d+", path.name)]
 
 
 lines = ["# glossword", "",

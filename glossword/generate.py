@@ -7,6 +7,8 @@ from .puzzle import Entry, Puzzle, Reclued
 from .words import Word
 
 #: "." is a square, "#" a block. Every run of squares, both ways, must be at least 3 long.
+#: The lattices also have lone squares, in one word only: they fill from about 1,000 words, where
+#: the others need several thousand.
 GRIDS = {
     "mini": [
         "##... #.... ..... ....# ...##",
@@ -27,11 +29,21 @@ GRIDS = {
         "###.... ###.... ###.... #.....# ....### ....### ....###",
         "####... ##..... ##..... ##...## .....## .....## ...####",
     ],
+    "lattice": [
+        ".....## .#.#.#. ...#... .#####. ...#... .#.#.#. ##.....",
+        "##..... .#.#.#. ...#... .#####. ...#... .#.#.#. .....##",
+        "...#... .#.#.#. .#...#. .#####. .#...#. .#.#.#. ...#...",
+        "...#... ##.#.#. .....#. .#####. .#..... .#.#.## ...#...",
+        "#.....# ##.#.## ...#... .#####. ...#... ##.#.## #.....#",
+        "...#... ##.#.## ....... .#####. ....... ##.#.## ...#...",
+        "...#... .#.###. .#..... ##.#.## .....#. .###.#. ...#...",
+        "....... ##.#.## ...#... .#####. ...#... ##.#.## .......",
+    ],
 }
 
 
 def slots(rows: list[str]) -> list[tuple[str, list[tuple[int, int]]]]:
-    """Every run of squares: its direction and cells."""
+    """Every word's place: its direction and cells. A lone square is not a word."""
     h, w = len(rows), len(rows[0])
     lines = [("Across", [(r, c) for c in range(w)]) for r in range(h)]
     lines += [("Down", [(r, c) for r in range(h)]) for c in range(w)]
@@ -42,7 +54,7 @@ def slots(rows: list[str]) -> list[tuple[str, list[tuple[int, int]]]]:
             if cell and rows[cell[0]][cell[1]] == ".":
                 run.append(cell)
             else:
-                if run:
+                if len(run) > 1:
                     found.append((direction, run))
                 run = []
     return found

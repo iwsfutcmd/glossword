@@ -46,6 +46,9 @@ The owner's library is reached through the relay client in the sibling `../books
   puzzle is skipped.
 - `generate` uses only words whose gloss is trusted and leads back to the same English word. The
   owner wants no word filter, and every trusted translation in the clue.
+- Languages with only about 1,000 usable words (Haitian Creole, Javanese) need `--size lattice`.
+- Javanese has a version per script (`jv-Latn`, `jv-Java`), converted by `../transliterasi-jawa`.
+- After generating, run `python3 tools/readme.py`: the README is how the owner opens puzzles on a phone.
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
 - Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in
   English (BILL lists the beak before the invoice).

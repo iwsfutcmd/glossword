@@ -6,6 +6,7 @@
 #   tagged        other codes to look in, only for translations with these tags
 #   separator     what goes between alternative translations (default ", ")
 #   use_entries   also offer words from the language's own entries, where few translations are listed
+#   script        rewrite every gloss in one script (see glossword/scripts.py)
 #   fallback      language to borrow a gloss from when this one has none; borrowed glosses are
 #                 followed by `fallback_note`, so the learner can tell
 #   forms         for an inflected English answer, the target form to use, by Wiktionary's tags;
@@ -34,3 +35,30 @@ fallback_note = "فصحى"
 # No `third`: Wiktionary cites the Levantine present in the first person (باكل, "I eat").
 forms = { plural = ["plural"], past = ["="], ing = ["noun-from-verb"], comparative = ["elative"], superlative = ["elative"] }
 labels = { plural = "جمع", third = "مضارع", ing = "مصدر", comparative = "تفضيل", superlative = "تفضيل" }
+
+[fr]
+name = "French"
+codes = ["fr"]
+forms = { plural = ["plural"] }
+
+[nl]
+name = "Dutch"
+codes = ["nl"]
+forms = { plural = ["plural"] }
+
+[ht]
+name = "Haitian Creole"
+codes = ["ht"]
+use_entries = true
+
+[jv-Latn]
+name = "Javanese (Latin script)"
+codes = ["jv"]
+use_entries = true
+script = "javanese-latin"
+
+[jv-Java]
+name = "Javanese (aksara Jawa)"
+codes = ["jv"]
+use_entries = true
+script = "javanese-aksara"

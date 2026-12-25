@@ -1,0 +1,131 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Mini medium 1-9 [Dutch]",
+ "dimensions": {
+  "width": 5,
+  "height": 5
+ },
+ "puzzle": [
+  [
+   1,
+   2,
+   3,
+   "#",
+   "#"
+  ],
+  [
+   4,
+   0,
+   0,
+   5,
+   "#"
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   7
+  ],
+  [
+   "#",
+   8,
+   0,
+   0,
+   0
+  ],
+  [
+   "#",
+   "#",
+   9,
+   0,
+   0
+  ]
+ ],
+ "solution": [
+  [
+   "A",
+   "C",
+   "T",
+   "#",
+   "#"
+  ],
+  [
+   "S",
+   "O",
+   "R",
+   "E",
+   "#"
+  ],
+  [
+   "S",
+   "M",
+   "I",
+   "L",
+   "E"
+  ],
+  [
+   "#",
+   "E",
+   "A",
+   "S",
+   "Y"
+  ],
+  [
+   "#",
+   "#",
+   "L",
+   "E",
+   "E"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "handeling, daad, akte, handelen, optreden, spelen, opvoeren, acteren, toneelspelen, gedragen, wet, werken"
+   ],
+   [
+    4,
+    "pijnlijk, wond"
+   ],
+   [
+    6,
+    "glimlach, lach, glimlachen, smuilen"
+   ],
+   [
+    8,
+    "makkelijk, gemakkelijk"
+   ],
+   [
+    9,
+    "lij, lijzijde, lijzij, luwte"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "kont, reet, ezel"
+   ],
+   [
+    2,
+    "komen"
+   ],
+   [
+    3,
+    "rechtszaak, proces, proef, test, beproeving, bezoeking"
+   ],
+   [
+    5,
+    "zoniet, anders, in het andere geval"
+   ],
+   [
+    7,
+    "oog, kijker, gezichtsorgaan, oculus"
+   ]
+  ]
+ }
+}

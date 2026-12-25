@@ -42,6 +42,6 @@ def pool(glosser: Glosser, level: str, longest: int) -> list[Word]:
         # A label such as "(pl.)" gives away grammar the language may lack: skip those words.
         if g.feature and not glosser.has_form(g):
             continue
-        if glosser.round_trips(g):
+        if glosser.round_trips(g) and not glosser.same_word(text):
             found.append(Word(text.upper(), g, zipf))
     return found
