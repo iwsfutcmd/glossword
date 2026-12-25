@@ -65,12 +65,17 @@ The owner's library is reached through the relay client in the sibling `../books
 
 ## The daily puzzles
 
-A mini and a midi a day in Levantine, with a streak for each: the claude.ai artifact "Glossword
-daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to the owner. Its files are `daily/`.
+A mini and a midi a day in Levantine, with a streak for each, made for Alice to play. The files in
+`daily/` serve two places:
+
+- GitHub Pages, from `main`: https://iwsfutcmd.github.io/glossword/daily/ (once the repo is public
+  and Pages is on). No account needed; solves stay in the player's browser.
+- The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
+  the owner, where solves also sync to their account.
 
 - `daily/puzzles.json` is the schedule. To extend it, generate into `out/daily`, read the clues,
-  then run `python tools/daily.py out/daily --lang apc` (it explains itself), and publish the file
-  to the artifact. Never change a day already published: saved solves are kept by kind and date.
-- Solves live in the artifact's database under `data/users/<id>/`, one document per puzzle, with a
-  copy in the browser. Keep the ids and fields when changing `app.js`. `streak.js` has the rules.
+  then run `python tools/daily.py out/daily --lang apc` (it explains itself), push to
+  `main`, and publish the file to the artifact. Never change a day already published: saved solves are kept by kind and date.
+- Solves live in the browser's storage and, on claude.ai, in the artifact's database under `data/users/<id>/`, one document per puzzle.
+  Keep the ids and fields when changing `app.js`. `streak.js` has the rules.
 - The page's own words are all in `T` in `app.js`; clue direction comes from the schedule.

@@ -1,0 +1,3 @@
+{"name": "Glossword daily", "short_name": "Glossword", "start_url": "./", "scope": "./", "display": "standalone",
+ "background_color": "#0c6b70", "theme_color": "#0c6b70",
+ "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

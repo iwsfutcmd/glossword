@@ -12,6 +12,7 @@ const T = {
   rule: 'A puzzle counts for the streak if you finish it on its own day, by your device’s clock. Check and single-letter or word hints are fine; showing the whole grid isn’t.',
   low: n => `${n} more days are scheduled after today. Ask Claude for more puzzles.`,
   local: 'Your streak is saved in this browser only for now. Open the page signed in to Claude to sync it.',
+  alone: 'Your streak is saved in this browser. Play in the same one each day, or add the page to your home screen.',
   synced: 'Your streak is synced to your account.', wait: 'Connecting to your saved streak…',
   back: 'Back', help: 'Help', prev: 'Previous clue', next: 'Next clue', across: 'Across', down: 'Down', erase: 'Delete',
   check: 'Check grid', letter: 'Show letter', word: 'Show word', all: 'Show all answers', clear: 'Clear grid',
@@ -31,7 +32,7 @@ let puzzles = new Map(), days = [], older = 28;
 let today = Streak.today();
 
 // ---- Saved solves: this browser first, then the account's private database.
-let records = {}, who = 'anon', store = null, sync = 'wait';
+let records = {}, who = 'anon', store = null, sync = window.claude ? 'wait' : 'alone';
 const ls = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: the database has it */ } },
@@ -61,6 +62,7 @@ async function push(id) {
 }
 function setSync(s) { sync = s; if (!$('home').hidden) $('sync').textContent = T[s]; }
 async function connect() {
+  if (!window.claude) return;  // hosted outside claude.ai: this browser is all there is
   const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]).catch(() => []);
   const id = await user?.id?.();
   if (!db || !id) return setSync('local');
@@ -129,7 +131,7 @@ function home() {
   $('more').textContent = T.more; $('more').hidden = before.length <= older;
   $('more').onclick = () => { older += 28; home(); };
   const left = days.filter(d => d > today).length;
-  $('rule').textContent = T.rule + (left < 7 ? ' ' + T.low(num(left)) : '');
+  $('rule').textContent = T.rule + (window.claude && left < 7 ? ' ' + T.low(num(left)) : '');
   $('sync').textContent = T[sync];
 }
 

@@ -9,6 +9,7 @@ books-cache/
 .venv/
 __pycache__/
 !/examples/*.ipuz
+!/daily/*.png
 !/generated/**/*.ipuz
 
 # Built from the Wiktionary dump (python -m glossword index)
