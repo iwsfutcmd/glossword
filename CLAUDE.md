@@ -69,13 +69,17 @@ A mini and a midi a day in Levantine, with a streak for each, made for Alice to 
 `daily/` serve two places:
 
 - GitHub Pages, from `main`: https://iwsfutcmd.github.io/glossword/daily/ (once the repo is public
-  and Pages is on). No account needed; solves stay in the player's browser.
+  and Pages is on). No account needed: solves stay in the player's browser and, once they make a private
+  link, in the sync service (`sync/`, a Cloudflare Worker the owner deploys; see its README).
 - The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
   the owner, where solves also sync to their account.
 
 - `daily/puzzles.json` is the schedule. To extend it, generate into `out/daily`, read the clues,
   then run `python tools/daily.py out/daily --lang apc` (it explains itself), push to
   `main`, and publish the file to the artifact. Never change a day already published: saved solves are kept by kind and date.
+- A private link's code is the whole key to a player's solves: never print, log or commit one. Records sent to
+  the service may hold only the fields in `sync/src/solve.ts`; `streak.js` merges on both sides, so deploy
+  the service when either changes.
 - Solves live in the browser's storage and, on claude.ai, in the artifact's database under `data/users/<id>/`, one document per puzzle.
   Keep the ids and fields when changing `app.js`. `streak.js` has the rules.
 - The puzzle view follows the New York Times crossword (the owner's choice, 2026-12-25): its Android

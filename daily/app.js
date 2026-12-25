@@ -14,9 +14,16 @@ const T = {
   local: 'Your streak is saved in this browser only for now. Open the page signed in to Claude to sync it.',
   alone: 'Your streak is saved in this browser. Play in the same one each day, or add the page to your home screen.',
   synced: 'Your streak is synced to your account.', wait: 'Connecting to your saved streak…',
+  linked: 'Your streak is saved under your private link.', unsaved: 'Not saved online yet. The page will keep trying.',
+  link: {make: 'Keep my streak safe', show: 'Show my private link', title: 'Your private link', bad: 'That isn’t one of this page’s private links.',
+    why: 'A private link saves your streak outside this browser. Open it again after clearing your browser, or on another device, and everything comes back.',
+    keep: 'Send it to yourself, somewhere you’ll find it again. Anyone who has it can see and change your streak, so keep it private.',
+    paste: 'Already have one? Paste it here:', create: 'Make my link', use: 'Use this link', copy: 'Copy', copied: 'Copied.', share: 'Share',
+    found: 'Solves on this device', join: 'This device already has solves of its own. Add them to the streak in this link?', add: 'Add them', apart: 'Leave them out',
+    other: 'A different streak', swap: 'This device already saves to another private link. Switch to this one? The other streak stays safe under its own link.', yes: 'Switch', no: 'Stay'},
   back: 'Back', help: 'Check, reveal and clear', about: 'About this puzzle', settings: 'Puzzle preferences', pencil: 'Pencil', rebus: 'Rebus',
   prev: 'Previous clue', next: 'Next clue', across: 'Across', down: 'Down', turn: 'Switch direction', erase: 'Delete',
-  view: 'Clue view', grid: 'Back to the grid', more: 'Numbers, symbols and Rebus', letters: 'Letters', pause: 'Pause', paused: 'The puzzle is paused', unpause: 'Continue', done: 'Done', shut: 'Close',
+  view: 'Clue view', grid: 'Back to the grid', pause: 'Pause', paused: 'The puzzle is paused', unpause: 'Continue', done: 'Done', shut: 'Close',
   menu: {auto: 'Autocheck', 'check-square': 'Check Square', 'check-word': 'Check Word', 'check-puzzle': 'Check Puzzle',
     'reveal-square': 'Reveal Square', 'reveal-word': 'Reveal Word', 'reveal-puzzle': 'Reveal Puzzle',
     'clear-puzzle': 'Clear Puzzle', 'reset-puzzle': 'Reset Puzzle'},
@@ -41,7 +48,9 @@ const KINDS = ['mini', 'midi'];
 let puzzles = new Map(), days = [], older = 28;
 let today = Streak.today();
 
-// ---- Saved solves: this browser first, then the account's private database.
+// ---- Saved solves: this browser first, then the account's private database (on claude.ai) or
+// the sync service (../sync), under the code in the player's private link.
+const RELAY = 'https://glossword-sync.iwsfutcmd.workers.dev';
 let records = {}, who = 'anon', store = null, sync = window.claude ? 'wait' : 'alone';
 const ls = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -55,6 +64,7 @@ const timers = {};
 function save(id, soon) {
   ls.set('glossword.' + who, records);
   dirty.add(id);
+  if (linkCode()) return linkSoon(soon ? 0 : 3000);
   clearTimeout(timers[id]);
   if (store) timers[id] = setTimeout(() => push(id), soon ? 0 : 1500);
 }
@@ -72,7 +82,13 @@ async function push(id) {
 }
 function setSync(s) { sync = s; if (!$('home').hidden) $('sync').textContent = T[s]; }
 async function connect() {
-  if (!window.claude) return;  // hosted outside claude.ai: this browser is all there is
+  if (!window.claude) {
+    if (linkCode()) return linkSync();
+    // The link is only offered while there is a service to keep it.
+    try { relay = (await fetch(RELAY + '/v1/health')).ok; } catch { return; }
+    if (relay && !$('home').hidden) home();
+    return;
+  }
   const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]).catch(() => []);
   const id = await user?.id?.();
   if (!db || !id) return setSync('local');
@@ -102,6 +118,94 @@ async function connect() {
     for (const k in records) if (!same(records[k], theirs[k]) && !busy[k]) { dirty.add(k); clearTimeout(timers[k]); timers[k] = setTimeout(() => push(k), 1500); }
     if (changed && !$('home').hidden) home();
   }, () => { clearTimeout(slow); store = null; setSync('local'); });
+}
+
+// ---- The private link: its code is the only key there is, kept after the # so that no server logs it.
+const LINK = /^save=([\w-]{22,64})$/;
+const linkCode = () => !window.claude && who.startsWith('link-') ? who.slice(5) : null;
+const linkOf = code => location.href.split('#')[0] + '#save=' + code;
+let relay = false, sending = false, linkTimer, state = {rev: 0};
+function linkLoad() { state = ls.get('glossword.sync.' + who) || {rev: 0, unsent: Object.keys(records)}; state.unsent.forEach(id => dirty.add(id)); }
+function linkKeep() { ls.set('glossword.sync.' + who, {rev: state.rev, unsent: [...dirty]}); }
+if (linkCode()) { sync = 'wait'; linkLoad(); }
+function linkSoon(ms) {
+  linkKeep();
+  clearTimeout(linkTimer);
+  if (ms) linkTimer = setTimeout(linkSync, ms); else linkSync();
+}
+async function linkSync() {
+  const mine = who;
+  if (!linkCode() || sending) return;
+  sending = true;
+  clearTimeout(linkTimer);
+  const sent = {};
+  for (const id of [...dirty].slice(0, 200)) if (records[id]) sent[id] = JSON.stringify(records[id]); else dirty.delete(id);
+  const body = `{"since":${state.rev},"records":{${Object.entries(sent).map(([id, r]) => JSON.stringify(id) + ':' + r).join()}}}`;
+  let answer = null;
+  try {
+    // keepalive lets the last save finish after the page is closed; browsers allow it for small ones.
+    const r = await fetch(RELAY + '/v1/sync', {method: 'POST', headers: {Authorization: 'Bearer ' + linkCode()}, body, keepalive: body.length < 50000});
+    if (r.ok) answer = await r.json();
+  } catch { /* offline: tried again below */ }
+  sending = false;
+  if (who !== mine) return linkSync();
+  if (!answer) { setSync('unsaved'); linkTimer = setTimeout(linkSync, 30000); return; }
+  for (const id in sent) if (JSON.stringify(records[id]) === sent[id]) dirty.delete(id);
+  if (answer.rev < state.rev) for (const id in records) dirty.add(id);  // the service lost something: send it all again
+  let changed = false;
+  for (const id in answer.records) {
+    const m = Streak.merge(records[id], answer.records[id]);
+    if (!same(m, records[id])) { records[id] = m; changed = true; if (cur?.id === id) adopt(); }
+    else if (!same(m, answer.records[id])) dirty.add(id);
+  }
+  state.rev = answer.rev;
+  ls.set('glossword.' + who, records); linkKeep();
+  setSync('linked');
+  if (changed && !$('home').hidden) home();
+  if (dirty.size) linkTimer = setTimeout(linkSync, 1500);
+}
+// Saves under this link from now on, `along` with the solves this browser had, if wanted.
+function linkUse(code, along) {
+  const own = records, id = 'link-' + code;
+  if (cur) { leave(); location.hash = ''; }
+  dirty.clear();
+  who = id; records = ls.get('glossword.' + id) || {};
+  linkLoad();
+  if (along) for (const k in own) { records[k] = Streak.merge(records[k], own[k]); dirty.add(k); }
+  ls.set('glossword.' + id, records); linkKeep();
+  ls.set('glossword.who', id);
+  if (along) ls.set('glossword.anon', {});
+  sync = 'wait';
+  if (puzzles.size && !cur) home();
+  return linkSync();
+}
+// A private link was opened, or pasted.
+function linkOpen(code) {
+  const L = T.link;
+  if (window.claude) return;
+  if (linkCode() === code) return linkSync();
+  if (linkCode()) return modal(L.other, [L.swap], [[L.yes, () => linkUse(code)], [L.no, () => {}]], true);
+  if (Object.keys(records).length) return modal(L.found, [L.join], [[L.add, () => linkUse(code, true)], [L.apart, () => linkUse(code)]], true);
+  linkUse(code);
+}
+function linkShow(note) {
+  const L = T.link, url = linkOf(linkCode());
+  const box = el('input', {value: url, readOnly: true, dir: 'ltr', ariaLabel: L.title, onclick: e => e.target.select()});
+  const copy = async () => { let ok = true; try { await navigator.clipboard.writeText(url); } catch { ok = false; } linkShow(ok && L.copied); if (!ok) $('modal').querySelector('input').select(); };
+  modal(L.title, [L.why, box, ...note ? [note] : [], L.keep], [[L.copy, copy],
+    ...navigator.share ? [[L.share, () => navigator.share({title: T.name, url}).catch(() => {})]] : []], true);
+}
+function linkMenu(note) {
+  const L = T.link;
+  if (linkCode()) return linkShow();
+  const box = el('input', {type: 'text', dir: 'ltr', ariaLabel: L.paste, autocomplete: 'off', spellcheck: false});
+  modal(L.make, [L.why, L.paste, box, ...typeof note === 'string' ? [note] : []], [
+    [L.create, async () => {
+      const code = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, '-').replace(/\//g, '_');
+      await linkUse(code, true);
+      linkShow();
+    }],
+    [L.use, () => { const m = LINK.exec(box.value.trim().split('#')[1] || ''); if (m) linkOpen(m[1]); else linkMenu(L.bad); }]], true);
 }
 
 // ---- Home
@@ -143,11 +247,13 @@ function home() {
   const left = days.filter(d => d > today).length;
   $('rule').textContent = T.rule + (window.claude && left < 7 ? ' ' + T.low(num(left)) : '');
   $('sync').textContent = T[sync];
+  $('link').hidden = !linkCode() && !relay; $('link').textContent = linkCode() ? T.link.show : T.link.make; $('link').onclick = linkMenu;
 }
 
 // ---- The puzzle on screen. Layout, sizes, keys and cursor follow the New York Times crossword.
 let cur = null;
 const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
+const LETTER = MOBILE ? 19.3 : 22;
 document.documentElement.classList.add(MOBILE ? 'mobile' : 'desktop');
 const DEFAULTS = {...Cursor.defaults(MOBILE), theme: 'light', sound: true, haptic: true};
 const settings = {...DEFAULTS, ...ls.get('glossword.settings')};
@@ -208,7 +314,7 @@ function open(id) {
     if (a === '#') return el('div', {className: 'c x'});
     const b = el('button', {className: 'c', tabIndex: -1, onclick: () => pick(i)});
     const s = svg('svg', {viewBox: '0 0 33 33', 'aria-hidden': 'true'}, svg('path', {class: 'mark'}),
-      svg('text', {x: 2, y: 11.5, 'font-size': 11}), svg('text', {class: 'g', x: 16.5, y: MOBILE ? 28.5 : 30, 'font-size': 22, 'text-anchor': 'middle'}));
+      svg('text', {x: 2, y: 11.5, 'font-size': 11}), svg('text', {class: 'g', x: 16.5, y: MOBILE ? 26.3 : 30, 'font-size': LETTER, 'text-anchor': 'middle'}));
     if (number[i]) s.childNodes[1].textContent = number[i];
     b.append(s);
     return b;
@@ -227,7 +333,7 @@ function open(id) {
       item.dir = p.dir;
       return item;
     })]));
-  $('menu').hidden = $('prefs').hidden = $('rebusP').hidden = true; $('game').classList.remove('typing'); closeModal(); keys('letters'); listing(false);
+  $('menu').hidden = $('prefs').hidden = $('rebusP').hidden = true; $('game').classList.remove('typing'); closeModal(); listing(false);
   const first = [...cur.answer].findIndex((a, i) => a !== '#' && !letter(i));
   if (first >= 0) { cur.pos = first; cur.word = inWord.across[first] ?? inWord.down[first]; }
   finishView(); draw(); align();
@@ -248,7 +354,7 @@ function draw() {
     if (cur.answer[i] === '#') return;
     const [line, , g] = e.firstChild.childNodes, text = letter(i);
     g.textContent = text;
-    g.setAttribute('font-size', text.length > 1 ? Math.max(6, 30 / text.length) : 22);
+    g.setAttribute('font-size', text.length > 1 ? Math.max(6, 30 / text.length) : LETTER);
     g.setAttribute('class', 'g' + (has('sure', i) ? ' sure' : has('pen', i) ? ' pen' : ''));
     const wrong = has('wrong', i), shown = has('help', i), was = has('mod', i);
     line.setAttribute('class', 'mark' + (wrong ? ' wrong' : shown ? ' shown' : ' was'));
@@ -329,6 +435,7 @@ function touch(soon) {
 }
 function type(ch) {
   if (cur.rec.doneOn || paused()) return;
+  if (rebusOn()) { $('rebusI').value = ($('rebusI').value + ch).slice(0, 12); return; }
   const was = !!letter(cur.pos);
   // Where to go is decided by the grid as it was before this letter.
   const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), was, settings);
@@ -337,26 +444,30 @@ function type(ch) {
 }
 function erase() {
   if (cur.rec.doneOn || paused()) return;
+  if (rebusOn()) { $('rebusI').value = $('rebusI').value.slice(0, -1); return; }
   if (!letter(cur.pos) || locked(cur.pos)) place(Cursor.retreat(cur.words, cur, settings));
   put(cur.pos, ''); touch(); draw();
 }
-// Several letters in one square, typed on the device's own keyboard. Done, or leaving the box, keeps them.
+// Several letters in one square. The keys on screen type into the box, and ••• again finishes; touching
+// the box brings up the device's own keyboard, for anything else. Going elsewhere keeps what was typed.
+const rebusOn = () => !$('rebusP').hidden;
 function rebus() {
   if (cur.rec.doneOn || paused()) return;
-  listing(false); keys('letters');
+  if (rebusOn()) return rebusDone(true, true);
+  listing(false);
   $('rebusI').value = letter(cur.pos);
-  $('rebusP').hidden = false; $('game').classList.add('typing');
-  $('rebusI').focus({preventScroll: true}); $('rebusI').select();
+  $('rebusP').hidden = false;
+  if (!MOBILE) { $('rebusI').focus({preventScroll: true}); $('rebusI').select(); }
 }
-function rebusDone(keepIt) {
-  if ($('rebusP').hidden) return;
+function rebusDone(keepIt, move) {
+  if (!rebusOn()) return;
   $('rebusP').hidden = true; $('game').classList.remove('typing');
   $('rebusI').blur();
   const text = $('rebusI').value.trim().toUpperCase();
   if (!keepIt || !cur || text === letter(cur.pos)) return;
   const to = Cursor.advance(cur.words, cur, i => i !== cur.pos && isOpen(i), !!letter(cur.pos), settings);
   put(cur.pos, text);
-  if (text) place(to);
+  if (text && move) place(to);
   touch();
   if (!won()) draw();
 }
@@ -513,6 +624,9 @@ setInterval(tick, 1000);
 function route() {
   if (cur) { leave(); closeModal(); cur = null; }
   today = Streak.today();
+  const link = LINK.exec(location.hash.slice(1));
+  // Out of the address bar, so that a screenshot or a shared address doesn't give it away.
+  if (link) { history.replaceState(null, '', location.pathname + location.search); linkOpen(link[1]); }
   const h = location.hash.slice(1), id = KINDS.includes(h) ? idOf(h, today) : h;
   const ok = puzzles.has(id) && puzzles.get(id).date <= today;
   $('home').hidden = ok; $('game').hidden = !ok;
@@ -528,13 +642,15 @@ function leave() {
 addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { leave(); pause(); return; }
+  linkSync();
   if (Streak.today() !== today) { if (cur) today = Streak.today(); else route(); }
 });
 addEventListener('pagehide', leave);
+addEventListener('online', () => linkSync());
 setInterval(() => { if (!cur && puzzles.size && Streak.today() !== today) route(); }, 30000);
 
 addEventListener('keydown', e => {
-  if (!cur || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
   if (!$('modal').hidden) { // a dialog keeps the keyboard until it is closed
     if (k === 'Escape') closeModal();
@@ -545,8 +661,12 @@ addEventListener('keydown', e => {
     }
     return;
   }
-  if (!$('rebusP').hidden) {
-    if (k === 'Enter' || k === 'Escape') { rebusDone(k === 'Enter'); e.preventDefault(); }
+  if (!cur) return;
+  if (rebusOn()) {
+    if (k === 'Enter' || k === 'Escape') { rebusDone(k === 'Enter', true); e.preventDefault(); }
+    else if (document.activeElement === $('rebusI')) return;
+    else if (k === 'Backspace') erase();
+    else if (k.length === 1 && k !== ' ') type(k.toUpperCase());
     return;
   }
   if (!$('prefs').hidden) { if (k === 'Escape') $('prefsX').click(); return; }
@@ -583,39 +703,33 @@ tool('gearB', 'gear', T.settings, options);
 tool('pencilB', 'pencil', T.pencil, pencil);
 $('fab').append(solid(SOLID.grid)); $('fab').ariaLabel = T.grid; $('fab').onclick = () => listing(false);
 $('rebusB').textContent = $('rebusL').textContent = T.rebus; $('rebusB').onclick = rebus;
+$('rebusB').onmousedown = e => e.preventDefault();  // leaves the box focused, so that the click finishes it
+$('rebusI').onfocus = () => $('game').classList.add('typing');
 $('rebusI').onblur = keep;
+addEventListener('pointerdown', e => { if (cur && rebusOn() && !e.target.closest('#rebusP,#kb,#rebusB,#modal')) keep(); });
 $('clock').append(icon(ICON.pause)); $('clock').ariaLabel = T.pause; $('clock').onclick = pause;
 for (const [id, label, back] of [['prev', T.prev, true], ['next', T.next, false]]) {
   $(id).append(svg('svg', {viewBox: '0 0 8 13', width: 8, height: 13, 'aria-hidden': 'true'}, svg('path', {d: 'M1.2 1.2l5 5.3-5 5.3', ...stroke, 'stroke-width': 2.4, 'stroke-linecap': 'butt', 'stroke-linejoin': 'miter'}))); $(id).ariaLabel = label; $(id).onclick = () => hop(back);
 }
 $('clue').onclick = () => { if (MOBILE) turn(); };
 
-// The keyboard: letters, and behind the ••• key digits, symbols and Rebus.
-const PAGES = {
-  letters: ['QWERTYUIOP', 'ASDFGHJKL', ['<more', ...'ZXCVBNM', '<erase']],
-  more: ['1234567890', '-/:;()$&@', ['<letters', '<rebus', ...'.,!?', '<erase']],
-};
-const ACTS = {erase, rebus, letters: () => keys('letters'), more: () => keys('more')};
-function keys(page) {
-  $('kb').replaceChildren(...PAGES[page].map(row => el('div', {}, ...[...row].map(k => {
+// The keyboard: letters, Rebus (•••) and delete.
+const ACTS = {erase, rebus};
+$('kb').replaceChildren(...['QWERTYUIOP', 'ASDFGHJKL', ['<rebus', ...'ZXCVBNM', '<erase']].map(row => el('div', {}, ...[...row].map(k => {
     const act = k.length > 1 && k.slice(1), b = el('button', {tabIndex: -1, className: act ? 'act' : ''});
     const press = () => act ? ACTS[act]() : type(k);
     if (!act) b.textContent = k;
     else {
       b.dataset.do = act;
       b.ariaLabel = T[act];
-      if (act === 'rebus') b.textContent = T.rebus;
-      else if (act === 'letters') b.textContent = 'ABC';
-      else b.append(act === 'more' ? svg('svg', {viewBox: '0 0 22 6', width: 22, height: 6, 'aria-hidden': 'true'}, svg('path', {d: 'M3 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M11 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M19 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6', fill: 'currentColor'}))
+      b.append(act === 'rebus' ? svg('svg', {viewBox: '0 0 22 6', width: 22, height: 6, 'aria-hidden': 'true'}, svg('path', {d: 'M3 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M11 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6M19 0a3 3 0 1 0 0 6a3 3 0 1 0 0-6', fill: 'currentColor'}))
         : svg('svg', {viewBox: '0 0 24 19', width: 24, height: 19, 'aria-hidden': 'true'}, svg('path', {d: 'M8 0H22a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H8L0 9.5Z', fill: 'currentColor'}), svg('path', {d: 'M11 5.5l8 8M19 5.5l-8 8', stroke: 'var(--keybg)', 'stroke-width': 1.7})));
     }
-    // Rebus waits for the whole tap: only then may a page open the device's keyboard.
-    b.onpointerdown = e => { e.preventDefault(); buzz(); b.classList.add('down'); if (act !== 'rebus') press(); };
+    b.onpointerdown = e => { e.preventDefault(); buzz(); b.classList.add('down'); press(); };
     // Assistive technology clicks without a pointer.
-    b.onclick = e => { if (e.detail === 0 || act === 'rebus') press(); };
+    b.onclick = e => { if (e.detail === 0) press(); };
     return b;
   }))));
-}
 for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => document.querySelectorAll('.kb .down').forEach(b => b.classList.remove('down')));
 
 fetch('puzzles.json').then(r => { if (!r.ok) throw r; return r.json(); }).then(list => {

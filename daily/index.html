@@ -102,7 +102,6 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .kb div:nth-child(2) button{flex-basis:calc((100% + 16px - 37.8px)/10)}
 .kb .act{flex:1 1 0;font-size:15px}
 .kb .act:first-child{margin-inline-end:1.9px}
-.kb [data-do=rebus]{flex:0 0 calc(var(--k)*3 + 8.4px)}
 .kb .down{background:var(--kbbg)}
 .mobile .lists{display:none}
 /* Clue view: every clue with its own squares */
@@ -122,7 +121,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .listing .play,.listing .clue{display:none}
 .rebus-panel{position:absolute;z-index:3;inset-inline:0;top:52px;height:130px;background:var(--page);box-shadow:0 1px 6px #0004;display:grid;justify-items:center;align-content:start;gap:11px;padding-top:14px;font-size:18.5px}
 .rebus-panel input{width:208px;height:50px;border:4px solid #ffda00;background:var(--page);color:var(--ink);font:inherit;text-align:center;text-transform:uppercase;caret-color:var(--blue);border-radius:0;outline:0!important}
-.typing .kb,.typing .clue{display:none}
+.mobile .typing .kb,.mobile .typing .clue{display:none}
 /* Preferences */
 .prefs{position:absolute;inset:0;z-index:6;background:var(--page);display:flex;flex-direction:column;font-family:var(--sans);font-size:15px}
 .prefs .bar h2{color:var(--ink);font-size:18.5px;font-weight:500;padding-inline-start:15px}
@@ -171,7 +170,8 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 #modal{position:fixed;inset:0;z-index:10;background:color-mix(in srgb,var(--page) 85%,transparent);display:grid;place-items:center;padding:16px;overflow:auto}
 .box{position:relative;background:var(--page);width:min(100%,400px);max-height:100%;overflow:auto;padding:32px 24px 24px;text-align:center;border-radius:8px;box-shadow:0 4px 24px #0004}
 .box h3{font-size:24px;line-height:1.25;margin-bottom:8px}
-.box p+p{margin-top:8px}
+.box p+p,.box p+input,.box input+p{margin-top:8px}
+.box input{width:100%;height:44px;padding:0 10px;font-size:16px;border:1px solid var(--rule);border-radius:4px;background:var(--page);color:var(--ink);text-overflow:ellipsis}
 .box .count{display:block;font-size:64px;line-height:1.15}
 .box .x{position:absolute;top:0;inset-inline-end:0;width:44px;font-size:26px}
 @media(max-width:520px){.card{padding:12px}.card .mini{width:58px}.streak b{font-size:46px}h1{font-size:32px}}
@@ -187,7 +187,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
     <div class="wrap"><div class="head"><h1 id="name"></h1><claude-share></claude-share></div><p class="sub" id="sub"></p><div class="today" id="today"></div></div>
   </div>
   <section class="past wrap"><h2 id="pastT"></h2><p class="key" id="pastK"></p><div class="days" id="days"></div>
-    <button class="more" id="more"></button><p class="note" id="rule"></p><p class="note" id="sync" role="status"></p></section>
+    <button class="more" id="more"></button><p class="note" id="rule"></p><p class="note" id="sync" role="status"></p><button class="more" id="link" hidden></button></section>
 </main>
 <main id="game" hidden>
   <div class="bar"><button id="back"></button><button id="clock"><time id="time"></time></button>

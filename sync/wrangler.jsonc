@@ -1,0 +1,12 @@
+// glossword-sync (README.md). Deploy from this directory: `npx wrangler@4 deploy`. It needs no
+// secrets, and creates its own storage.
+{
+  "name": "glossword-sync",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "PLAYERS", "class_name": "Player" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Player"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "5201", "simple": { "limit": 60, "period": 60 } }]
+}

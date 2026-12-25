@@ -1,0 +1,17 @@
+{
+  "name": "glossword-sync",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Keeps daily-puzzle solves under a private link.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test",
+    "worker:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "~6.0.3",
+    "wrangler": "^4.0.0"
+  }
+}
