@@ -132,4 +132,4 @@ Tap a puzzle to download it, then open it in [Forkyz](https://gitlab.com/Hague/f
 - [Midi medium 5-5](https://github.com/iwsfutcmd/glossword/raw/main/generated/nl/Midi%20medium%205-5%20%5Bnl%5D.ipuz)
 - [Midi medium 5-6](https://github.com/iwsfutcmd/glossword/raw/main/generated/nl/Midi%20medium%205-6%20%5Bnl%5D.ipuz)
 
-Glosses come from [Wiktionary](https://en.wiktionary.org) (CC BY-SA), through [wiktextract](https://github.com/tatuylonen/wiktextract), and from Claude (`glosses/`). To run it, see [CLAUDE.md](CLAUDE.md).
+Glosses come from [Wiktionary](https://en.wiktionary.org) (CC BY-SA), through [wiktextract](https://github.com/tatuylonen/wiktextract), and from Claude. The words are in [lexicon.tsv](lexicon.tsv), where `~` marks a translation nobody has reviewed. To run it, see [CLAUDE.md](CLAUDE.md).

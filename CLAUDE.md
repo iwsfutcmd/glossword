@@ -41,7 +41,12 @@ The owner's library is reached through the relay client in the sibling `../books
 - Languages are data: any Wiktionary code works, and `languages.toml` tunes it. Keep language
   rules there, out of the code.
 - A wrong gloss is worse than none. Doubtful ones go to `out/review-<lang>.tsv` with candidates;
-  checked ones go in `glosses/<lang>.tsv` (answer, tab, gloss), which always win.
+  checked ones go in `lexicon.tsv`, which always wins.
+- `lexicon.tsv` is the shared word list: a row per English word, a column per language (all scripts
+  of a language share one). Commas separate translations, best first; `-` bans a word; `~` in front
+  means straight from Wiktionary, unreviewed. Drop the `~` when a cell is checked. `generate` adds
+  the words it uses; `lexicon --lang tr` fills in a language's common words. Neither changes a
+  filled cell.
 - An answer without a gloss keeps its original English clue. Below `--min-coverage` (0.8) the
   puzzle is skipped.
 - `generate` uses only words whose gloss is trusted and leads back to the same English word. The
@@ -52,7 +57,7 @@ The owner's library is reached through the relay client in the sibling `../books
 - Javanese has a version per script (`jv-Latn`, `jv-Java`), converted by `../transliterasi-jawa`.
 - After generating, run `python3 tools/readme.py`: the README is how the owner opens puzzles on a phone.
 - The owner is happy for Claude to write glosses from its own knowledge (2026-12-24). Put them in
-  `glosses/<language>.tsv`: one file serves all of a language's scripts, `-` bans a word. Short
+  `lexicon.tsv`. Short
   words matter most, since dense grids run on them.
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
 - Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in

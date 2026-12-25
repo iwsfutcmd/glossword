@@ -6,6 +6,7 @@ import puz
 import pytest
 
 from glossword import index
+from glossword import lexicon
 from glossword.gloss import Glosser, Language, feature, language
 from glossword.puzzle import read_puz, reclue, to_ipuz
 
@@ -148,3 +149,23 @@ def test_override_alternatives_scripts_and_bans(db):
 
 def test_a_clue_gives_only_the_best_few(db):
     assert Glosser(db, language("fr"), {"fish": "a, b, c, d, e"}).gloss("FISH").text == "a, b, c"
+
+
+def test_lexicon_keeps_reviewed_cells_and_marks_new_ones(tmp_path):
+    path = tmp_path / "lexicon.tsv"
+    path.write_text("english\tfr\tjv\nfish\tpoisson\tiwak\n", encoding="utf-8")
+    assert lexicon.add("fr", {"FISH": "wrong", "CAT": "chat"}, path) == 1
+    assert lexicon.add("tr", {"FISH": "balık"}, path) == 1
+    assert lexicon.load("fr", path) == {"fish": "poisson", "cat": "~chat"}
+    assert lexicon.load("jv-Java", path) == {"fish": "iwak"}
+    assert lexicon.load("tr", path) == {"fish": "~balık"}
+
+
+def test_unreviewed_mark_is_not_shown(db):
+    assert Glosser(db, language("fr"), {"fish": "~poisson, x"}).gloss("FISH").text == "poisson, x"
+
+
+def test_the_lexicon_file_is_tidy():
+    text = lexicon.PATH.read_text(encoding="utf-8")
+    assert lexicon.dump(*lexicon.parse(text)) == text
+    assert '"' not in text
