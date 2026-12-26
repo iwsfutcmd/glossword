@@ -11,6 +11,16 @@ replace each clue with a plain gloss in the language being learned (FISH → س�
 - Source puzzles are copyrighted: keep them in `puzzles/` (ignored by Git), never commit them.
 - Clues are in the target language's own script, NFC.
 
+## The lexicon
+It is kept in Katantra (iwsfutcmd/katantra, private), as is everything known about a language (the owner, 2026-12-26); `katantra/` here is
+a copy. Edit the copy in place, or let `generate` and `lexicon` add to it, and commit it here. Then, with a checkout of Katantra
+beside this one, bring the edits back, merged with what changed there:
+
+    python3 katantra/vendor.py save katantra --to ../katantra      # then there: npm test, commit, push to main
+    python3 katantra/vendor.py update katantra --from ../katantra  # the copy is of that commit again
+
+A session without Katantra leaves this to the next one that has it: `python3 katantra/vendor.py check katantra` says what waits.
+
 ## The linguistics library
 The owner's library is reached through the relay client in the sibling `../bookshelf` checkout
 (override with `BOOKSHELF_DIR`). Use it to check glosses, forms and dialect.
@@ -41,8 +51,8 @@ The owner's library is reached through the relay client in the sibling `../books
 - Languages are data: any Wiktionary code works, and `languages.toml` tunes it. Keep language
   rules there, out of the code.
 - A wrong gloss is worse than none. Doubtful ones go to `out/review-<lang>.tsv` with candidates;
-  checked ones go in `lexicon.tsv`, which always wins.
-- `lexicon.tsv` is the shared word list: a row per English word, a column per language (all scripts
+  checked ones go in the lexicon, which always wins.
+- The lexicon, `katantra/words/en/translations.tsv`, is the shared word list: a row per English word, a column per language (all scripts
   of a language share one). Commas separate translations, best first; `-` bans a word; `~` in front
   means straight from Wiktionary, unreviewed. Drop the `~` when a cell is checked. `generate` adds
   the words it uses; `lexicon --lang tr` fills in a language's common words. Neither changes a
@@ -57,7 +67,7 @@ The owner's library is reached through the relay client in the sibling `../books
 - Javanese has a version per script (`jv-Latn`, `jv-Java`), converted by `../transliterasi-jawa`.
 - After generating, run `python3 tools/readme.py`: the README is how the owner opens puzzles on a phone.
 - The owner is happy for Claude to write glosses from its own knowledge (2026-12-24). Put them in
-  `lexicon.tsv`. Short
+  the lexicon. Short
   words matter most, since dense grids run on them.
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
 - Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in

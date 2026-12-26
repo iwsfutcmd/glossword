@@ -35,7 +35,7 @@ def main() -> int:
     make.add_argument("--seed", type=int, default=1, help="another seed, other puzzles")
     make.add_argument("--out", type=Path, default=ROOT / "out")
     make.add_argument("--show", action="store_true", help="print the grids and clues")
-    lex = sub.add_parser("lexicon", help="fill a language's empty cells in lexicon.tsv")
+    lex = sub.add_parser("lexicon", help="fill a language's empty cells in the lexicon")
     lex.add_argument("--level", choices=LEVELS, default="medium", help="how common the words are")
     for p in (convert, words, make, lex):
         p.add_argument("--lang", action="append", required=True, help="repeat for several")
@@ -113,7 +113,7 @@ def main() -> int:
         args.out.mkdir(parents=True, exist_ok=True)
         lines = [f"{a}\t\t{' | '.join(s)}\n" for a, s in sorted(answers.items())]
         target = args.out / f"review-{tag}.tsv"
-        target.write_text("# answer\tgloss (fill in, then copy to lexicon.tsv)\tcandidates\n"
+        target.write_text("# answer\tgloss (fill in, then copy to the lexicon)\tcandidates\n"
                           + "".join(lines), encoding="utf-8")
         print(f"REVIEW   {target}: {len(answers)} answers without a trusted gloss")
     return 1 if failed else 0

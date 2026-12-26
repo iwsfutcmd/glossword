@@ -5,7 +5,7 @@
     python tools/daily.py out/daily --lang apc [--start 2027-02-23]
 
 New days follow the last scheduled one, each with a mini and a midi. Days already scheduled never
-change. Clues are looked up again, so lexicon.tsv edits made since generating count, and a puzzle
+change. Clues are looked up again, so lexicon edits made since generating count, and a puzzle
 with a word that is now banned or has only a borrowed gloss is left out. Puzzles that share answers
 are kept apart.
 """

@@ -1,4 +1,5 @@
-"""lexicon.tsv: every reviewed or used word, a row per English word and a column per language.
+"""The lexicon: every reviewed or used word, a row per English word and a column per language. It is
+katantra/words/en/translations.tsv, a copy of a list Katantra keeps (CLAUDE.md, "The lexicon").
 
 A cell lists translations, best first, separated by commas. "-" means never use the word in that
 language, "~" in front means it came from Wiktionary and nobody has reviewed it, and an empty cell
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from .index import key
 
-PATH = Path(__file__).resolve().parent.parent / "lexicon.tsv"
+PATH = Path(__file__).resolve().parent.parent / "katantra/words/en/translations.tsv"
 UNREVIEWED = "~"
 
 

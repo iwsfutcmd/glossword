@@ -1,0 +1,6 @@
+{
+ "id": "en",
+ "lists": [
+  {"file": "translations.tsv", "about": "What an English word is in other languages, a few of the best. A cell that begins with ~ is straight from Wiktionary and nobody has checked it; - alone bans the word (it has no plain translation). Translations are separated by commas in the script's own form.", "header": true, "columns": {"english": "Lower case"}, "others": "A language (BCP 47), all its scripts in one column", "license": "CC-BY-SA-4.0", "sources": [{"cite": "English Wiktionary, by its contributors, through wiktextract", "url": "https://en.wiktionary.org"}, {"cite": "Checked and added to by Claude and the owner"}], "made": "glossword, python -m glossword lexicon and generate"}
+ ]
+}

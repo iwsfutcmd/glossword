@@ -53,7 +53,7 @@ def language(tag: str, path: Path = ROOT / "languages.toml") -> Language:
 @dataclass(frozen=True)
 class Gloss:
     text: str
-    #: Where it came from: "override" (lexicon.tsv), "translation" or "reverse" (see index.py).
+    #: Where it came from: "override" (the lexicon), "translation" or "reverse" (see index.py).
     source: str
     english: str = ""
     borrowed: bool = False
