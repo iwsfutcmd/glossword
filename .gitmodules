@@ -1,0 +1,4 @@
+[submodule "katantra"]
+	path = katantra
+	url = https://github.com/iwsfutcmd/katantra
+	branch = main

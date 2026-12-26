@@ -24,5 +24,5 @@ for folder in sorted((ROOT / "generated").iterdir()):
                   for f in sorted(folder.glob("*.ipuz"), key=order)] + [""]
 lines += ["Glosses come from [Wiktionary](https://en.wiktionary.org) (CC BY-SA), through "
           "[wiktextract](https://github.com/tatuylonen/wiktextract), and from Claude. The words are in "
-          "[the lexicon](katantra/words/en/translations.tsv), where `~` marks a translation nobody has reviewed. To run it, see [CLAUDE.md](CLAUDE.md).", ""]
+          "[the lexicon](https://github.com/iwsfutcmd/katantra/blob/main/words/en/translations.tsv), where `~` marks a translation nobody has reviewed. To run it, see [CLAUDE.md](CLAUDE.md).", ""]
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")

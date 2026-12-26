@@ -12,14 +12,11 @@ replace each clue with a plain gloss in the language being learned (FISH → س�
 - Clues are in the target language's own script, NFC.
 
 ## The lexicon
-It is kept in Katantra (iwsfutcmd/katantra, private), as is everything known about a language (the owner, 2026-12-26); `katantra/` here is
-a copy. Edit the copy in place, or let `generate` and `lexicon` add to it, and commit it here. Then, with a checkout of Katantra
-beside this one, bring the edits back, merged with what changed there:
-
-    python3 katantra/vendor.py save katantra --to ../katantra      # then there: npm test, commit, push to main
-    python3 katantra/vendor.py update katantra --from ../katantra  # the copy is of that commit again
-
-A session without Katantra leaves this to the next one that has it: `python3 katantra/vendor.py check katantra` says what waits.
+`katantra/` is a Git submodule, [Katantra](https://github.com/iwsfutcmd/katantra), where everything known about a language is kept
+(the owner, 2026-12-26). Edit it in place, or let `generate` and `lexicon` add to it. First `git -C katantra switch main && git -C katantra pull` (a fresh checkout is on no branch); then
+`npm test` there, commit and push there, straight to its main; then `git add katantra` here names the new commit. Push there
+before here: nobody can fetch a commit that is only on this machine. In a cloud session, `add_repo` iwsfutcmd/katantra to push.
+An empty `katantra/` (a plain clone, a new worktree) needs `git submodule update --init`; after a pull, `git submodule update`.
 
 ## The linguistics library
 The owner's library is reached through the relay client in the sibling `../bookshelf` checkout

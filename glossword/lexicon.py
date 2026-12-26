@@ -1,5 +1,5 @@
 """The lexicon: every reviewed or used word, a row per English word and a column per language. It is
-katantra/words/en/translations.tsv, a copy of a list Katantra keeps (CLAUDE.md, "The lexicon").
+katantra/words/en/translations.tsv, in the submodule Katantra (CLAUDE.md, "The lexicon").
 
 A cell lists translations, best first, separated by commas. "-" means never use the word in that
 language, "~" in front means it came from Wiktionary and nobody has reviewed it, and an empty cell
@@ -42,6 +42,8 @@ def column(tag: str, columns: list[str]) -> str:
 
 def load(tag: str, path: Path = PATH) -> dict[str, str]:
     if not path.exists():
+        if path == PATH:  # without it, every gloss would be Wiktionary's, and nothing would say so
+            raise SystemExit(f"{path} is missing: run `git submodule update --init`")
         return {}
     columns, rows = parse(path.read_text(encoding="utf-8"))
     c = column(tag, columns)
