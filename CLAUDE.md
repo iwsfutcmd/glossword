@@ -5,7 +5,7 @@ replace each clue with a plain gloss in the language being learned (FISH → س�
 
 ## Decisions
 - Output is ipuz v2 (`http://ipuz.org/v2`, kind `http://ipuz.org/crossword#1`), UTF-8, read by Forkyz.
-- Start with minis (about 5×5) and midis (about 9×9 to 11×11).
+- Generated grids are minis (5×5 or 6×6) and midis (8×8 or 9×9).
 
 ## Rules
 - Source puzzles are copyrighted: keep them in `puzzles/` (ignored by Git), never commit them.
@@ -45,6 +45,13 @@ The owner's library is reached through the relay client in the sibling `../books
 
 (with `.venv/bin/python`, or `uv run`)
 
+`uv sync` installs transliterasi-jawa from the macOS wheel built in `../transliterasi-jawa/dist` (`uv lock` here after a
+rebuild: the lock holds its checksum). Anywhere else use `uv sync --frozen --no-group javanese` and `uv run --frozen --no-group
+javanese …`: everything works but Javanese. `tools/library` runs a plain `uv sync`, so there call
+`PYTHONPATH=src python -m bookshelf.read` in `../bookshelf` instead, with `--no-store` for `text` and `toc`.
+
+- The dump is https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz (about 3 GB compressed). Where disk is small, stream it and
+  keep only the lines of the languages needed.
 - Languages are data: any Wiktionary code works, and `languages.toml` tunes it. Keep language
   rules there, out of the code.
 - A wrong gloss is worse than none. Doubtful ones go to `out/review-<lang>.tsv` with candidates;
@@ -68,15 +75,14 @@ The owner's library is reached through the relay client in the sibling `../books
   words matter most, since dense grids run on them.
 - Commit generated puzzles (`generated/`), never converted ones (`out/`, `puzzles/`).
 - Known weak spot (`convert`): the sense chosen is the one most languages translate, not the commonest in
-  English (BILL lists the beak before the invoice).
+  English (BILL listed the beak before the invoice until the lexicon settled it).
 
 ## The daily puzzles
 
 A mini and a midi a day in Levantine, with a streak for each, made for Alice to play. The files in
 `daily/` serve two places:
 
-- GitHub Pages, from `main`: https://iwsfutcmd.github.io/glossword/daily/ (once the repo is public
-  and Pages is on). No account needed: solves stay in the player's browser and, once they make a private
+- GitHub Pages, from `main`: https://iwsfutcmd.github.io/glossword/daily/. No account needed: solves stay in the player's browser and, once they make a private
   link, in the sync service (`sync/`, a Cloudflare Worker the owner deploys; see its README).
 - The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
   the owner, where solves also sync to their account.

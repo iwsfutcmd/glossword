@@ -1,6 +1,6 @@
 """Rewrites glosses in one script, for languages whose Wiktionary entries mix several.
 
-Javanese goes through the owner's transliterasi-jawa (sibling checkout, `uv sync` installs it).
+Javanese goes through the owner's transliterasi-jawa (sibling checkout; CLAUDE.md says how it is installed).
 """
 
 import re
