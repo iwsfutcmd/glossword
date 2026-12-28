@@ -92,15 +92,16 @@ picks. The files in
 - Clue languages are `LANGS` in `daily/app.js` (apc, arb, es, fr, nl, ht, jv-Latn, jv-Java, chg, chg-Latn), each with its own schedule,
   `daily/puzzles-<lang>.json`, and its own streak. Levantine's is `puzzles.json` and its solves have no language in their ids,
   since they came first. Javanese has the same grids, solves and streak in both scripts: `tools/daily.py --lang jv-Latn` writes both
-  schedules. So has Chagatai (`--lang chg`). `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out in February 2027: extend them all.
+  schedules. So has Chagatai (`--lang chg`). `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out on 2027-02-22: extend them all together.
 - Read the clues before scheduling, and correct the lexicon. Chagatai (`chg`) is spelled as Katantra spells it, from Schluessel 2018
   where the book has the word and from Claude's knowledge where not; generate it with `--level hard`. `chg-Latn` is
   Schluessel's transliteration, in a lexicon column of its own (کول is köl or kül): a gloss added or changed in `chg` needs its
   Latin there, in the same order. Spanish clues are general Spanish (Katantra's grammar is Cuban), and Wiktionary's are
   full of slang and archaisms.
-- `daily/puzzles.json` is the Levantine schedule. To extend it, generate into `out/daily`, read the clues,
-  then run `python tools/daily.py out/daily --lang apc` (it explains itself), push to
-  `main`, and publish the file to the artifact. Never change a day already published: saved solves are kept by kind and date.
+- Languages must not share their answers (the owner, 2026-12-28): `python tools/mix.py --start … --until …` fills every schedule
+  together, from words whose gloss is checked. Then push to `main`, and publish the files to the artifact. A new
+  language gets its first days from `generate` and `tools/daily.py`, whose clues need reading, then `tools/mix.py`. Never change
+  a day that may have been played (up to tomorrow): saved solves are kept by kind and date.
 - A private link's code is the whole key to a player's solves: never print, log or commit one. Records sent to
   the service may hold only the fields in `sync/src/solve.ts`; `streak.js` merges on both sides, so deploy
   the service when either changes.

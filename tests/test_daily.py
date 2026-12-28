@@ -1,4 +1,5 @@
 import datetime
+import itertools
 import json
 import re
 import shutil
@@ -29,6 +30,21 @@ def test_scripts_of_a_language_share_their_grids():
     for pair in (("jv-Latn", "jv-Java"), ("chg", "chg-Latn")):
         same = [[(p["date"], p["kind"], p["grid"]) for p in SCHEDULES[f"puzzles-{t}.json"]] for t in pair]
         assert same[0] == same[1]
+
+
+def test_languages_do_not_share_their_answers():
+    # From the first day tools/mix.py filled: before it, each language was made on its own.
+    days = {}
+    for name, puzzles in SCHEDULES.items():
+        if name not in ("puzzles-jv-Java.json", "puzzles-chg-Latn.json"):
+            for p in puzzles:
+                if p["date"] >= "2026-12-30":
+                    runs = slots(["".join("#" if c == "#" else "." for c in row) for row in p["grid"]])
+                    words = {"".join(p["grid"][r][c] for r, c in run) for _, run in runs}
+                    days.setdefault((p["date"], p["kind"]), []).append((p["lang"], words))
+    for (date, kind), made in days.items():
+        for (a, x), (b, y) in itertools.combinations(made, 2):
+            assert len(x & y) <= (3 if kind == "mini" else 7), f"{date} {kind}: {a} and {b} share {sorted(x & y)}"
 
 
 def test_clues_are_in_their_own_script_and_nfc():
