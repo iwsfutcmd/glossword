@@ -58,7 +58,7 @@ javanese …`: everything works but Javanese. `tools/library` runs a plain `uv s
 - A wrong gloss is worse than none. Doubtful ones go to `out/review-<lang>.tsv` with candidates;
   checked ones go in the lexicon, which always wins.
 - The lexicon, `katantra/words/en/translations.tsv`, is the shared word list: a row per English word, a column per language (all scripts
-  of a language share one). Commas separate translations, best first; `-` bans a word; `~` in front
+  of a language share one, except `chg-Latn`). Commas separate translations, best first; `-` bans a word; `~` in front
   means straight from Wiktionary, unreviewed. Drop the `~` when a cell is checked. An invisible character is a `\uXXXX` escape there. `generate` adds
   the words it uses; `lexicon --lang tr` fills in a language's common words. Neither changes a
   filled cell.
@@ -89,12 +89,14 @@ picks. The files in
 - The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
   the owner, where solves also sync to their account.
 
-- Clue languages are `LANGS` in `daily/app.js` (apc, arb, es, fr, nl, ht, jv-Latn, jv-Java, chg), each with its own schedule,
+- Clue languages are `LANGS` in `daily/app.js` (apc, arb, es, fr, nl, ht, jv-Latn, jv-Java, chg, chg-Latn), each with its own schedule,
   `daily/puzzles-<lang>.json`, and its own streak. Levantine's is `puzzles.json` and its solves have no language in their ids,
   since they came first. Javanese has the same grids, solves and streak in both scripts: `tools/daily.py --lang jv-Latn` writes both
-  schedules. `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out in February 2027: extend them all.
+  schedules. So has Chagatai (`--lang chg`). `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out in February 2027: extend them all.
 - Read the clues before scheduling, and correct the lexicon. Chagatai (`chg`) is spelled as Katantra spells it, from Schluessel 2018
-  where the book has the word and from Claude's knowledge where not; generate it with `--level hard`. Spanish clues are general Spanish (Katantra's grammar is Cuban), and Wiktionary's are
+  where the book has the word and from Claude's knowledge where not; generate it with `--level hard`. `chg-Latn` is
+  Schluessel's transliteration, in a lexicon column of its own (کول is köl or kül): a gloss added or changed in `chg` needs its
+  Latin there, in the same order. Spanish clues are general Spanish (Katantra's grammar is Cuban), and Wiktionary's are
   full of slang and archaisms.
 - `daily/puzzles.json` is the Levantine schedule. To extend it, generate into `out/daily`, read the clues,
   then run `python tools/daily.py out/daily --lang apc` (it explains itself), push to

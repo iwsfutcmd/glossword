@@ -77,3 +77,9 @@ name = "Chagatai"
 codes = ["chg"]
 strip_marks = true
 separator = "، "
+
+# In Schluessel's transliteration, which the Arabic spelling doesn't give (کول is köl and kül): it has
+# a column of its own in the lexicon, and nothing from Wiktionary.
+[chg-Latn]
+name = "Chagatai (Latin transliteration)"
+codes = []

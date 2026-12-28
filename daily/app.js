@@ -1,7 +1,7 @@
 {
 // All the page's own words, so that it can be translated in one place.
 const T = {
-  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', es: 'Spanish', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai'}, pick: 'Clue language',
+  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', es: 'Spanish', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai', 'chg-Latn': 'Chagatai, in Latin script'}, pick: 'Clue language',
   sub: l => `English answers, clues in ${l}`,
   kind: {mini: 'Mini', midi: 'Midi'},
   days: () => 'day streak', best: n => `Best: ${n}`,
@@ -57,6 +57,7 @@ const LANGS = [
   {tag: 'jv-Latn', id: 'jv', own: 'basa Jawa'},
   {tag: 'jv-Java', id: 'jv', own: 'ꦧꦱꦗꦮ'},
   {tag: 'chg', id: 'chg', own: 'چغتای تیلی'},
+  {tag: 'chg-Latn', id: 'chg', own: 'čaǧatay tili'},
 ];
 let lang = LANGS[0];
 let puzzles = new Map(), days = [], older = 28;

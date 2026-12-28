@@ -3,7 +3,7 @@ katantra/words/en/translations.tsv, in the submodule Katantra (CLAUDE.md, "The l
 
 A cell lists translations, best first, separated by commas. "-" means never use the word in that
 language, "~" in front means it came from Wiktionary and nobody has reviewed it, and an empty cell
-means nothing is recorded yet. All of a language's scripts share one column (jv). An invisible
+means nothing is recorded yet. All of a language's scripts share one column (jv), unless one can't be made from another (chg-Latn). An invisible
 character, such as the zero-width non-joiner, is a \\uXXXX escape in the file.
 """
 

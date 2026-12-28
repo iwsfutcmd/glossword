@@ -26,8 +26,9 @@ def test_every_schedule_is_offered_and_every_language_has_one():
 
 def test_scripts_of_a_language_share_their_grids():
     # Solves are saved once for both, so a square must mean the same in each.
-    same = [[(p["date"], p["kind"], p["grid"]) for p in SCHEDULES[f"puzzles-{t}.json"]] for t in ("jv-Latn", "jv-Java")]
-    assert same[0] == same[1]
+    for pair in (("jv-Latn", "jv-Java"), ("chg", "chg-Latn")):
+        same = [[(p["date"], p["kind"], p["grid"]) for p in SCHEDULES[f"puzzles-{t}.json"]] for t in pair]
+        assert same[0] == same[1]
 
 
 def test_clues_are_in_their_own_script_and_nfc():
@@ -36,7 +37,7 @@ def test_clues_are_in_their_own_script_and_nfc():
         for p in puzzles:
             for _, text in p["across"] + p["down"]:
                 assert text == unicodedata.normalize("NFC", text)
-                letters = [c for c in text if c.isalpha()]
+                letters = [c for c in text if c.isalpha() and c not in "\u02be\u02bf"]  # hamza and ʿayn in Latin
                 assert all(unicodedata.name(c).startswith(script.get(p["lang"], "LATIN")) for c in letters), text
                 assert p["dir"] == ("rtl" if script.get(p["lang"]) == "ARABIC" else "ltr")
 

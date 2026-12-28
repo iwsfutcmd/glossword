@@ -8,7 +8,8 @@ or daily/puzzles.json for Levantine, the first. A language new here also goes in
 New days follow the last scheduled one, each with a mini and a midi. Days already scheduled never
 change. Clues are looked up again, so lexicon edits made since generating count, and a puzzle
 with a word that is now banned or has only a borrowed gloss is left out. Puzzles that share answers
-are kept apart. Javanese has the same grids in both its scripts: `--lang jv-Latn` writes jv-Java's schedule too.
+are kept apart. Javanese and Chagatai have the same grids in both their scripts: `--lang jv-Latn` writes jv-Java's schedule too, and
+`--lang chg` chg-Latn's.
 """
 
 import argparse
@@ -25,7 +26,7 @@ from glossword.gloss import glosser  # noqa: E402
 
 KINDS = ("mini", "midi")
 #: The same language in another script: the same days, with its own clues (the page keeps one streak for both).
-SCRIPTS = {"jv-Latn": "jv-Java"}
+SCRIPTS = {"jv-Latn": "jv-Java", "chg": "chg-Latn"}
 #: Scripts written right to left, by the first strong letter of a clue (the page uses this for layout).
 RTL = ("R", "AL")
 #: How many days back a repeated answer counts against a puzzle.
@@ -108,7 +109,7 @@ def main() -> None:
         other = SCRIPTS[args.lang]
         g, file = glosser(other), schedule(other)
         twin = json.loads(file.read_text(encoding="utf-8")) if file.exists() else []
-        twin += [{"date": d["date"], "kind": d["kind"], **read(d["grid"], g)} for d in days[before:]]
+        twin += [{"date": d["date"], "kind": d["kind"], **read(d["grid"], g)} for d in days[len(twin):]]
         write(other, twin)
     print(f"{added} days added; scheduled to {days[-1]['date'] if days else 'nothing'}")
 
