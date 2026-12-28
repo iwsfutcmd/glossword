@@ -46,7 +46,8 @@ The owner's library is reached through the relay client in the sibling `../books
 (with `.venv/bin/python`, or `uv run`)
 
 `uv sync` installs transliterasi-jawa from the macOS wheel built in `../transliterasi-jawa/dist` (`uv lock` here after a
-rebuild: the lock holds its checksum). Anywhere else use `uv sync --frozen --no-group javanese` and `uv run --frozen --no-group
+rebuild: the lock holds its checksum). In a cloud session, clone iwsfutcmd/transliterasi-jawa with
+its submodules and `pip install` it. Anywhere else use `uv sync --frozen --no-group javanese` and `uv run --frozen --no-group
 javanese …`: everything works but Javanese. `tools/library` runs a plain `uv sync`, so there call
 `PYTHONPATH=src python -m bookshelf.read` in `../bookshelf` instead, with `--no-store` for `text` and `toc`.
 
@@ -58,7 +59,7 @@ javanese …`: everything works but Javanese. `tools/library` runs a plain `uv s
   checked ones go in the lexicon, which always wins.
 - The lexicon, `katantra/words/en/translations.tsv`, is the shared word list: a row per English word, a column per language (all scripts
   of a language share one). Commas separate translations, best first; `-` bans a word; `~` in front
-  means straight from Wiktionary, unreviewed. Drop the `~` when a cell is checked. `generate` adds
+  means straight from Wiktionary, unreviewed. Drop the `~` when a cell is checked. An invisible character is a `\uXXXX` escape there. `generate` adds
   the words it uses; `lexicon --lang tr` fills in a language's common words. Neither changes a
   filled cell.
 - An answer without a gloss keeps its original English clue. Below `--min-coverage` (0.8) the
@@ -79,7 +80,8 @@ javanese …`: everything works but Javanese. `tools/library` runs a plain `uv s
 
 ## The daily puzzles
 
-A mini and a midi a day in Levantine, with a streak for each, made for Alice to play. The files in
+A mini and a midi a day, with a streak for each, made for Alice to play: Levantine, or another clue language the player
+picks. The files in
 `daily/` serve two places:
 
 - GitHub Pages, from `main`: https://iwsfutcmd.github.io/glossword/daily/. No account needed: solves stay in the player's browser and, once they make a private
@@ -87,7 +89,13 @@ A mini and a midi a day in Levantine, with a streak for each, made for Alice to 
 - The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
   the owner, where solves also sync to their account.
 
-- `daily/puzzles.json` is the schedule. To extend it, generate into `out/daily`, read the clues,
+- Clue languages are `LANGS` in `daily/app.js` (apc, arb, fr, nl, ht, jv-Latn, jv-Java, chg), each with its own schedule,
+  `daily/puzzles-<lang>.json`, and its own streak. Levantine's is `puzzles.json` and its solves have no language in their ids,
+  since they came first. Javanese has the same grids, solves and streak in both scripts: `tools/daily.py --lang jv-Latn` writes both
+  schedules. `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out in February 2027: extend them all.
+- Read the clues before scheduling, and correct the lexicon. Chagatai (`chg`) is spelled as Katantra spells it, from Schluessel 2018
+  where the book has the word and from Claude's knowledge where not; generate it with `--level hard`.
+- `daily/puzzles.json` is the Levantine schedule. To extend it, generate into `out/daily`, read the clues,
   then run `python tools/daily.py out/daily --lang apc` (it explains itself), push to
   `main`, and publish the file to the artifact. Never change a day already published: saved solves are kept by kind and date.
 - A private link's code is the whole key to a player's solves: never print, log or commit one. Records sent to

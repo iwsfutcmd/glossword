@@ -1,7 +1,7 @@
 {
 // All the page's own words, so that it can be translated in one place.
 const T = {
-  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', jv: 'Javanese'},
+  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai'}, pick: 'Clue language',
   sub: l => `English answers, clues in ${l}`,
   kind: {mini: 'Mini', midi: 'Midi'},
   days: () => 'day streak', best: n => `Best: ${n}`,
@@ -45,6 +45,19 @@ const niceDate = (d, o) => new Intl.DateTimeFormat(UI, {timeZone: 'UTC', ...o}).
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const KINDS = ['mini', 'midi'];
 
+// The clue languages, each with its own schedule. `id` begins its puzzles' ids: Levantine was first and has
+// none, and Javanese is one language in two scripts, with the same grids, solves and streak in both.
+const LANGS = [
+  {tag: 'apc', id: '', own: 'العربية الشامية', file: 'puzzles.json'},
+  {tag: 'arb', id: 'arb', own: 'العربية الفصحى'},
+  {tag: 'fr', id: 'fr', own: 'français'},
+  {tag: 'nl', id: 'nl', own: 'Nederlands'},
+  {tag: 'ht', id: 'ht', own: 'kreyòl ayisyen'},
+  {tag: 'jv-Latn', id: 'jv', own: 'basa Jawa'},
+  {tag: 'jv-Java', id: 'jv', own: 'ꦧꦱꦗꦮ'},
+  {tag: 'chg', id: 'chg', own: 'چغتای تیلی'},
+];
+let lang = LANGS[0];
 let puzzles = new Map(), days = [], older = 28;
 let today = Streak.today();
 
@@ -58,6 +71,7 @@ const ls = {
 };
 who = ls.get('glossword.who') || 'anon';
 records = ls.get('glossword.' + who) || {};
+lang = LANGS.find(l => l.tag === ls.get('glossword.lang')) || lang;
 const same = (a, b) => !!a && !!b && a.at === b.at && a.doneOn === b.doneOn;
 const busy = {}, dirty = new Set();
 const timers = {};
@@ -209,8 +223,15 @@ function linkMenu(note) {
 }
 
 // ---- Home
-const idOf = (kind, date) => kind + '-' + date;
-const streak = kind => Streak.of(new Set(Object.values(records).filter(r => r.kind === kind && Streak.counts(r)).map(r => r.date)), today);
+const idOf = (kind, date) => (lang.id && lang.id + '-') + kind + '-' + date;
+// What an address asks for: "mini" is today's in the language chosen, "fr-mini-2026-12-28" one puzzle, "fr" a language.
+function wanted(hash) {
+  const [, tag, id = '', kind, date] = /^(?:([a-z]{2,3}(?:-[A-Z][a-z]{3})?)|(?:([a-z]{2,3})-)?(mini|midi)(?:-(\d{4}-\d\d-\d\d))?)$/.exec(hash) || [];
+  if (tag) return {to: LANGS.find(l => l.tag === tag) || (lang.id === tag ? lang : null) || LANGS.find(l => l.id === tag)};
+  if (!kind) return {};
+  return {kind, date, to: !id && !date || lang.id === id ? lang : LANGS.find(l => l.id === id)};
+}
+const streak = kind => Streak.of(new Set(Object.values(records).filter(r => r.kind === kind && (r.lang || '') === lang.id && Streak.counts(r)).map(r => r.date)), today);
 function preview(p) {
   const n = p.grid.length;
   const cells = p.grid.flatMap((row, r) => [...row].map((c, x) => c === '#' ? '' : `<rect x="${x + .06}" y="${r + .06}" width=".88" height=".88"/>`));
@@ -220,9 +241,9 @@ function preview(p) {
   return s;
 }
 function home() {
-  const any = puzzles.values().next().value;
   $('name').textContent = T.name;
-  $('sub').textContent = `${niceDate(today, {weekday: 'long', month: 'long', day: 'numeric'})}. ${T.sub(T.langs[any.lang] || any.lang)}`;
+  $('sub').textContent = `${niceDate(today, {weekday: 'long', month: 'long', day: 'numeric'})}. ${T.sub(T.langs[lang.tag])}`;
+  $('langs').hidden = false; $('langs').ariaLabel = T.pick; $('langs').value = lang.tag;
   $('today').replaceChildren(...KINDS.map(kind => {
     const p = puzzles.get(idOf(kind, today)), r = records[idOf(kind, today)], s = streak(kind);
     const state = !p ? T.missing : r?.revealed ? T.shown : r?.doneOn ? T.solved(clock(r.seconds)) : r?.fill?.trim() ? T.going : T.fresh;
@@ -306,7 +327,7 @@ function open(id) {
   words.sort((a, b) => a.dir < b.dir ? -1 : a.dir > b.dir ? 1 : a.n - b.n);
   words.forEach((w, i) => w.cells.forEach(c => inWord[w.dir][c] = i));
   cur = {id, p, n, words, number, inWord, answer: p.grid.join(''), word: 0, pos: words[0].cells[0], ticking: Date.now(), pencil: false};
-  cur.rec = structuredClone(records[id]) || {kind: p.kind, date: p.date, fill: '', help: [], seconds: 0, at: 0};
+  cur.rec = structuredClone(records[id]) || {kind: p.kind, date: p.date, ...lang.id && {lang: lang.id}, fill: '', help: [], seconds: 0, at: 0};
   $('game').setAttribute('aria-label', `${T.kind[p.kind]}, ${niceDate(p.date, {month: 'long', day: 'numeric'})}`);
   $('grid').style.setProperty('--n', n);
   // Cells are drawn on a 33-unit square; align() sizes the number.
@@ -627,7 +648,10 @@ function route() {
   const link = LINK.exec(location.hash.slice(1));
   // Out of the address bar, so that a screenshot or a shared address doesn't give it away.
   if (link) { history.replaceState(null, '', location.pathname + location.search); linkOpen(link[1]); }
-  const h = location.hash.slice(1), id = KINDS.includes(h) ? idOf(h, today) : h;
+  const h = location.hash.slice(1), ask = wanted(h);
+  if (ask.to && ask.to !== lang) return choose(ask.to);
+  if (ask.to && !ask.kind) history.replaceState(null, '', location.pathname + location.search);  // chosen, and no longer asked for
+  const id = ask.kind ? idOf(ask.kind, ask.date || today) : '';
   const ok = puzzles.has(id) && puzzles.get(id).date <= today;
   $('home').hidden = ok; $('game').hidden = !ok;
   if (ok) open(id); else home();
@@ -733,32 +757,45 @@ $('kb').replaceChildren(...['QWERTYUIOP', 'ASDFGHJKL', ['<rebus', ...'ZXCVBNM', 
 for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => document.querySelectorAll('.kb .down').forEach(b => b.classList.remove('down')));
 
 // Fonts come once the page is up: a stylesheet in the page's head would keep it blank until they answer.
-document.head.append(el('link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Rubik:wght@400;500;700&display=swap'}));
+document.head.append(el('link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Rubik:wght@400;500;700&family=Noto+Sans+Javanese:wght@400;700&display=swap'}));
 
 // The schedule: fresh if it comes in good time, else the copy kept from last time.
 function start(list) {
+  puzzles.clear();
   for (const p of list) puzzles.set(idOf(p.kind, p.date), p);
   days = [...new Set(list.map(p => p.date))].sort();
   $('today').replaceChildren();
   route();
-  connect();
+  if (!connected) { connected = true; connect(); }
   // Ask the browser not to clear the streak away by itself when it runs short of space.
   if (Object.keys(records).length) navigator.storage?.persist?.().catch(() => {});
 }
+let connected = false;
+function choose(to) {
+  if (cur) { leave(); cur = null; }
+  lang = to; ls.set('glossword.lang', to.tag); older = 28;
+  return load();
+}
 async function load() {
-  $('home').hidden = false; $('name').textContent = T.name; $('sub').textContent = T.loading; $('today').replaceChildren();
-  const kept = ls.get('glossword.puzzles'), stop = new AbortController();
+  const mine = lang, file = mine.file || `puzzles-${mine.tag}.json`, keep = 'glossword.puzzles.' + mine.tag;
+  puzzles.clear();
+  $('home').hidden = false; $('game').hidden = true; $('name').textContent = T.name; $('sub').textContent = T.loading;
+  for (const id of ['today', 'days']) $(id).replaceChildren();
+  const kept = ls.get(keep), stop = new AbortController();
   const slow = setTimeout(() => stop.abort(), kept ? 4000 : 20000);
   let list = null;
   try {
-    const r = await fetch('puzzles.json', {signal: stop.signal});
-    if (r.ok) { list = await r.json(); ls.set('glossword.puzzles', list); }
+    const r = await fetch(file, {signal: stop.signal});
+    if (r.ok) { list = await r.json(); ls.set(keep, list); }
   } catch (e) { console.warn(e); }
   clearTimeout(slow);
+  if (mine !== lang) return;  // another was chosen meanwhile
   list ||= kept;
   if (list) return start(list);
   $('sub').textContent = T.load;
   $('today').replaceChildren(el('button', {className: 'plain', textContent: T.retry, onclick: load}));
 }
+$('langs').append(...LANGS.map(l => el('option', {value: l.tag, lang: l.tag, textContent: l.own + (T.langs[l.tag] === l.own ? '' : ` \u2068(${T.langs[l.tag]})\u2069`)})));
+$('langs').onchange = e => choose(LANGS.find(l => l.tag === e.target.value));
 load();
 }

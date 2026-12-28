@@ -16,7 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Noto Sans Javanese",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
@@ -29,6 +29,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:34px;line-height:1.05;font-weight:700}
 .head{display:flex;justify-content:space-between;gap:12px}
 .sub{margin-top:4px}
+.top select{margin-top:12px;max-width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:0;border-radius:4px;background:var(--bg);color:var(--ink)}
 .today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .card{background:var(--bg);color:var(--ink);border-radius:6px;padding:16px;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-content:start}
 .card h2{font-size:24px;line-height:1.1}
@@ -56,7 +57,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
    its website on a computer. Distances taken from the app are at its 411-unit-wide screen. */
 #game,#modal{color-scheme:light;--page:#fff;--ink:#000;--cellbg:#fff;--blk:#000;--rule:#787886;--hair:#ddd;--wordbg:#a7d8ff;--now:#ffda00;--nowink:#000;
  --blue:#4f85e5;--kbbg:#dcdcdc;--keybg:#fff;--keyedge:#d5d5d5;--right:#2860d8;--pencilled:#6f6f6f;--pick:#d9f0ff;
- --sans:Roboto,Rubik,system-ui,sans-serif;color:var(--ink);font-family:"Libre Franklin",Rubik,Arial,sans-serif}
+ --sans:Roboto,Rubik,"Noto Sans Javanese",system-ui,sans-serif;color:var(--ink);font-family:"Libre Franklin",Rubik,"Noto Sans Javanese",Arial,sans-serif}
 .dark #game,.dark #modal{color-scheme:dark;--page:#121212;--ink:#f8f8f8;--cellbg:#2b2b2e;--blk:#000;--rule:#6c6c78;--hair:#3a3a3c;--wordbg:#1f4f78;
  --blue:#85aef2;--kbbg:#1f1f21;--keybg:#4a4a4e;--keyedge:#333;--right:#8fb8ff;--pencilled:#a9a9b0;--pick:#1c3a55}
 #game{height:100%;display:flex;flex-direction:column;background:var(--page);position:relative;overflow:hidden}
@@ -103,6 +104,8 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .kb .act:first-child{margin-inline-end:1.9px}
 .kb .down{background:var(--kbbg)}
 .mobile .lists{display:none}
+:lang(jv-Java){line-height:1.7}
+  bdi:lang(jv-Java){font-size:1.3em}  /* aksara Jawa stacks above and below the line */
 /* Clue view: every clue with its own squares */
 .view{flex:1;min-height:0;overflow-y:auto;position:relative;font-size:14.5px;line-height:15px}
 .view h3{font-size:12.5px;line-height:27px;padding-inline:19px;border-bottom:1px solid var(--hair)}
@@ -183,7 +186,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
       <path d="M36 4 46 26 68 36 46 46 36 68 26 46 4 36 26 26Z" fill="#fff" opacity=".13"/><path d="M36 22 50 36 36 50 22 36Z" fill="#ffc52e" opacity=".5"/>
       <path d="M0 0H18L0 18ZM72 0V18L54 0ZM0 72V54L18 72ZM72 72H54L72 54Z" fill="#021f22" opacity=".32"/></pattern></defs>
       <rect width="100%" height="100%" fill="url(#t)"/><rect width="100%" height="100%" fill="#0a5055" opacity=".42"/></svg>
-    <div class="wrap"><div class="head"><h1 id="name"></h1><claude-share></claude-share></div><p class="sub" id="sub"></p><div class="today" id="today"></div></div>
+    <div class="wrap"><div class="head"><h1 id="name"></h1><claude-share></claude-share></div><p class="sub" id="sub"></p><select id="langs" hidden></select><div class="today" id="today"></div></div>
   </div>
   <section class="past wrap"><h2 id="pastT"></h2><p class="key" id="pastK"></p><div class="days" id="days"></div>
     <button class="more" id="more"></button><p class="note" id="rule"></p><p class="note" id="sync" role="status"></p><button class="more" id="link" hidden></button></section>

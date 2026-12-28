@@ -3,10 +3,12 @@ katantra/words/en/translations.tsv, in the submodule Katantra (CLAUDE.md, "The l
 
 A cell lists translations, best first, separated by commas. "-" means never use the word in that
 language, "~" in front means it came from Wiktionary and nobody has reviewed it, and an empty cell
-means nothing is recorded yet. All of a language's scripts share one column (jv).
+means nothing is recorded yet. All of a language's scripts share one column (jv). An invisible
+character, such as the zero-width non-joiner, is a \\uXXXX escape in the file.
 """
 
 import fcntl
+import re
 import unicodedata
 from pathlib import Path
 
@@ -14,6 +16,14 @@ from .index import key
 
 PATH = Path(__file__).resolve().parent.parent / "katantra/words/en/translations.tsv"
 UNREVIEWED = "~"
+
+
+def _show(text: str) -> str:
+    return "".join(f"\\u{ord(c):04X}" if unicodedata.category(c) == "Cf" else c for c in text)
+
+
+def _read(text: str) -> str:
+    return re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m[1], 16)), text)
 
 
 def parse(text: str) -> tuple[list[str], dict[str, dict[str, str]]]:
@@ -26,13 +36,13 @@ def parse(text: str) -> tuple[list[str], dict[str, dict[str, str]]]:
             raise ValueError(f"lexicon line {n}: {word} is there twice")
         if len(cells) > len(columns):
             raise ValueError(f"lexicon line {n}: {word} has more cells than there are languages")
-        rows[key(word)] = {c: v.strip() for c, v in zip(columns, cells) if v.strip()}
+        rows[key(word)] = {c: _read(v.strip()) for c, v in zip(columns, cells) if v.strip()}
     return columns, rows
 
 
 def dump(columns: list[str], rows: dict[str, dict[str, str]]) -> str:
     lines = [["english", *columns]]
-    lines += [[word, *(rows[word].get(c, "") for c in columns)] for word in sorted(rows)]
+    lines += [[word, *(_show(rows[word].get(c, "")) for c in columns)] for word in sorted(rows)]
     return "".join("\t".join(line) + "\n" for line in lines)
 
 

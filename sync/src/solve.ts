@@ -12,6 +12,7 @@ const plain = (x: unknown): x is Record<string, unknown> => typeof x === "object
 const FIELDS: Record<string, (x: unknown) => boolean> = {
   kind: (x) => typeof x === "string" && /^[a-z]{1,20}$/.test(x),
   date: (x) => typeof x === "string" && DAY.test(x),
+  lang: (x) => typeof x === "string" && /^[a-z]{2,3}$/.test(x),
   doneOn: (x) => typeof x === "string" && DAY.test(x),
   fill: (x) => typeof x === "string" && x.length <= SQUARES,
   rebus: (x) => plain(x) && Object.entries(x).every(([k, v]) => square(Number(k)) && typeof v === "string" && v.length <= 40),
@@ -24,7 +25,7 @@ export const solves = (x: unknown): Record<string, Solve> | null => {
   if (!plain(x)) return null;
   const entries = Object.entries(x);
   const good = entries.every(([id, s]) =>
-    plain(s) && id === `${s["kind"]}-${s["date"]}` && NEEDED.every((k) => k in s) &&
+    plain(s) && id === `${s["lang"] ? `${s["lang"]}-` : ""}${s["kind"]}-${s["date"]}` && NEEDED.every((k) => k in s) &&
     Object.entries(s).every(([k, v]) => Object.hasOwn(FIELDS, k) && FIELDS[k]!(v)));
   return good ? (x as Record<string, Solve>) : null;
 };

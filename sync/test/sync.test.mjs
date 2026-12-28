@@ -32,6 +32,12 @@ test("a solve is never lost to an unfinished copy", async () => {
   const r = await ask(k, { since: 0, records: solve("2027-01-01", { at: 99 }) });
   assert.deepEqual([r.rev, r.records], [1, done]);
 });
+test("each language's puzzles are kept apart", async () => {
+  const k = code(), fr = { "fr-mini-2027-01-01": { ...solve("2027-01-01")["mini-2027-01-01"], lang: "fr" } };
+  await ask(k, { since: 0, records: { ...fr, ...solve("2027-01-01") } });
+  assert.deepEqual((await ask(k, { since: 0, records: {} })).records, { ...fr, ...solve("2027-01-01") });
+  assert.equal((await ask(k, { since: 0, records: { "mini-2027-01-01": fr["fr-mini-2027-01-01"] } })).status, 400);
+});
 test("codes don't see each other", async () => {
   await ask(code(), { since: 0, records: solve("2027-01-01") });
   assert.deepEqual((await ask(code(), { since: 0, records: {} })).records, {});

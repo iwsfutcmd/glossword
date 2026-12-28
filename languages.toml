@@ -66,3 +66,9 @@ codes = ["jv"]
 use_entries = true
 script = "javanese-aksara"
 forms = { plural = ["="], third = ["="], past = ["="], ing = ["="] }  # as in Haitian Creole
+
+[chg]
+name = "Chagatai"
+codes = ["chg"]
+strip_marks = true
+separator = "، "

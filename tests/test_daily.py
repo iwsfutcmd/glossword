@@ -1,7 +1,9 @@
 import datetime
 import json
+import re
 import shutil
 import subprocess
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -9,10 +11,38 @@ import pytest
 from glossword.generate import slots
 
 DAILY = Path(__file__).resolve().parent.parent / "daily"
-puzzles = json.loads((DAILY / "puzzles.json").read_text(encoding="utf-8"))
+SCHEDULES = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(DAILY.glob("puzzles*.json"))}
+every = pytest.mark.parametrize("puzzles", SCHEDULES.values(), ids=SCHEDULES)
 
 
-def test_every_day_has_a_mini_and_a_midi_and_no_day_is_missing():
+def test_every_schedule_is_offered_and_every_language_has_one():
+    app = (DAILY / "app.js").read_text(encoding="utf-8")
+    offered = re.findall(r"{tag: '([^']+)', id: '([^']*)'", app)
+    assert {"puzzles.json" if t == "apc" else f"puzzles-{t}.json" for t, _ in offered} == set(SCHEDULES)
+    for tag, _ in offered:
+        name = "puzzles.json" if tag == "apc" else f"puzzles-{tag}.json"
+        assert {p["lang"] for p in SCHEDULES[name]} == {tag}
+
+
+def test_scripts_of_a_language_share_their_grids():
+    # Solves are saved once for both, so a square must mean the same in each.
+    same = [[(p["date"], p["kind"], p["grid"]) for p in SCHEDULES[f"puzzles-{t}.json"]] for t in ("jv-Latn", "jv-Java")]
+    assert same[0] == same[1]
+
+
+def test_clues_are_in_their_own_script_and_nfc():
+    script = {"apc": "ARABIC", "arb": "ARABIC", "chg": "ARABIC", "jv-Java": "JAVANESE"}
+    for puzzles in SCHEDULES.values():
+        for p in puzzles:
+            for _, text in p["across"] + p["down"]:
+                assert text == unicodedata.normalize("NFC", text)
+                letters = [c for c in text if c.isalpha()]
+                assert all(unicodedata.name(c).startswith(script.get(p["lang"], "LATIN")) for c in letters), text
+                assert p["dir"] == ("rtl" if script.get(p["lang"]) == "ARABIC" else "ltr")
+
+
+@every
+def test_every_day_has_a_mini_and_a_midi_and_no_day_is_missing(puzzles):
     assert [p["kind"] for p in puzzles] == ["mini", "midi"] * (len(puzzles) // 2)
     first = datetime.date.fromisoformat(puzzles[0]["date"])
     assert [p["date"] for p in puzzles] == [
@@ -20,7 +50,8 @@ def test_every_day_has_a_mini_and_a_midi_and_no_day_is_missing():
     assert len({tuple(p["grid"]) for p in puzzles}) == len(puzzles)
 
 
-def test_clues_match_the_grid():
+@every
+def test_clues_match_the_grid(puzzles):
     for p in puzzles:
         runs = slots(["".join("#" if c == "#" else "." for c in row) for row in p["grid"]])
         starts = {c: i + 1 for i, c in enumerate(sorted({run[0] for _, run in runs}))}

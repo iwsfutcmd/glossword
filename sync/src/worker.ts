@@ -14,8 +14,8 @@ type Answer = { rev: number; records: Record<string, Solve> };
 const ORIGIN = "https://iwsfutcmd.github.io";
 const CODE = /^Bearer ([\w-]{22,64})$/;
 const MAX_BODY = 512 * 1024;
-/** About ten years of two puzzles a day. */
-const MAX_SOLVES = 8000;
+/** Years of a few languages' puzzles a day. */
+const MAX_SOLVES = 20000;
 
 export class Player extends DurableObject<Env> {
   /** Takes in what a device has, and answers with whatever changed since it last asked. */
