@@ -35,7 +35,7 @@ const T = {
     other: 'Other', sound: 'Play music when solved', haptic: 'Enable haptic feedback', timer: 'Show timer', restore: 'Restore defaults'},
   close: 'Almost there', wrong: 'The grid is full, but at least one square is wrong.', again: 'Keep trying',
   won: 'Solved!', late: 'Solved. Earlier days don’t change the streak.', gave: 'Here are the answers.', then: k => `Play the ${k}`, home: 'All puzzles',
-  load: 'The puzzles didn’t load. Check your connection and reload the page.',
+  load: 'The puzzles didn’t load. Check your connection.', loading: 'Loading…', retry: 'Try again',
 };
 const UI = document.documentElement.lang;
 const $ = id => document.getElementById(id);
@@ -732,12 +732,33 @@ $('kb').replaceChildren(...['QWERTYUIOP', 'ASDFGHJKL', ['<rebus', ...'ZXCVBNM', 
   }))));
 for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => document.querySelectorAll('.kb .down').forEach(b => b.classList.remove('down')));
 
-fetch('puzzles.json').then(r => { if (!r.ok) throw r; return r.json(); }).then(list => {
+// Fonts come once the page is up: a stylesheet in the page's head would keep it blank until they answer.
+document.head.append(el('link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Rubik:wght@400;500;700&display=swap'}));
+
+// The schedule: fresh if it comes in good time, else the copy kept from last time.
+function start(list) {
   for (const p of list) puzzles.set(idOf(p.kind, p.date), p);
   days = [...new Set(list.map(p => p.date))].sort();
+  $('today').replaceChildren();
   route();
   connect();
   // Ask the browser not to clear the streak away by itself when it runs short of space.
   if (Object.keys(records).length) navigator.storage?.persist?.().catch(() => {});
-}).catch(e => { console.error(e); $('home').hidden = false; $('name').textContent = T.name; $('sub').textContent = T.load; });
+}
+async function load() {
+  $('home').hidden = false; $('name').textContent = T.name; $('sub').textContent = T.loading; $('today').replaceChildren();
+  const kept = ls.get('glossword.puzzles'), stop = new AbortController();
+  const slow = setTimeout(() => stop.abort(), kept ? 4000 : 20000);
+  let list = null;
+  try {
+    const r = await fetch('puzzles.json', {signal: stop.signal});
+    if (r.ok) { list = await r.json(); ls.set('glossword.puzzles', list); }
+  } catch (e) { console.warn(e); }
+  clearTimeout(slow);
+  list ||= kept;
+  if (list) return start(list);
+  $('sub').textContent = T.load;
+  $('today').replaceChildren(el('button', {className: 'plain', textContent: T.retry, onclick: load}));
+}
+load();
 }
