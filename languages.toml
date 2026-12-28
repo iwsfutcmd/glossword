@@ -41,6 +41,11 @@ name = "French"
 codes = ["fr"]
 forms = { plural = ["plural"] }
 
+[es]
+name = "Spanish"
+codes = ["es"]
+forms = { plural = ["plural"] }
+
 [nl]
 name = "Dutch"
 codes = ["nl"]

@@ -89,12 +89,13 @@ picks. The files in
 - The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
   the owner, where solves also sync to their account.
 
-- Clue languages are `LANGS` in `daily/app.js` (apc, arb, fr, nl, ht, jv-Latn, jv-Java, chg), each with its own schedule,
+- Clue languages are `LANGS` in `daily/app.js` (apc, arb, es, fr, nl, ht, jv-Latn, jv-Java, chg), each with its own schedule,
   `daily/puzzles-<lang>.json`, and its own streak. Levantine's is `puzzles.json` and its solves have no language in their ids,
   since they came first. Javanese has the same grids, solves and streak in both scripts: `tools/daily.py --lang jv-Latn` writes both
   schedules. `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out in February 2027: extend them all.
 - Read the clues before scheduling, and correct the lexicon. Chagatai (`chg`) is spelled as Katantra spells it, from Schluessel 2018
-  where the book has the word and from Claude's knowledge where not; generate it with `--level hard`.
+  where the book has the word and from Claude's knowledge where not; generate it with `--level hard`. Spanish clues are general Spanish (Katantra's grammar is Cuban), and Wiktionary's are
+  full of slang and archaisms.
 - `daily/puzzles.json` is the Levantine schedule. To extend it, generate into `out/daily`, read the clues,
   then run `python tools/daily.py out/daily --lang apc` (it explains itself), push to
   `main`, and publish the file to the artifact. Never change a day already published: saved solves are kept by kind and date.

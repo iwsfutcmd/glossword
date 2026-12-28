@@ -1,7 +1,7 @@
 {
 // All the page's own words, so that it can be translated in one place.
 const T = {
-  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai'}, pick: 'Clue language',
+  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', es: 'Spanish', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai'}, pick: 'Clue language',
   sub: l => `English answers, clues in ${l}`,
   kind: {mini: 'Mini', midi: 'Midi'},
   days: () => 'day streak', best: n => `Best: ${n}`,
@@ -50,6 +50,7 @@ const KINDS = ['mini', 'midi'];
 const LANGS = [
   {tag: 'apc', id: '', own: 'العربية الشامية', file: 'puzzles.json'},
   {tag: 'arb', id: 'arb', own: 'العربية الفصحى'},
+  {tag: 'es', id: 'es', own: 'español'},
   {tag: 'fr', id: 'fr', own: 'français'},
   {tag: 'nl', id: 'nl', own: 'Nederlands'},
   {tag: 'ht', id: 'ht', own: 'kreyòl ayisyen'},
