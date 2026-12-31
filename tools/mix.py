@@ -31,7 +31,7 @@ from glossword.lexicon import PATH, column, parse  # noqa: E402
 from glossword.words import pool  # noqa: E402
 
 #: One of each language: its other script (daily.SCRIPTS) follows.
-LANGS = ("apc", "arb", "es", "fr", "nl", "ht", "mr", "jv-Latn", "chg")
+LANGS = ("apc", "arb", "es", "fr", "nl", "ht", "mr", "lzh", "jv-Latn", "chg")
 #: What a word costs for each puzzle it is in, by days away: in another language, and in the same one.
 OTHERS, OWN = (2.5, 0.8, 0.5, 0.3, 0.2), (5, 4, 3, 2.5, 2, 1.7, 1.4, 1.2, 1, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2)
 #: And for each puzzle in the whole schedule, times the number of puzzles, so that no word is everywhere.

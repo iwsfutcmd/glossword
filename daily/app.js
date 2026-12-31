@@ -1,7 +1,7 @@
 {
 // All the page's own words, so that it can be translated in one place.
 const T = {
-  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', es: 'Spanish', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', mr: 'Marathi', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai', 'chg-Latn': 'Chagatai, in Latin script'}, pick: 'Clue language',
+  name: 'Glossword daily', langs: {apc: 'Levantine Arabic', arb: 'Modern Standard Arabic', es: 'Spanish', fr: 'French', nl: 'Dutch', ht: 'Haitian Creole', mr: 'Marathi', lzh: 'Classical Chinese', 'jv-Latn': 'Javanese', 'jv-Java': 'Javanese, in aksara Jawa', chg: 'Chagatai', 'chg-Latn': 'Chagatai, in Latin script'}, pick: 'Clue language',
   sub: l => `English answers, clues in ${l}`,
   kind: {mini: 'Mini', midi: 'Midi'},
   days: () => 'day streak', best: n => `Best: ${n}`,
@@ -55,6 +55,7 @@ const LANGS = [
   {tag: 'nl', id: 'nl', own: 'Nederlands'},
   {tag: 'ht', id: 'ht', own: 'kreyòl ayisyen'},
   {tag: 'mr', id: 'mr', own: 'मराठी'},
+  {tag: 'lzh', id: 'lzh', own: '文言'},
   {tag: 'jv-Latn', id: 'jv', own: 'basa Jawa'},
   {tag: 'jv-Java', id: 'jv', own: 'ꦧꦱꦗꦮ'},
   {tag: 'chg', id: 'chg', own: 'چغتای تیلی'},
@@ -760,7 +761,7 @@ $('kb').replaceChildren(...['QWERTYUIOP', 'ASDFGHJKL', ['<rebus', ...'ZXCVBNM', 
 for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => document.querySelectorAll('.kb .down').forEach(b => b.classList.remove('down')));
 
 // Fonts come once the page is up: a stylesheet in the page's head would keep it blank until they answer.
-document.head.append(el('link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Javanese:wght@400;700&display=swap'}));
+document.head.append(el('link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Javanese:wght@400;700&display=swap'}));
 
 // The schedule: fresh if it comes in good time, else the copy kept from last time.
 function start(list) {

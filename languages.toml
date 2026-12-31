@@ -72,6 +72,14 @@ use_entries = true
 script = "javanese-aksara"
 forms = { plural = ["="], third = ["="], past = ["="], ing = ["="] }  # as in Haitian Creole
 
+# Classical Chinese in Traditional characters. Wiktionary has few translations into it, so its words are the
+# lexicon's own; nothing inflects (往 is go, goes and went).
+[lzh]
+name = "Classical Chinese"
+codes = ["lzh"]
+separator = "、"
+forms = { plural = ["="], third = ["="], past = ["="] }
+
 [mr]
 name = "Marathi"
 codes = ["mr"]

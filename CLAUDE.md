@@ -89,7 +89,7 @@ picks. The files in
 - The claude.ai artifact "Glossword daily" (slug `52565dbf-7ca2-4ef8-bab2-b1158c00241d`), private to
   the owner, where solves also sync to their account.
 
-- Clue languages are `LANGS` in `daily/app.js` (apc, arb, es, fr, nl, ht, mr, jv-Latn, jv-Java, chg, chg-Latn), each with its own schedule,
+- Clue languages are `LANGS` in `daily/app.js` (apc, arb, es, fr, nl, ht, mr, lzh, jv-Latn, jv-Java, chg, chg-Latn), each with its own schedule,
   `daily/puzzles-<lang>.json`, and its own streak. Levantine's is `puzzles.json` and its solves have no language in their ids,
   since they came first. Javanese has the same grids, solves and streak in both scripts: `tools/daily.py --lang jv-Latn` writes both
   schedules. So has Chagatai (`--lang chg`). `#fr` or `#fr-mini` in the address opens a language. Every schedule runs out on 2027-02-22: extend them all together.
@@ -98,7 +98,8 @@ picks. The files in
   Schluessel's transliteration, in a lexicon column of its own (کول is köl or kül): a gloss added or changed in `chg` needs its
   Latin there, in the same order. Spanish clues are general Spanish (Katantra's grammar is Cuban), and Wiktionary's are
   full of slang and archaisms. Marathi's are Claude's own, compared with Wiktionary and Dhongde 1997; adjectives and participles
-  are in the masculine singular (मोठा), verbs in -णे.
+  are in the masculine singular (मोठा), verbs in -णे. Classical Chinese (`lzh`) is in
+  Traditional characters, compared with Kroll 2017: classical words only, and nothing for what is modern (no taxi, no email).
 - Languages must not share their answers (the owner, 2026-12-28): `python tools/mix.py --start … --until …` fills every schedule
   together, from words whose gloss is checked. Then push to `main`, and publish the files to the artifact. A new
   language gets its words checked in the lexicon first, then all its days from `tools/mix.py --missing`, which changes no other schedule. Never change
