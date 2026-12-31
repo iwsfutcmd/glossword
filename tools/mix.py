@@ -3,10 +3,12 @@ Spanish and then French shouldn't meet the same words twice.
 
     python tools/mix.py --start 2027-02-23 --until 2027-04-30              # more days for every language
     python tools/mix.py --start 2027-01-10 --until 2027-02-22 --keep apc   # those days anew, but Levantine's only where missing
+    python tools/mix.py --start 2026-12-31 --until 2027-02-22 --missing    # only what is missing: a new language, say
 
 It needs the gloss index, takes about 10 seconds a day, and uses only words whose gloss in the lexicon is checked
 (no `~`), so there are no new clues to read; to give a language more variety, check more of its words. It never
-touches a day that may already have been played, anywhere: the first it may fill is the day after tomorrow.
+changes a day that may already have been played, anywhere: the first it may fill anew is the day after tomorrow.
+With `--missing` nothing scheduled changes, so any day will do.
 """
 
 import argparse
@@ -29,7 +31,7 @@ from glossword.lexicon import PATH, column, parse  # noqa: E402
 from glossword.words import pool  # noqa: E402
 
 #: One of each language: its other script (daily.SCRIPTS) follows.
-LANGS = ("apc", "arb", "es", "fr", "nl", "ht", "jv-Latn", "chg")
+LANGS = ("apc", "arb", "es", "fr", "nl", "ht", "mr", "jv-Latn", "chg")
 #: What a word costs for each puzzle it is in, by days away: in another language, and in the same one.
 OTHERS, OWN = (2.5, 0.8, 0.5, 0.3, 0.2), (5, 4, 3, 2.5, 2, 1.7, 1.4, 1.2, 1, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2)
 #: And for each puzzle in the whole schedule, times the number of puzzles, so that no word is everywhere.
@@ -111,13 +113,17 @@ def main() -> None:
     parser.add_argument("--start", type=date, required=True)
     parser.add_argument("--until", type=date, required=True)
     parser.add_argument("--keep", action="append", default=[], help="a language whose scheduled days stay as they are")
+    parser.add_argument("--missing", action="store_true", help="keep every language's scheduled days")
     parser.add_argument("--seconds", type=float, default=2.5, help="to spend on a puzzle")
     args = parser.parse_args()
-    if args.start < datetime.date.today() + datetime.timedelta(2):
+    if args.missing:
+        args.keep = LANGS
+    elif args.start < datetime.date.today() + datetime.timedelta(2):
         parser.error("today's and tomorrow's puzzles may have been played")
     have: dict[tuple, dict] = {}
     for lang in LANGS:
-        for p in json.loads(daily.schedule(lang).read_text(encoding="utf-8")):
+        file = daily.schedule(lang)  # a new language has none yet
+        for p in json.loads(file.read_text(encoding="utf-8")) if file.exists() else []:
             if date(p["date"]) < args.start or date(p["date"]) > args.until or lang in args.keep:
                 have[lang, p["date"], p["kind"]] = p
     days = [args.start + datetime.timedelta(i) for i in range((args.until - args.start).days + 1)]

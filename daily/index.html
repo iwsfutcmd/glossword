@@ -16,7 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Noto Sans Javanese",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Noto Sans Devanagari","Noto Sans Javanese",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
@@ -57,7 +57,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
    its website on a computer. Distances taken from the app are at its 411-unit-wide screen. */
 #game,#modal{color-scheme:light;--page:#fff;--ink:#000;--cellbg:#fff;--blk:#000;--rule:#787886;--hair:#ddd;--wordbg:#a7d8ff;--now:#ffda00;--nowink:#000;
  --blue:#4f85e5;--kbbg:#dcdcdc;--keybg:#fff;--keyedge:#d5d5d5;--right:#2860d8;--pencilled:#6f6f6f;--pick:#d9f0ff;
- --sans:Roboto,Rubik,"Noto Sans Javanese",system-ui,sans-serif;color:var(--ink);font-family:"Libre Franklin",Rubik,"Noto Sans Javanese",Arial,sans-serif}
+ --sans:Roboto,Rubik,"Noto Sans Devanagari","Noto Sans Javanese",system-ui,sans-serif;color:var(--ink);font-family:"Libre Franklin",Rubik,"Noto Sans Devanagari","Noto Sans Javanese",Arial,sans-serif}
 .dark #game,.dark #modal{color-scheme:dark;--page:#121212;--ink:#f8f8f8;--cellbg:#2b2b2e;--blk:#000;--rule:#6c6c78;--hair:#3a3a3c;--wordbg:#1f4f78;
  --blue:#85aef2;--kbbg:#1f1f21;--keybg:#4a4a4e;--keyedge:#333;--right:#8fb8ff;--pencilled:#a9a9b0;--pick:#1c3a55}
 #game{height:100%;display:flex;flex-direction:column;background:var(--page);position:relative;overflow:hidden}
@@ -105,6 +105,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .kb .down{background:var(--kbbg)}
 .mobile .lists{display:none}
 :lang(jv-Java){line-height:1.7}
+:lang(mr){line-height:1.5}  /* Devanagari has signs above and below too */
   bdi:lang(jv-Java){font-size:1.3em}  /* aksara Jawa stacks above and below the line */
 /* Clue view: every clue with its own squares */
 .view{flex:1;min-height:0;overflow-y:auto;position:relative;font-size:14.5px;line-height:15px}

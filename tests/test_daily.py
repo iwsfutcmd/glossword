@@ -48,7 +48,7 @@ def test_languages_do_not_share_their_answers():
 
 
 def test_clues_are_in_their_own_script_and_nfc():
-    script = {"apc": "ARABIC", "arb": "ARABIC", "chg": "ARABIC", "jv-Java": "JAVANESE"}
+    script = {"apc": "ARABIC", "arb": "ARABIC", "chg": "ARABIC", "jv-Java": "JAVANESE", "mr": "DEVANAGARI"}
     for puzzles in SCHEDULES.values():
         for p in puzzles:
             for _, text in p["across"] + p["down"]:

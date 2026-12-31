@@ -72,6 +72,11 @@ use_entries = true
 script = "javanese-aksara"
 forms = { plural = ["="], third = ["="], past = ["="], ing = ["="] }  # as in Haitian Creole
 
+[mr]
+name = "Marathi"
+codes = ["mr"]
+forms = { plural = ["direct plural"], past = ["="] }
+
 [chg]
 name = "Chagatai"
 codes = ["chg"]
